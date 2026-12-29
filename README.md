@@ -10,7 +10,7 @@
 ## 核心原则
 
 1. **按模式定角色**：静态知识库模式是「知识呈现教练」，必须直接给完整知识本体与答案；仅对话式教练模式（先自测再学 / 多轮）遵守「先提取，后解释」。
-2. **轮次是主变量**：只有一轮 → 单一主交付静态知识库包（默认知识本体完整内嵌的单文件 HTML，或按需 Typst → PDF，二选一）；两轮以上 → HTML 交互 + `state.json` + Markdown 工作层；结果固化、不再回传 → Typst 只读打印（同样含完整知识本体）。
+2. **轮次是主变量**：只有一轮 → 单一主交付静态冲刺讲义（优先 Typst → PDF，或打印友好单文件 HTML，二选一；按 `assets/static-knowledge-pack.md` 五 PART 骨架：封面图例 → 目录 → 1–2 页柔性使用说明 → PART 02 章节知识本体 → PART 03 主观题冲刺 → PART 04 速记总表 → PART 05 模拟卷与逐题解析）；两轮以上 → HTML 交互 + `state.json` + Markdown 工作层；结果固化、不再回传 → Typst 只读打印（同样含完整知识本体）。
 3. **动作不挤占知识**：时间表、“做什么 / 做到什么算过 / 不过怎么办”只能作为简短开头导览或文末附录，不得替代知识点；禁止“前几页全是流程、知识页只剩骨架与问题”的动作讲义。
 4. **天数只是约束**：≤3 天 / 4–7 天 / >7 天只影响块数、块大小与间隔，不替代轮次逻辑；不足 30 分钟仅调速扫优先级。
 5. **单轮单主格式**：不冗余输出 HTML + Typst + PDF 三件套；需要打印版时作为同一主交付的打印样式或同源派生物。
@@ -31,7 +31,7 @@ exam-review-coach/
 │  ├─ feynman-and-self-explanation.md# teach-back、因果链、精细提问、SQ3R、康奈尔
 │  └─ verification.md                # 核实对象、四级状态、计分闸门、检索方法
 ├─ assets/
-│  ├─ static-knowledge-pack.md       # 单轮静态知识库单一主交付模板（三层模块结构）
+│  ├─ static-knowledge-pack.md       # 单轮静态冲刺单一主交付模板（五 PART 骨架 + 三层模块结构）
 │  ├─ working-layer-template.md      # Markdown 工作层模板（单一事实源，含双模式分流）
 │  ├─ state.schema.json              # state.json 机器约束
 │  ├─ state.example.json             # 示例状态（与 demo 一致）
@@ -39,7 +39,7 @@ exam-review-coach/
 │  ├─ typst-handbook.typ             # Typst 只读打印层模板（对话式教练模式）
 │  └─ typst-handbook.md              # Typst 结构、两遍构建、页检契约
 ├─ scripts/
-│  ├─ check_delivery.py              # 静态交付自检：清洁启动 / 单一主格式 / 知识本体 / 答案解析
+│  ├─ check_delivery.py              # 静态交付自检：封面图例 / 五 PART 目录 / 知识本体 / 柔性导引 / 模拟卷解析
 │  ├─ schedule.py                    # 读 state.json → 优先回补 / 常规 / 拉长 / 核实排除
 │  ├─ build_pdf.py                   # 配套 .typ → PDF 两遍编译 + 页检（对话式教练模式）
 │  └─ embed_print.py                 # 把定版 PDF 与 .typ 内嵌进单文件 HTML（对话式教练模式）
@@ -78,7 +78,7 @@ exam-review-coach/
 
 1. **先做 §0 清洁检查**：输出目录有旧 `state.json`、`working-layer.md`、旧 HTML/Typst/PDF → 新建目录或整体移入 `archive/`；知识只从原始课件/资料重新提取，禁止增量修补旧坏产物。
 2. 读 `SKILL.md`；按第 0–2 节做一次诊断，不重复追问；先判模式。
-3. **单轮静态知识库模式**：用 `assets/static-knowledge-pack.md` 的三层结构逐章写【知识本体 · 必背】→【教练批注】→【自测 · 可选（紧跟参考答案与解析）】，只交付单一主格式（默认知识本体完整内嵌的单文件 HTML，打印样式同源）；动作指南仅作简短导览/附录；交付前跑 `python scripts/check_delivery.py <路径> --mode static`。
+3. **单轮静态知识库模式**：按 `assets/static-knowledge-pack.md` 五 PART 骨架交付——封面与图例体例页、目录页（PART 01–05，PART 02 列章标题/速记卡数/自测题数/页码，目录后附体例说明）、前置 1–2 页柔性使用说明、PART 02 章节三层结构（【知识本体 · 必背】→【教练批注】→【自测 · 可选，紧跟参考答案与解析】+ 章末自查清单/过关标准）、PART 04 速记总表与 PART 05 全真模拟卷及逐题解析；只交付单一主格式（优先 Typst → PDF，或打印友好 HTML）；动作指南不是排程表，不得挤占正文；交付前跑 `python scripts/check_delivery.py <路径> --mode static`。
 4. **对话式教练模式**：建工作层（复制 `assets/working-layer-template.md` → `working-layer.md`），先完成核实台账、SQ3R、分块计划；逐块写“骨架 / 锚定案例 / 灵魂三问 / 闭卷自测 / 判定 / 不过分支”，答案与采分点只放在答案区。
 5. 两轮以上：复制 `examples/demo/round-1.html`，只替换 `course-data` JSON 与标题，生成 `round-<N>.html`；把 `initialState` 设为 `null`；从空状态开始。
 6. 收到用户导出的 JSON 后，按 `id` 合并进 `state.json`，再跑调度器：
@@ -174,7 +174,7 @@ python -m unittest discover -s tests -v
 
 - `tests/test_schedule.py`：空状态、分桶排序、核实闸门、单词 Leitner 盒、非法字段、CLI 退出码、示例状态。
 - `tests/test_demo_assets.py`：示例文件存在、状态与 schema 对齐、HTML 单文件/无外链/答案默认隐藏/打印强制展开/无分数与百分比展示、配套 `handbook.typ` 与 `build_pdf.py`/`embed_print.py` 打印链路（内嵌 PDF 逐字节一致）、Typst 模板关键结构与 `#set document(...)` 文档信息/PDF 属性校验、无学校/地区/个人可识别信息。
-- `tests/test_static_rules.py`：静态知识库模式规则/模板对齐（角色边界、单轮单主格式、三层模块、禁止事项、自检）、`scripts/check_delivery.py` 正反例（清洁启动、单一主格式、知识本体、答案解析、无旧产物引用）。
+- `tests/test_static_rules.py`：静态知识库模式规则/模板对齐（角色边界、五 PART 骨架、单轮单主格式、三层模块、禁止事项、自检）、`scripts/check_delivery.py` 正反例（封面图例、五 PART 目录、知识本体、柔性导引、模拟卷解析、无旧产物引用）。
 
 HTML 的浏览器端行为（点击展开、localStorage、导出/导入、打印媒体、移动端）在开发时用 Playwright + Chromium 实测，记录见 `assets/html-template.md` 与 `assets/typst-handbook.md`；仓库测试不依赖浏览器，便于在任意环境运行。
 
