@@ -1,18 +1,24 @@
 # exam-review-coach
 
-通用期末复习教练 skill：**AI 只做出题、批改、调度、核实，不替用户先解释**。
+**教练引导式的静态知识库** = 完整可背知识本体 + 嵌入式教练批注/口诀/易错点/优先级 + 附带答案解析的可选自测。
+这不是“只提问不给答案的教练”，也不是“只有知识点没有引导的题库”；教练引导通过批注、标注、口诀、易错提示、知识关联、优先级体现，**不通过留白/空骨架体现**。
 
-材料形态由“**能不能在考前跑超过一轮反馈循环**”决定，而不是按天数切分；天数只约束本轮展开多少块与间隔长度。最终交付是**动作指南**：每个时段写清“做什么动作、做到什么算过、不过怎么办”，不是资料书或习题集。
+模式由“**能不能在考前跑超过一轮反馈循环**”决定，而不是按天数切分：
+- **单轮静态知识库模式**（考前 2 小时冲刺 / 单轮复习 / 不足 30 分钟 / 只要一份能直接背的讲义）：交付**单一主格式**的完整可背讲义；“不足 30 分钟”只改变同一静态包内的阅读优先级与速扫路径，不另起空泛动作讲义。
+- **对话式教练模式**（用户主动选择先自测再学 / 多轮反馈）：AI 只做出题、批改、调度、核实，不替用户先解释。
 
 ## 核心原则
 
-1. **先提取，后解释**：用户闭卷作答前，AI 只给骨架、锚定案例、灵魂三问；不先发完整解释或答案。
-2. **轮次是主变量**：只有一轮 → 静态冲刺包；两轮以上 → HTML 交互 + `state.json` + Markdown 工作层；结果固化、不再回传 → Typst 只读打印。
-3. **天数只是约束**：≤3 天 / 4–7 天 / >7 天只影响块数、块大小与间隔，不替代轮次逻辑。
-4. **方法必须物化**：检索练习、间隔、交错、合意困难、生成性解释/教别人、自我解释、精细提问、SQ3R、康奈尔笔记、双重编码、刻意练习都有“环节 / 动作 / 判定”。
-5. **核实前置**：自测得分点只来自 `multi-source` / `single-source`；`unverified`、`disputed`、`[AI补充]` 正文可见但不计分，也不进正确率分母。
-6. **纸电同源**：同一份自测源，HTML 默认收起答案、打印强制展开；Typst/纸质用折页或卡纸遮盖。
-7. **不引入额外软件**：不强制 Anki；状态由 HTML `localStorage` + 导出/导入 JSON 文件 + agent 维护的 `state.json` 配合，不要求用户复制粘贴 JSON。
+1. **按模式定角色**：静态知识库模式是「知识呈现教练」，必须直接给完整知识本体与答案；仅对话式教练模式（先自测再学 / 多轮）遵守「先提取，后解释」。
+2. **轮次是主变量**：只有一轮 → 单一主交付静态知识库包（默认知识本体完整内嵌的单文件 HTML，或按需 Typst → PDF，二选一）；两轮以上 → HTML 交互 + `state.json` + Markdown 工作层；结果固化、不再回传 → Typst 只读打印（同样含完整知识本体）。
+3. **动作不挤占知识**：时间表、“做什么 / 做到什么算过 / 不过怎么办”只能作为简短开头导览或文末附录，不得替代知识点；禁止“前几页全是流程、知识页只剩骨架与问题”的动作讲义。
+4. **天数只是约束**：≤3 天 / 4–7 天 / >7 天只影响块数、块大小与间隔，不替代轮次逻辑；不足 30 分钟仅调速扫优先级。
+5. **单轮单主格式**：不冗余输出 HTML + Typst + PDF 三件套；需要打印版时作为同一主交付的打印样式或同源派生物。
+6. **清洁启动**：生成前检查输出目录，旧 `state.json`、`working-layer.md`、旧 HTML/Typst/PDF 必须新建目录或移入 `archive/`；严禁引用旧坏产物做增量修补，一律从原始课件/资料重新提取。
+7. **方法必须物化**：对话式教练模式下，检索练习、间隔、交错、合意困难、生成性解释/教别人、自我解释、精细提问、SQ3R、康奈尔笔记、双重编码、刻意练习都有“环节 / 动作 / 判定”；静态知识库模式下转化为嵌入式批注、口诀、易错陷阱、优先级与可选自测。
+8. **核实前置**：自测得分点只来自 `multi-source` / `single-source`；`unverified`、`disputed`、`[AI补充]` 正文可见但不计分，也不进正确率分母。
+9. **纸电同源（仅对话式教练模式）**：同一份自测源，HTML 默认收起答案、打印强制展开；Typst/纸质用折页或卡纸遮盖。静态模式自测紧跟参考答案与解析，在同一文件内可核对。
+10. **不引入额外软件**：不强制 Anki；状态由 HTML `localStorage` + 导出/导入 JSON 文件 + agent 维护的 `state.json` 配合，不要求用户复制粘贴 JSON。
 
 ## 目录结构
 
@@ -25,19 +31,22 @@ exam-review-coach/
 │  ├─ feynman-and-self-explanation.md# teach-back、因果链、精细提问、SQ3R、康奈尔
 │  └─ verification.md                # 核实对象、四级状态、计分闸门、检索方法
 ├─ assets/
-│  ├─ working-layer-template.md      # Markdown 工作层模板（单一事实源）
+│  ├─ static-knowledge-pack.md       # 单轮静态知识库单一主交付模板（三层模块结构）
+│  ├─ working-layer-template.md      # Markdown 工作层模板（单一事实源，含双模式分流）
 │  ├─ state.schema.json              # state.json 机器约束
 │  ├─ state.example.json             # 示例状态（与 demo 一致）
-│  ├─ html-template.md               # HTML 交互层生成契约
-│  ├─ typst-handbook.typ             # Typst 只读打印层模板
+│  ├─ html-template.md               # HTML 层生成契约（含静态单主交付 §7）
+│  ├─ typst-handbook.typ             # Typst 只读打印层模板（对话式教练模式）
 │  └─ typst-handbook.md              # Typst 结构、两遍构建、页检契约
 ├─ scripts/
+│  ├─ check_delivery.py              # 静态交付自检：清洁启动 / 单一主格式 / 知识本体 / 答案解析
 │  ├─ schedule.py                    # 读 state.json → 优先回补 / 常规 / 拉长 / 核实排除
-│  ├─ build_pdf.py                   # 配套 .typ → PDF 两遍编译 + 页检
-│  └─ embed_print.py                 # 把定版 PDF 与 .typ 内嵌进单文件 HTML
+│  ├─ build_pdf.py                   # 配套 .typ → PDF 两遍编译 + 页检（对话式教练模式）
+│  └─ embed_print.py                 # 把定版 PDF 与 .typ 内嵌进单文件 HTML（对话式教练模式）
 ├─ tests/
 │  ├─ test_schedule.py               # 调度器单元测试（标准库 unittest）
-│  └─ test_demo_assets.py            # 示例 HTML/状态/文档静态契约测试
+│  ├─ test_demo_assets.py            # 示例 HTML/状态/文档静态契约测试
+│  └─ test_static_rules.py           # 静态知识库模式规则与模板回归测试
 ├─ examples/demo/
 │  ├─ source-pack.md                 # 虚构课程资料包（只有课件 + 作业例题）
 │  ├─ working-layer.md               # 填充后的工作层（4 块 + 台账 + 回补清单）
@@ -57,27 +66,30 @@ exam-review-coach/
 
 把本目录作为手动调用的 skill 安装（例如复制到 OpenCode 的 skills 目录），然后说：
 
-- “期末复习，资料在 `<路径>`，还有 5 天，每天 1 小时，能回传两轮。”
+- “考前 2 小时冲刺，资料在 `<路径>`，只要一份能直接背的讲义。”（单轮静态知识库模式，单一主交付）
+- “离考试不足 30 分钟，按这份讲义帮我速扫重点。”（同一静态包内调速扫优先级，不另起动作讲义）
+- “期末复习，资料在 `<路径>`，还有 5 天，每天 1 小时，能回传两轮。”（对话式教练模式）
 - “只有课件和作业题，没有真题，帮我做一份能自测的复习讲义。”
 - “背单词，这是词表。”
 
-首次只会合并问一次缺失信息（考试时间、每天时长、资料路径、资料丰度、作业/例题、能否多轮、输出偏好），随后直接给诊断卡并进入第一块；不会先讲一遍规则或资料总结。
+首次只会合并问一次缺失信息（考试时间、每天时长、资料路径、资料丰度、作业/例题、能否多轮、输出偏好），随后按模式输出静态知识库包或诊断卡；不会先讲一遍规则或资料总结。
 
 ### 作为 agent 使用
 
-1. 读 `SKILL.md`；按第 0–2 节做一次诊断，不重复追问。
-2. 建工作层：复制 `assets/working-layer-template.md` → `working-layer.md`，先完成核实台账、SQ3R、分块计划。
-3. 逐块写“骨架 / 锚定案例 / 灵魂三问 / 闭卷自测 / 判定 / 不过分支”；答案与采分点只放在答案区。
-4. 两轮以上：复制 `examples/demo/round-1.html`，只替换 `course-data` JSON 与标题，生成 `round-<N>.html`；把 `initialState` 设为 `null`；从空状态开始。
-5. 收到用户导出的 JSON 后，按 `id` 合并进 `state.json`，再跑调度器：
+1. **先做 §0 清洁检查**：输出目录有旧 `state.json`、`working-layer.md`、旧 HTML/Typst/PDF → 新建目录或整体移入 `archive/`；知识只从原始课件/资料重新提取，禁止增量修补旧坏产物。
+2. 读 `SKILL.md`；按第 0–2 节做一次诊断，不重复追问；先判模式。
+3. **单轮静态知识库模式**：用 `assets/static-knowledge-pack.md` 的三层结构逐章写【知识本体 · 必背】→【教练批注】→【自测 · 可选（紧跟参考答案与解析）】，只交付单一主格式（默认知识本体完整内嵌的单文件 HTML，打印样式同源）；动作指南仅作简短导览/附录；交付前跑 `python scripts/check_delivery.py <路径> --mode static`。
+4. **对话式教练模式**：建工作层（复制 `assets/working-layer-template.md` → `working-layer.md`），先完成核实台账、SQ3R、分块计划；逐块写“骨架 / 锚定案例 / 灵魂三问 / 闭卷自测 / 判定 / 不过分支”，答案与采分点只放在答案区。
+5. 两轮以上：复制 `examples/demo/round-1.html`，只替换 `course-data` JSON 与标题，生成 `round-<N>.html`；把 `initialState` 设为 `null`；从空状态开始。
+6. 收到用户导出的 JSON 后，按 `id` 合并进 `state.json`，再跑调度器：
 
    ```bash
    python scripts/schedule.py state.json
    python scripts/schedule.py state.json --json   # 机器可读
    ```
 
-6. 下一轮先回补 `priority_review`，再开新块；结果不再回传时，按 `assets/typst-handbook.md` 固化 Typst 并逐页页检。
-7. 生成 HTML 时一次性备好打印：复制 `.typ` 并保留/改写顶部 `#set document(title:, author:, description:, keywords:)`（否则 PDF 属性空白）→ `python scripts/build_pdf.py handbook.typ handbook.pdf` → `python scripts/embed_print.py round-1.html --typ handbook.typ --pdf handbook.pdf`。用户点「打印 / 存 PDF」直接下载内嵌定版 PDF，不用来回交 `.typ`；不要用浏览器 `window.print()` 当正式交付（易断页）。
+7. 下一轮先回补 `priority_review`，再开新块；结果不再回传时，按 `assets/typst-handbook.md` 固化 Typst 并逐页页检（含完整知识本体，不留骨架）。
+8. 生成 HTML 时一次性备好打印：复制 `.typ` 并保留/改写顶部 `#set document(title:, author:, description:, keywords:)`（否则 PDF 属性空白）→ `python scripts/build_pdf.py handbook.typ handbook.pdf` → `python scripts/embed_print.py round-1.html --typ handbook.typ --pdf handbook.pdf`。用户点「打印 / 存 PDF」直接下载内嵌定版 PDF，不用来回交 `.typ`；不要用浏览器 `window.print()` 当正式交付（易断页）。
 
 ## 示例演示
 
@@ -162,6 +174,7 @@ python -m unittest discover -s tests -v
 
 - `tests/test_schedule.py`：空状态、分桶排序、核实闸门、单词 Leitner 盒、非法字段、CLI 退出码、示例状态。
 - `tests/test_demo_assets.py`：示例文件存在、状态与 schema 对齐、HTML 单文件/无外链/答案默认隐藏/打印强制展开/无分数与百分比展示、配套 `handbook.typ` 与 `build_pdf.py`/`embed_print.py` 打印链路（内嵌 PDF 逐字节一致）、Typst 模板关键结构与 `#set document(...)` 文档信息/PDF 属性校验、无学校/地区/个人可识别信息。
+- `tests/test_static_rules.py`：静态知识库模式规则/模板对齐（角色边界、单轮单主格式、三层模块、禁止事项、自检）、`scripts/check_delivery.py` 正反例（清洁启动、单一主格式、知识本体、答案解析、无旧产物引用）。
 
 HTML 的浏览器端行为（点击展开、localStorage、导出/导入、打印媒体、移动端）在开发时用 Playwright + Chromium 实测，记录见 `assets/html-template.md` 与 `assets/typst-handbook.md`；仓库测试不依赖浏览器，便于在任意环境运行。
 
@@ -171,7 +184,7 @@ HTML 的浏览器端行为（点击展开、localStorage、导出/导入、打�
 - 示例课程和资料为虚构；公开学术文献引用仅用于演示核实口径。
 - 不押题；不把 AI 补充混入材料内得分点；不把 `unverified` / `disputed` 作为得分点。
 - `localStorage` 在无痕模式、清理数据或受限的 `file://` 环境下可能不可用；HTML 会显示警告并提示用导出 JSON 备份。agent 侧以项目目录的 `state.json` 为跨会话权威状态。
-- 本 skill 是学习流程工具，不承诺提分，也不替代课程教师给出的评分标准。
+- 本 skill 是学习流程工具与静态知识库整理工具，不承诺提分，也不替代课程教师给出的评分标准。
 
 ## 许可
 

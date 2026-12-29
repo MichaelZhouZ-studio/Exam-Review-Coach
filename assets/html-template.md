@@ -1,15 +1,15 @@
-# HTML 交互层 · 生成契约
+# HTML 层 · 生成契约
 
-参考实现：`examples/demo/round-1.html`（单文件、无外部依赖、可直接双击打开）。生成新一轮 HTML 时，**复制参考实现，只替换 `course-data` JSON 与 `<title>`，保留引擎 CSS/JS**；不要从零改一套交互逻辑。
+参考实现：`examples/demo/round-1.html`（单文件、无外部依赖、可直接双击打开；**仅用于对话式教练模式**）。生成新一轮交互式 HTML 时，**复制参考实现，只替换 `course-data` JSON 与 `<title>`，保留引擎 CSS/JS**；不要从零改一套交互逻辑。
 
 ## 1. 什么时候生成 HTML
 
+- **单轮静态模式（考前 2 小时 / 单轮 / 不足 30 分钟）**：默认生成**单文件静态知识库 HTML（唯一主交付）**，知识本体完整内嵌在页面正文可见；打印由同一 HTML 的 `@media print` 派生，**不输出配套 `.typ` 与 `handbook.pdf` 三件套**。详见 §7。
 - 两轮以上：第一轮用 HTML 交互 + `state.json`；后续轮若仍需做题/自评/回传，继续 HTML。
-- 只有一轮但没有回传时间：可生成**自包含静态 HTML**（答案仍默认收起，但不依赖回传；页面里的自评仅作个人记录）。
-- 这一轮结果不再作为下一轮输入：不要再用 HTML 做主载体，转 Typst 只读打印。
-- Typst 不承担交互；HTML 不承担最终打印排版（浏览器直打只是兜底）。**正式纸质交付由 HTML 内嵌的 Typst 定版 PDF 承担**：生成 HTML 时一次性用 `scripts/build_pdf.py` 编译、用 `scripts/embed_print.py` 内嵌，用户点「打印 / 存 PDF」一步下载，不用来回交 `.typ`；浏览器 `window.print()` 的分页由引擎决定，容易断页，不得作为正式交付。
+- 这一轮结果不再作为下一轮输入（仅限多轮）：不要再用 HTML 做主载体，转 Typst 只读打印（且必须含完整知识本体）。
+- Typst 不承担交互；HTML 不承担最终打印排版（浏览器直打只是兜底）。**对话式教练模式的正式纸质交付由 HTML 内嵌的 Typst 定版 PDF 承担**：生成 HTML 时一次性用 `scripts/build_pdf.py` 编译、用 `scripts/embed_print.py` 内嵌，用户点「打印 / 存 PDF」一步下载，不用来回交 `.typ`；浏览器 `window.print()` 的分页由引擎决定，容易断页，不得作为正式交付。
 
-## 2. 必须实现的功能（验收清单）
+## 2. 必须实现的功能（验收清单，对话式教练模式）
 
 - [ ] 单文件 HTML，内联 CSS/JS；无外部字体、CDN、接口请求、追踪。
 - [ ] `course-data` 是 `<script type="application/json">` 区块，可整体替换；不把数据拼进 JS 字符串。
@@ -179,3 +179,15 @@
    - 点「打印 / 存 PDF」下载的内嵌 PDF 与同目录 `handbook.pdf` 逐字节一致。
 6. 复制 `assets/typst-handbook.typ` 为同目录 `handbook.typ` 并按本轮内容改写；依次执行 `python scripts/build_pdf.py handbook.typ handbook.pdf` 与 `python scripts/embed_print.py round-<N>.html --typ handbook.typ --pdf handbook.pdf`，把定版 PDF 与同源 `.typ` 内嵌进 HTML。
 7. 把生成物路径写回工作层第 8 节；若本轮结果不再进入下一轮，改用 Typst 固化。
+
+## 7. 单轮静态知识库 HTML（唯一主交付）
+
+适用于「考前 2 小时冲刺 / 单轮复习 / 不足 30 分钟 / 只要一份能直接背的讲义」。与上面交互层**互斥**，不要套用自评与 `state.json` 机制。
+
+- **单一主交付**：只产出一个 HTML 文件；不额外生成 `handbook.typ`、`handbook.pdf`、`state.json` 或第二份内容不一致的讲义。打印样式由本 HTML 的 `@media print` 提供，是同一主交付的派生物。
+- **知识本体完整内嵌**：每章按 `assets/static-knowledge-pack.md` 三层结构【知识本体 · 必背】→【教练批注】→【自测 · 可选】直出可见 HTML 正文；定义、结论、因果链、分类/对比、案例解析、采分点不得折叠、不得留白、不得只放骨架关键词或问题。
+- **自测必带答案**：题目下方紧跟「参考答案 + 解析」（可用可见样式区分），用户在同一页面即可核对；不得要求另开文件或另开电脑找答案。
+- **教练引导 embedded**：高频考点、易错陷阱、口诀、知识关联、优先级（★★★/★★/★）、速记卡与速记总表嵌在知识旁边；不足 30 分钟只提供页内速扫路径/锚点，不另写动作讲义。
+- **导览与附录**：开头导览 ≤ 半页，动作指南/时间表/不过分支一律放文末附录，不得挤占知识正文。
+- **清洁启动**：输出目录有旧 `state.json`、`working-layer.md`、旧 HTML/Typst/PDF 时，先新建目录或移入 `archive/`；知识从原始课件/资料重新提取，不引用旧产物。
+- **静态自检**：`python scripts/check_delivery.py <交付目录或文件> --mode static`。

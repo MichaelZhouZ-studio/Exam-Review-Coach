@@ -6,13 +6,19 @@ abundance: "past-paper | highlights-only | slides-only | none"
 rounds_possible: "one | multiple | unknown"
 days_budget: "<=3 | 4-7 | >7"
 daily_minutes: 60
-output: "html | typst | both"
+output: "html | typst"          # 单轮静态只选一种主交付，不写 both
+mode: "static-knowledge | interactive-coach"
 ---
 
 # 工作层（单一事实源）· <课程名> · Round <N>
 
 > 只有 agent 修改本文件；HTML 与 Typst 都从本文件派生。先改工作层，再生成成品，不反过来手改成品当事实源。
 > 本文件不含学校、地区或个人可识别信息；用户资料只写文件名/页码/截图编号。
+>
+> **模式分流**：`mode: interactive-coach` 用下面 §4 的「骨架 / 锚定案例 / 灵魂三问 / 闭卷自测 / 判定 / 不过分支」；
+> `mode: static-knowledge`（单轮静态冲刺 / 考前 X 小时 / 不足 30 分钟）改用 `assets/static-knowledge-pack.md` 的三层结构：
+> 【知识本体 · 必背】→【教练批注】→【自测 · 可选（紧跟参考答案与解析）】，动作指南仅作简短导览或附录，且只交付单一主格式。
+> **启动清洁检查**：输出目录存在旧 `state.json`、`working-layer.md`、旧 HTML/Typst/PDF 时，必须新建目录或移入 `archive/`，不从旧产物增量修补。
 
 ## 0. 诊断卡
 
@@ -54,7 +60,31 @@ output: "html | typst | both"
 
 ## 4. 块内容
 
-### <block-id> <标题>
+> **静态知识库模式（`mode: static-knowledge`）用下方三层结构**，完整模板见 `assets/static-knowledge-pack.md`；
+> 对话式教练模式（`mode: interactive-coach`）用其后的「骨架 / 锚定案例 / 灵魂三问 / 闭卷自测 / 判定 / 不过分支」。
+> 两者互斥，静态模式不得只留骨架与问题、不得省略知识本体与自测答案。
+
+```markdown
+### <章/模块编号> <标题>　[来源标签]｜核实等级
+
+#### 1.【知识本体 · 必背】
+- **核心定义**：<直接给出，关键词加粗>
+- **关键结论**：<逐条可背>
+- **因果链**：<因为 A → 所以 B → 因此 C>
+- **分类 / 对比**：<对照表>
+- **典型案例 / 解析**：<案例 + 完整解析>
+- **答题采分点**：<可套用得分点，仅来自 multi-source / single-source>
+
+#### 2.【教练批注】
+- **高频考点**｜**易错陷阱**｜**记忆口诀**｜**知识关联**｜**优先级（★★★/★★/★）**
+
+#### 3.【自测 · 可选】
+1. <题目>
+   - **参考答案**：<紧跟题目>
+   - **解析**：<采分依据与常见错因>
+```
+
+### <block-id> <标题>（仅对话式教练模式）
 
 - 来源标签：<[课件]/[划重点]/[作业/例题]/[真题]/[框架]>
 - 核实：<multi-source / single-source>；核实依据：<claim_id 列表>
