@@ -321,7 +321,7 @@ output: "both"
 
 ## 5. 交错与限时模拟
 
-- 小样本探测（5 题，≥2 章，无章节提示）：题面见 `handbook.pdf` 第 9 页 / 本轮设计：题 1 映射 `b1-retrieval`、题 2 映射 `b2-spacing`、题 3 映射 `b3-interleaving`、题 4 映射 `b4-self-explanation`、题 5 映射 `b1-retrieval + b4-self-explanation`。示例未记录用户实测结果（演示数据）。
+- 小样本探测（5 题，≥2 章，无章节提示）：题面见 `handbook.pdf` 第 13 页 / 本轮设计：题 1 映射 `b1-retrieval`、题 2 映射 `b2-spacing`、题 3 映射 `b3-interleaving`、题 4 映射 `b4-self-explanation`、题 5 映射 `b1-retrieval + b4-self-explanation`。示例未记录用户实测结果（演示数据）。
 - 判定规则：≥3/5、覆盖 2 章、用时 ≤12 分钟（限时 8 分钟的 1.5 倍）、错误集中在概念区分 → ready，可扩大到 8–10 题；达标但超时/某章 0 正确 → fragile，先做 1 组同章变式再重测；少于 3/5 或错误主要来自题干理解 → not ready，退回同章变式 1–2 个循环。
 - 扩大交错（8–10 题）：下一轮视小样本结果决定；仍不提示章节。
 - 限时模拟：跨块混合；结束后按块映射失分，不记录总分或百分比。
@@ -355,6 +355,6 @@ output: "both"
 
 - `state.json`：round=1；blocks 为 b1 pass/4、b2 partial/2、b3 fail/2、b4 pass/3；调度命令：`python scripts/schedule.py examples/demo/state.json`；输出见 `examples/demo/schedule-output.txt`。
 - `round-1.html`：单文件交互层；数据来自本文件第 3–4 节；答案默认收起、打印强制展开；`localStorage` 键 `exam-review-coach:demo-learning-science:round-1`；支持导出/导入进度 JSON。为了打开即见效果，示例内嵌 `initialState`（真实项目应设为 `null`）。
-- `handbook.pdf`：由 `assets/typst-handbook.typ` 编译（Typst 0.13.1，方正字族自用版）；页检记录：10 页，两遍编译页脚稳定，正文行高约 1.74 倍，逐页检查通过（封面、动作指南、诊断、4 个分块、主观题、5 题小样本、30 秒速查单页）；无文字溢出、遮挡或假粗。构建命令：
+- `handbook.pdf`：由 `assets/typst-handbook.typ` 编译（Typst 0.13.1，17 款方正字族语义版）；页检记录：14 页，两遍编译页脚稳定，正文与列表行高 1.74–1.86 倍，逐页检查通过（封面、动作指南、诊断、4 个分块各两页、主观题、5 题小样本、30 秒速查单页）；无文字溢出、遮挡或假粗。构建命令：
   `typst compile assets/typst-handbook.typ examples/demo/handbook.pdf`
 - 下一轮入口：先读 `state.json` → 跑 `schedule.py` → 先回补 `b3-interleaving` 与 `b2-spacing`，再开新块；`b1` 可拉长间隔，`b4` 常规保持。
