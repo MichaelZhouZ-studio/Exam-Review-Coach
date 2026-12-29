@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>学习科学导论 · 示例复习 · Round 1 | exam-review-coach</title>
+<style>
+  :root {
+    --paper: #f3eee4;
+    --panel: #fffdf8;
+    --panel-2: #faf6ec;
+    --ink: #211c17;
+    --ink-soft: #4b4136;
+    --muted: #74695a;
+    --line: #d8cdbb;
+    --line-strong: #b9a98e;
+    --accent: #b23a2b;
+    --accent-deep: #8e2a1e;
+    --accent-soft: #f9e9e4;
+    --gold: #a67c1a;
+    --gold-deep: #7a5a0c;
+    --gold-soft: #fbf3d9;
+    --blue: #2f5a78;
+    --blue-soft: #eaf2f7;
+    --green: #2f6b4f;
+    --green-soft: #e9f3ec;
+    --amber: #9a6410;
+    --amber-soft: #fbf0dc;
+    --red: #a93226;
+    --red-soft: #fae9e6;
+    --shadow: 0 1px 0 rgba(33, 28, 23, .04), 0 10px 30px rgba(33, 28, 23, .05);
+    --sans: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+    --mono: "Consolas", "SFMono-Regular", "Cascadia Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: #f0d9a8; color: var(--ink); }
+  a { color: var(--accent-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  button, textarea, input { font: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.28; margin: 0; letter-spacing: .01em; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding: 0; }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 4px;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* 顶栏 */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(243, 238, 228, .96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 10px; margin-right: auto; min-width: 0;
+  }
+  .brand-mark {
+    font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 12px; color: var(--muted); letter-spacing: .06em; white-space: nowrap;
+  }
+  .top-summary {
+    font-size: 12.5px; color: var(--ink-soft); white-space: nowrap;
+    border-left: 1px solid var(--line-strong); padding-left: 14px;
+  }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--line-strong); background: var(--panel);
+    color: var(--ink); padding: 7px 11px; border-radius: 4px; font-size: 13px; line-height: 1.2;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .btn:hover { background: #fff; border-color: var(--ink-soft); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn-primary:hover { background: #3a3026; border-color: #3a3026; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-accent:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+  .btn-ghost { background: transparent; }
+  .btn-sm { padding: 5px 9px; font-size: 12.5px; }
+
+  .storage-banner {
+    max-width: 1120px; margin: 12px auto 0; padding: 10px 14px;
+    background: var(--amber-soft); border: 1px solid #e7c98f; color: #6e4505;
+    border-radius: 4px; font-size: 13px;
+  }
+  .storage-banner[hidden] { display: none; }
+
+  /* 主容器 */
+  .shell { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
+  .hero {
+    padding: 12px 0 28px; border-bottom: 2px solid var(--ink);
+    margin-bottom: 26px;
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--accent-deep); font-weight: 700;
+  }
+  .kicker::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
+  .hero h1 {
+    margin-top: 14px; font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800;
+    letter-spacing: .01em; color: var(--ink);
+  }
+  .hero .subtitle {
+    margin-top: 6px; font-family: var(--serif); font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--ink-soft); font-weight: 600;
+  }
+  .hero .lead {
+    margin-top: 16px; max-width: 78ch; color: var(--ink-soft); font-size: 16px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--panel); border: 1px solid var(--line);
+    padding: 4px 9px; border-radius: 2px; font-size: 12.5px; color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .chip strong { color: var(--ink); font-weight: 700; }
+  .chip.verify { background: var(--gold-soft); border-color: #e1cd96; color: var(--gold-deep); }
+  .chip.warn { background: var(--red-soft); border-color: #e7bbb4; color: var(--accent-deep); }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    box-shadow: var(--shadow); padding: 22px 24px; margin: 0 0 22px;
+  }
+  .panel-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    margin-bottom: 14px;
+  }
+  .panel-title {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .panel-no {
+    font-family: var(--serif); font-weight: 700; color: var(--accent); font-size: 13px;
+    letter-spacing: .08em; border: 1px solid var(--accent); padding: 1px 6px; border-radius: 2px;
+    white-space: nowrap;
+  }
+  .panel h2 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 800; }
+  .panel-note { color: var(--muted); font-size: 12.5px; text-align: right; max-width: 46ch; }
+
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .diag-item {
+    border: 1px solid var(--line); border-left: 3px solid var(--line-strong);
+    padding: 12px 14px; background: var(--panel-2); border-radius: 2px;
+  }
+  .diag-item h3 {
+    font-family: var(--sans); font-size: 12px; color: var(--muted);
+    letter-spacing: .08em; margin-bottom: 4px; font-weight: 700;
+  }
+  .diag-item p { font-size: 13.5px; color: var(--ink-soft); }
+  .diag-item.accent { border-left-color: var(--accent); }
+  .diag-item.gold { border-left-color: var(--gold); }
+  .diag-item.green { border-left-color: var(--green); }
+  .prereq {
+    margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 12px 14px; background: #fff; border: 1px dashed var(--line-strong); border-radius: 2px;
+  }
+  .prereq-label { font-size: 12px; color: var(--muted); letter-spacing: .06em; margin-right: 2px; }
+  .prereq-step {
+    font-family: var(--serif); font-weight: 700; font-size: 13.5px; padding: 3px 9px;
+    background: var(--gold-soft); border: 1px solid #e1cd96; color: var(--gold-deep); border-radius: 2px;
+  }
+  .prereq-arrow { color: var(--accent); font-weight: 700; }
+  .not-list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 13px; }
+  .not-list span::before { content: "×"; color: var(--accent); font-weight: 700; margin-right: 5px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th {
+    background: #2c261f; color: #f7f2e6; font-weight: 700; font-size: 12.5px;
+    letter-spacing: .04em; white-space: nowrap;
+  }
+  tbody tr:nth-child(even) td { background: #faf7f0; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.slot { font-family: var(--mono); font-weight: 700; color: var(--accent-deep); white-space: nowrap; }
+  td.pass-cell { color: #24563e; }
+  td.fail-cell { color: #7e2a1f; }
+
+  /* 分块导航 */
+  .block-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px;
+    padding: 10px 0 0;
+  }
+  .block-nav a {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    background: var(--panel); border: 1px solid var(--line); color: var(--ink-soft);
+    padding: 5px 10px; border-radius: 2px; font-size: 12.5px;
+  }
+  .block-nav a:hover { border-color: var(--ink-soft); color: var(--ink); }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: #c9bfae; flex: 0 0 auto; }
+  .block-nav a[data-status="pass"] .nav-dot { background: var(--green); }
+  .block-nav a[data-status="partial"] .nav-dot { background: var(--gold); }
+  .block-nav a[data-status="fail"] .nav-dot { background: var(--red); }
+
+  /* 块卡片 */
+  .block-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    box-shadow: var(--shadow); margin: 0 0 24px; overflow: hidden;
+    scroll-margin-top: 76px;
+  }
+  .block-head {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px 24px 16px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #fffdf8, #fbf7ee);
+  }
+  .block-index {
+    flex: 0 0 auto; font-family: var(--serif); font-weight: 800; font-size: 34px;
+    line-height: 1; color: var(--accent); letter-spacing: -.02em; padding-top: 2px;
+  }
+  .block-title-wrap { min-width: 0; flex: 1; }
+  .block-id {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    letter-spacing: .02em; margin-bottom: 3px;
+  }
+  .block-head h3 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 800; }
+  .block-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; line-height: 1.5;
+    padding: 2px 7px; border: 1px solid var(--line); border-radius: 2px; white-space: nowrap;
+    color: var(--ink-soft); background: #fff;
+  }
+  .badge.time { font-family: var(--mono); color: var(--ink-soft); }
+  .badge.tag { background: var(--panel-2); color: var(--muted); }
+  .badge.verify { background: var(--gold-soft); border-color: #e1cd96; color: var(--gold-deep); }
+  .badge.verify.single-source { background: var(--blue-soft); border-color: #b9d2e1; color: var(--blue); }
+  .badge.status { font-weight: 700; }
+  .block-card[data-status="pass"] .badge.status { background: var(--green-soft); border-color: #a9cdb8; color: var(--green); }
+  .block-card[data-status="partial"] .badge.status { background: var(--gold-soft); border-color: #e1cd96; color: var(--gold-deep); }
+  .block-card[data-status="fail"] .badge.status { background: var(--red-soft); border-color: #e7bbb4; color: var(--accent-deep); }
+  .badge.status[data-status="none"] { color: var(--muted); background: #f5f1e8; }
+
+  .block-body { padding: 20px 24px 24px; }
+  .block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .info-box {
+    border: 1px solid var(--line); border-radius: 2px; padding: 13px 14px;
+    background: #fff;
+  }
+  .info-box.skeleton { border-top: 3px solid var(--ink); }
+  .info-box.anchor { border-top: 3px solid var(--gold); background: var(--gold-soft); }
+  .info-box.soul { border-top: 3px solid var(--blue); background: var(--blue-soft); }
+  .info-box h4 {
+    font-family: var(--sans); font-size: 12px; letter-spacing: .08em; color: var(--muted);
+    margin-bottom: 8px; font-weight: 700;
+  }
+  .kw-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw {
+    font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--ink);
+    padding: 4px 9px; background: #fff; border: 1px solid var(--line-strong); border-radius: 2px;
+  }
+  .kw-sep { color: var(--line-strong); align-self: center; }
+  .anchor p { font-size: 14px; color: var(--ink); }
+  .soul ol { padding-left: 1.35em; font-size: 14px; color: var(--ink); }
+  .soul li + li { margin-top: 4px; }
+  .sources {
+    margin-top: 12px; padding: 10px 12px; border-left: 2px solid var(--line-strong);
+    background: var(--panel-2); font-size: 12px; color: var(--muted); line-height: 1.65;
+  }
+  .sources strong { color: var(--ink-soft); }
+  .sources ul { list-style: none; margin-top: 3px; }
+  .sources li { overflow-wrap: anywhere; }
+
+  /* 自测 */
+  .test-head {
+    margin: 24px 0 10px; display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .test-head h4 { font-size: 1.1rem; font-family: var(--serif); font-weight: 800; }
+  .test-hint { font-size: 12.5px; color: var(--muted); }
+  .print-note { display: none; }
+  .question {
+    border: 1px solid var(--line); border-radius: 2px; margin: 0 0 10px; background: #fff;
+  }
+  .q-head {
+    display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px 0;
+  }
+  .q-no {
+    flex: 0 0 auto; font-family: var(--mono); font-weight: 700; font-size: 12px;
+    color: var(--accent-deep); padding-top: 2px;
+  }
+  .q-main { min-width: 0; flex: 1; }
+  .q-type {
+    display: inline-block; font-size: 11px; line-height: 1.5; padding: 1px 6px;
+    border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink-soft);
+    background: var(--panel-2); margin-right: 6px; vertical-align: 1px;
+  }
+  .q-type.core { border-color: #e1cd96; background: var(--gold-soft); color: var(--gold-deep); }
+  .q-prompt { font-size: 14.5px; color: var(--ink); }
+  .q-foot {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 9px 14px 12px 44px;
+  }
+  .q-points-count { font-size: 12px; color: var(--muted); margin-right: auto; }
+  .answer-toggle {
+    appearance: none; border: 1px solid var(--accent); background: #fff; color: var(--accent-deep);
+    padding: 5px 10px; border-radius: 2px; font-size: 12.5px; line-height: 1.2; font-weight: 700;
+  }
+  .answer-toggle:hover { background: var(--accent-soft); }
+  .answer-toggle[aria-expanded="true"] { background: var(--accent); color: #fff; }
+  .answer-body {
+    display: none; margin: 0 14px 14px 44px; padding: 12px 14px;
+    background: var(--panel-2); border: 1px dashed var(--line-strong); border-top: 2px solid var(--accent);
+  }
+  .answer.open .answer-body { display: block; }
+  .answer-body h5 {
+    font-family: var(--sans); font-size: 11.5px; letter-spacing: .08em; color: var(--muted);
+    margin: 0 0 4px; font-weight: 700;
+  }
+  .answer-text { font-size: 14px; color: var(--ink); }
+  .points { margin: 10px 0 0; padding: 10px 12px 10px 28px; background: #fff; border: 1px solid var(--line); border-radius: 2px; }
+  .points li { font-size: 13.5px; color: var(--ink-soft); }
+  .points li + li { margin-top: 3px; }
+  .analysis { margin-top: 9px; font-size: 13px; color: var(--muted); }
+  .analysis strong { color: var(--accent-deep); }
+
+  .criteria-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px;
+  }
+  .criterion {
+    border: 1px solid var(--line); border-top: 3px solid var(--line-strong);
+    background: var(--panel-2); padding: 10px 12px; border-radius: 2px;
+  }
+  .criterion h5 { font-family: var(--sans); font-size: 11.5px; letter-spacing: .06em; margin: 0 0 4px; }
+  .criterion p { font-size: 13px; color: var(--ink-soft); }
+  .criterion.pass { border-top-color: var(--green); background: var(--green-soft); }
+  .criterion.pass h5 { color: var(--green); }
+  .criterion.partial { border-top-color: var(--gold); background: var(--gold-soft); }
+  .criterion.partial h5 { color: var(--gold-deep); }
+  .criterion.fail { border-top-color: var(--red); background: var(--red-soft); }
+  .criterion.fail h5 { color: var(--accent-deep); }
+
+  .fail-branch {
+    margin-top: 10px; padding: 11px 14px; background: var(--red-soft);
+    border-left: 3px solid var(--accent); font-size: 13px; color: #5d2a22;
+  }
+  .fail-branch strong { color: var(--accent-deep); }
+
+  /* 自评区 */
+  .eval-box {
+    margin-top: 18px; padding: 14px 16px; border: 1px solid var(--ink);
+    background: #fff; border-radius: 2px;
+  }
+  .eval-title {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .eval-title h4 { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; }
+  .eval-title span { font-size: 12px; color: var(--muted); }
+  .eval-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+  .eval-label { flex: 0 0 62px; font-size: 12.5px; color: var(--muted); }
+  .seg, .conf { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .seg-btn, .conf-btn {
+    appearance: none; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-soft);
+    padding: 5px 10px; border-radius: 2px; font-size: 12.5px; line-height: 1.3;
+  }
+  .seg-btn:hover, .conf-btn:hover { border-color: var(--ink-soft); }
+  .seg-btn[aria-pressed="true"][data-value="pass"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .seg-btn[aria-pressed="true"][data-value="partial"] { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .seg-btn[aria-pressed="true"][data-value="fail"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .conf-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .conf-hint { font-size: 11.5px; color: var(--muted); }
+  .note-label { display: block; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .note-label textarea {
+    display: block; width: 100%; margin-top: 4px; resize: vertical; min-height: 58px;
+    border: 1px solid var(--line-strong); border-radius: 2px; padding: 8px 10px;
+    background: var(--panel); color: var(--ink); font-size: 13.5px; line-height: 1.6;
+  }
+  .note-label textarea::placeholder { color: #a29483; }
+  .eval-foot {
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 8px; font-size: 12px; color: var(--muted);
+  }
+  .eval-state.saved { color: var(--green); font-weight: 700; }
+  .eval-state.pending { color: var(--amber); }
+
+  /* 存疑区 */
+  .unscored-item {
+    border: 1px solid #e7bbb4; border-left: 4px solid var(--accent); background: var(--red-soft);
+    padding: 12px 14px; border-radius: 2px; margin-top: 10px;
+  }
+  .unscored-item h4 { font-family: var(--serif); font-size: 15px; margin: 4px 0 4px; }
+  .unscored-item p { font-size: 13px; color: #5d2a22; }
+  .unscored-item .source { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+  /* 文末进度 */
+  .progress-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+  .summary-box { border: 1px solid var(--line); padding: 14px; background: var(--panel-2); border-radius: 2px; }
+  .summary-counts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .count-pill {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; min-width: 96px;
+    border: 1px solid var(--line); background: #fff; border-radius: 2px; font-size: 12.5px; color: var(--ink-soft);
+  }
+  .count-pill b { font-family: var(--serif); font-size: 19px; line-height: 1; color: var(--ink); }
+  .count-pill.pass b { color: var(--green); }
+  .count-pill.partial b { color: var(--gold-deep); }
+  .count-pill.fail b { color: var(--accent-deep); }
+  .paper-box { border: 1px dashed var(--line-strong); padding: 14px; background: #fff; border-radius: 2px; }
+  .paper-row {
+    display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center;
+    padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+  }
+  .paper-row:last-child { border-bottom: 0; }
+  .paper-box .box { width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); display: inline-block; }
+  .paper-box .box.green { border-color: var(--green); }
+  .paper-box .box.amber { border-color: var(--gold); }
+  .paper-box .box.red { border-color: var(--accent); }
+  .paper-legend { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .paper-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+  footer {
+    max-width: 1120px; margin: 0 auto; padding: 0 20px 40px;
+    color: var(--muted); font-size: 12px;
+  }
+  footer p + p { margin-top: 4px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 4px;
+    font-size: 13px; box-shadow: 0 8px 26px rgba(0,0,0,.18); opacity: 0; pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease; z-index: 60; max-width: min(92vw, 520px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { background: #7d2419; }
+
+  @media (max-width: 820px) {
+    .diag-grid, .block-grid, .progress-grid { grid-template-columns: 1fr; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 9px 14px; }
+    .brand-sub { display: none; }
+    .top-summary { border-left: 0; padding-left: 0; }
+    .shell { padding: 22px 14px 56px; }
+    .panel, .block-head, .block-body { padding-left: 16px; padding-right: 16px; }
+    .block-index { font-size: 28px; }
+    .answer-body { margin-left: 14px; }
+    .q-foot { padding-left: 14px; }
+    .q-head { flex-wrap: nowrap; }
+    .panel-head { flex-direction: column; }
+    .panel-note { text-align: left; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 15px; }
+    .btn { padding: 7px 9px; }
+    .seg-btn { padding: 6px 8px; }
+    .block-head { gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 13mm 12mm 15mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.55; color: #111; }
+    .no-print, .topbar, .block-nav, .answer-toggle, .eval-box, .toast, .skip-link, .storage-banner, #btn-print, #btn-export, #btn-import, #btn-reset, #import-file { display: none !important; }
+    .shell { max-width: none; padding: 0; }
+    .hero { padding-top: 0; margin-bottom: 12px; border-bottom: 1.5pt solid #111; }
+    .hero h1 { font-size: 25pt; }
+    .hero .lead { font-size: 10.5pt; }
+    .panel, .block-card { box-shadow: none; border: .6pt solid #999; break-inside: auto; margin-bottom: 12px; }
+    .panel { padding: 10px 12px; }
+    .block-card { margin-bottom: 14px; }
+    .block-head { background: #fff !important; padding: 10px 12px; border-bottom: .6pt solid #bbb; }
+    .block-body { padding: 10px 12px 12px; }
+    .block-index { font-size: 22pt; }
+    .block-head h3 { font-size: 16pt; }
+    .print-note {
+      display: block; margin: 8px 0 0; padding: 6px 8px; border: .6pt dashed #777;
+      background: #fff; font-size: 9pt; color: #333;
+    }
+    .info-box, .criterion, .answer-body, .unscored-item, .summary-box, .paper-box { break-inside: avoid; }
+    .question { break-inside: avoid; border: .6pt solid #999; }
+    .answer-body {
+      display: block !important; background: #fafafa !important; margin: 0 10px 10px 34px;
+      padding: 8px 10px; border: .6pt dashed #777; border-top: 1.2pt solid #b23a2b;
+    }
+    .answer-toggle { display: none !important; }
+    .q-foot { padding-bottom: 4px; }
+    .criteria-grid { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .criterion { padding: 6px 8px; }
+    .criterion p { font-size: 9pt; }
+    .eval-box { display: none !important; }
+    .block-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .table-wrap { overflow: visible; }
+    table { min-width: 0; font-size: 9pt; }
+    th { background: #222 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .chip, .badge, .kw, .prereq-step, .criterion, .fail-branch, .unscored-item, .badge.status, .badge.verify {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .progress-grid { grid-template-columns: 1fr 1fr; }
+    a { color: #111; text-decoration: none; }
+    footer { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">exam-review-coach</span>
+      <span class="brand-sub">ROUND 1 · 交互层</span>
+    </div>
+    <div class="top-summary" id="top-summary" aria-live="polite">已自评 0 / 4</div>
+    <div class="top-actions">
+      <button class="btn btn-sm" type="button" id="btn-export">导出进度</button>
+      <button class="btn btn-sm" type="button" id="btn-import">导入进度</button>
+      <button class="btn btn-sm btn-primary" type="button" id="btn-print">打印 / 存 PDF</button>
+      <button class="btn btn-sm btn-ghost" type="button" id="btn-reset">清空本页</button>
+    </div>
+  </div>
+</header>
+<div class="storage-banner no-print" id="storage-warning" role="status" hidden>
+  当前浏览器无法使用自动保存（可能是无痕模式、隐私设置或本地文件限制）。请每次自评后点“导出进度”保存 JSON 备份；不要关闭页面后再回来。
+</div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="page-title">
+    <span class="kicker" id="hero-kicker"></span>
+    <h1 id="page-title"></h1>
+    <p class="subtitle" id="hero-subtitle"></p>
+    <p class="lead" id="hero-lead"></p>
+    <div class="chips" id="hero-chips"></div>
+  </section>
+
+  <section class="panel" id="diagnosis" aria-labelledby="diagnosis-title">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-no">01</span>
+        <h2 id="diagnosis-title">诊断卡与先修链</h2>
+      </div>
+      <p class="panel-note">先读这里，再开始；本轮只做分块地图里的事。</p>
+    </div>
+    <div class="diag-grid" id="diagnosis-grid"></div>
+    <div class="prereq" id="prereq"></div>
+    <div class="not-list" id="not-this-round"></div>
+  </section>
+
+  <section class="panel" id="guide" aria-labelledby="guide-title">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-no">02</span>
+        <h2 id="guide-title">动作指南（约 120 分钟）</h2>
+      </div>
+      <p class="panel-note">每个时段只回答三件事：做什么、做到什么算过、不过怎么办。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">时段</th><th scope="col">动作</th><th scope="col">做到什么算过</th><th scope="col">不过怎么办</th></tr>
+        </thead>
+        <tbody id="guide-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="blocks" aria-label="分块自测">
+    <div class="block-nav no-print" id="block-nav" aria-label="块导航"></div>
+    <div id="block-list"></div>
+  </section>
+
+  <section class="panel" id="unscored" aria-labelledby="unscored-title">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-no">04</span>
+        <h2 id="unscored-title">原文与存疑（不计分）</h2>
+      </div>
+      <p class="panel-note">正文可见；不进入自测得分点，也不计入正确率分母。</p>
+    </div>
+    <div id="unscored-list"></div>
+  </section>
+
+  <section class="panel" id="progress" aria-labelledby="progress-title">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="panel-no">05</span>
+        <h2 id="progress-title">本轮进度与纸质回补</h2>
+      </div>
+      <p class="panel-note">本页只统计自评状态，不计算分数或百分比；状态可由“导出进度”交给 agent。</p>
+    </div>
+    <div class="progress-grid">
+      <div class="summary-box">
+        <p style="font-size:13px;color:var(--muted)">已核实块的自评汇总（不是分数）</p>
+        <div class="summary-counts" id="summary-counts"></div>
+        <p class="paper-note" id="summary-note"></p>
+        <div class="links no-print">
+          <button class="btn btn-accent btn-sm" type="button" id="btn-export-2">导出进度 JSON</button>
+          <button class="btn btn-sm" type="button" id="btn-import-2">导入进度 JSON</button>
+        </div>
+      </div>
+      <div class="paper-box">
+        <p class="paper-legend">纸质/离线用法：遮住上面的答案区，用红黄绿自评；勾选只作个人记录。</p>
+        <div id="paper-rows"></div>
+        <p class="paper-note">红 = 漏 ≥2 点或案例错配；黄 = 卡但能过；绿 = 不提示仍能全对。也可打印后沿答案区上缘折页遮盖。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="footer-note"></p>
+  <p>隐私：本页不联网、不上传；进度只保存在当前浏览器 localStorage，或由你主动导出的 JSON 文件。</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="course-data">{
+  "meta": {
+    "courseId": "demo-learning-science",
+    "title": "学习科学导论",
+    "subtitle": "示例复习 · 动作指南",
+    "kicker": "EXAM REVIEW COACH · ROUND 1",
+    "lead": "这是一份动作指南，不是资料书：每块先看骨架与案例 → 合上资料闭卷作答 → 展开答案对照 → 自评并写一句错因。",
+    "round": 1,
+    "chips": [
+      "资料档位：有课件 + 作业例题",
+      "轮次：两轮以上 → HTML 交互",
+      "天数约束：4–7 天（只作预算）",
+      "核实：4 块得分点已核实；1 条存疑不计分"
+    ],
+    "printNote": "打印版：答案已强制展开。请沿答案区上缘折叠或遮盖后再自测；红/黄/绿勾选格在文末。",
+    "footer": "由 exam-review-coach 生成 · 单文件离线可用 · 答案默认收起 / 打印自动展开 · 示例数据均为虚构"
+  },
+  "diagnosis": {
+    "abundance": "只有课件 + 作业例题（无往年题）→ 按标题层级、展开度、例题密度推断权重；不押原题。",
+    "roundPlan": "两轮以上 → 本轮 HTML 交互 + state.json；下一轮按调度回补；这一轮结果不再作为下一轮输入时，再转 Typst 只读打印。",
+    "budget": "4–7 天 / 每天 60 分钟：本轮 4 块，每块约 20 分钟；天数只决定块数与间隔，不决定格式。",
+    "verification": "得分点只来自 multi-source / single-source；disputed / unverified 原文可见，但不进自测得分点与正确率分母。",
+    "prereq": [
+      "提取练习",
+      "间隔调度",
+      "交错练习",
+      "自我解释"
+    ],
+    "notThisRound": [
+      "不押原题，不出“必考题/预测题”",
+      "不把课件逐页转成文字墙",
+      "不在用户作答前先给完整机制"
+    ]
+  },
+  "guide": [
+    {
+      "slot": "0–5 分钟",
+      "action": "读诊断卡与先修链；确认本轮只做 4 块，先做提取练习。",
+      "pass": "能说出先修顺序，并指出本轮不做什么。",
+      "fail": "回到诊断卡；不翻正文、不提前开新块。"
+    },
+    {
+      "slot": "5–80 分钟",
+      "action": "逐块：读骨架 / 锚定案例 / 灵魂三问 → 合上资料闭卷作答 → 展开答案 → 自评。",
+      "pass": "每块都有 pass / partial / fail + 1–5 信心 + 一句话错因。",
+      "fail": "遗漏 ≥2 个核心要点或案例错配 → 最小补丁，换情境平行题重测；连续两次不过 → 降级。"
+    },
+    {
+      "slot": "80–100 分钟",
+      "action": "做 5 题跨章小样本（题面不提示章节）；“卡但能过”才扩大到 8–10 题。",
+      "pass": "≥3/5，至少覆盖 2 章，用时不超过限时的 1.5 倍，错误集中在概念区分。",
+      "fail": "退回同章变式 1–2 个循环；言语材料若因题干歧义失分，同样退回。"
+    },
+    {
+      "slot": "100–120 分钟",
+      "action": "导出进度 JSON；按 schedule.py 结果写“最终回补清单”，只列仍不稳的块。",
+      "pass": "优先回补只含 fail / partial / pass 且信心 ≤2；高信心块进入可拉长间隔。",
+      "fail": "先核实存疑条目；不把 unverified 计入得分，也不要求用户手抄 JSON。"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "b1-retrieval",
+      "index": "01",
+      "title": "提取练习",
+      "minutes": 22,
+      "tags": [
+        "[课件 §1]",
+        "[作业例题 1]"
+      ],
+      "verify": "multi-source",
+      "sources": [
+        "Roediger & Karpicke (2006), Psychological Science, 17(3), 249–255. DOI: 10.1111/j.1467-9280.2006.01693.x",
+        "Adesope, Trevisan & Sundararajan (2017), Review of Educational Research, 87(3), 659–701. DOI: 10.3102/0034654316689306"
+      ],
+      "skeleton": [
+        "先提取，后核对",
+        "努力提取",
+        "反馈纠正",
+        "长期保持"
+      ],
+      "anchor": "一位同学把同一章连续重读三遍，合上书却只能说出零散词句。请判断：他缺的是哪个环节？给出一个不超过 10 分钟的替代动作。",
+      "soul": [
+        "为什么“读过”不等于“记得”？",
+        "提取在什么条件下才有效？",
+        "如果这位同学只是把书再读一遍，会发生什么？"
+      ],
+      "test": [
+        {
+          "id": "b1-q1",
+          "type": "简答",
+          "prompt": "合上书，写出提取练习的 3 个核心要点。不要先翻资料。",
+          "points": [
+            "先尝试从记忆中提取，而不是重复阅读",
+            "提取要付出努力，并针对要提取的内容",
+            "提取后用反馈纠正错误，再进入下一次提取"
+          ],
+          "answer": "① 先尝试从记忆中提取；② 提取需要付出努力；③ 提取后用反馈纠正，再提取。",
+          "analysis": "只写“多做题”不算，必须体现“先提取、再核对”。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b1-q2",
+          "type": "案例判断",
+          "prompt": "用锚定案例作答：问题出在哪？给一个不超过 10 分钟的替代动作。",
+          "points": [
+            "判断：缺的是提取练习，不是阅读遍数",
+            "替代动作：合上书回忆 / 自测，再核对",
+            "改法包含反馈：对照后纠正，再闭卷回忆一次"
+          ],
+          "answer": "问题在于只有重读、没有先提取。改法：合上书用 5 分钟回忆本章框架并写要点，再打开资料核对，把漏掉的点重新闭卷回忆一次。",
+          "analysis": "案例必须与“提取练习”匹配；若归因为“间隔不够”或“态度问题”，判案例错配。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b1-q3",
+          "type": "因果链填空",
+          "prompt": "补全：因为提取时 ______ → 所以记忆痕迹被 ______ → 因此长期保持 ______。",
+          "points": [
+            "提取需要主动从记忆中重建",
+            "相关记忆通路被再次激活 / 修改",
+            "长期保持更可能加强（相对于只重读）"
+          ],
+          "answer": "因为提取时需要主动重建 → 所以相关记忆通路被再次激活并修改 → 因此之后的提取更容易、长期保持更好。",
+          "analysis": "断点通常在第二步：只写“记住了”而没有“重建 / 修改”。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b1-q4",
+          "type": "为什么变体",
+          "prompt": "为什么“重读三遍”会让人感觉很熟，却不一定在考试时想得起来？",
+          "points": [
+            "重读带来熟悉感，不等于独立提取能力",
+            "考试要求在没有线索时主动提取",
+            "只重读缺少提取练习与反馈"
+          ],
+          "answer": "重读时答案就在眼前，产生熟悉感；但考试要在没有资料时主动提取，重读没有训练这条提取通路。",
+          "analysis": "要同时说清“熟悉感≠可提取”和“缺少提取练习”。",
+          "scorable": true,
+          "core": true
+        }
+      ],
+      "criteria": {
+        "pass": "核心要点遗漏 0–1；案例判断与改法都指向提取练习；因果链不断；confidence ≥3。",
+        "partial": "要点遗漏 0–1 且案例匹配，但因果链第 2 步需提示，或 confidence ≤2。",
+        "fail": "核心要点遗漏 ≥2；或把问题归为“间隔不够 / 态度问题”等与案例错配；或因果链把重读当提取。"
+      },
+      "failBranch": "最小补丁：只补“提取需要努力重建”这一点，给“合上书回忆 → 核对 → 再回忆”的对照；平行题：换一个“只看例题不动笔”的情境，重新判断并给改法。连续两次不过 → 拆成只回忆 1 个要点的小块。"
+    },
+    {
+      "id": "b2-spacing",
+      "index": "02",
+      "title": "间隔调度",
+      "minutes": 20,
+      "tags": [
+        "[课件 §2]",
+        "[作业例题 2]"
+      ],
+      "verify": "multi-source",
+      "sources": [
+        "Cepeda, Pashler, Vul, Wixted & Rohrer (2006), Psychological Bulletin, 132(3), 354–380. DOI: 10.1037/0033-2909.132.3.354",
+        "Dunlosky et al. (2013), Psychological Science in the Public Interest, 14(1), 4–58. DOI: 10.1177/1529100612453266"
+      ],
+      "skeleton": [
+        "分散 > 集中",
+        "匹配保持期",
+        "提取失败也有价值",
+        "按自测调节"
+      ],
+      "anchor": "两位同学都要在 7 天后考试：A 一次连练 3 小时；B 分 3 次、每次 1 小时，中间隔开。只能再改一个变量，你改什么？为什么？",
+      "soul": [
+        "为什么分散练习通常优于集中练习？",
+        "间隔是越长越好吗？",
+        "如果 B 三次都只是重读，会怎样？"
+      ],
+      "test": [
+        {
+          "id": "b2-q1",
+          "type": "简答",
+          "prompt": "写出间隔安排的 3 个核心要点。",
+          "points": [
+            "把练习分散到多次，而不是一次集中",
+            "间隔长度要与保持时间 / 考试时间匹配",
+            "间隔中的练习要结合提取，并按自测结果调节"
+          ],
+          "answer": "① 分散到多次；② 间隔与保持期 / 考试时间匹配；③ 每次尽量用提取，并按自测结果调节下一次间隔。",
+          "analysis": "只写“隔几天复习”不算，缺少“与保持期匹配”和“按自测调节”。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b2-q2",
+          "type": "案例判断",
+          "prompt": "用锚定案例判断：B 的安排好在哪里？只能再改一个变量，你改什么？",
+          "points": [
+            "判断：B 体现了分散练习，优于一次集中",
+            "再改的变量：把三次重读改成闭卷提取 / 自测",
+            "说明间隔要与 7 天后的考试匹配，不是越长越好"
+          ],
+          "answer": "B 把练习分散到三次，体现了分散练习。再改的变量是把三次重读都改成闭卷提取与核对；因为只分散、不提取，仍然缺少提取练习。间隔长度要匹配 7 天后的考试。",
+          "analysis": "如果只答“B 更轻松”或“间隔越长越好”，判概念不清。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b2-q3",
+          "type": "因果链填空",
+          "prompt": "补全：因为每次分散练习之间 ______ → 所以每次都需要 ______ → 因此长期保持 ______，但间隔要与 ______ 匹配。",
+          "points": [
+            "遗忘了一部分，需要重新提取",
+            "付出一次提取努力",
+            "比连续集中更稳固",
+            "目标保持时间 / 考试时间匹配"
+          ],
+          "answer": "因为每次分散练习之间遗忘了一部分、需要重新提取 → 所以每次都要付出提取努力 → 因此长期保持比连续集中更稳固，但间隔要与目标保持时间匹配。",
+          "analysis": "断点常在最后一空：漏掉“与保持期 / 考试时间匹配”。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b2-q4",
+          "type": "为什么变体",
+          "prompt": "为什么“间隔越长越好”不成立？请给出至少一个条件。",
+          "points": [
+            "间隔要与保持期 / 考试时间匹配",
+            "过长间隔可能导致大量遗忘、重新学习成本上升",
+            "还要看材料难度与每天可用时间"
+          ],
+          "answer": "间隔不是独立变量：它要和目标保持时间匹配。间隔过长会忘得太多，重新学习成本上升；过短又接近集中练习。还要受材料难度和每天可用时间约束。",
+          "analysis": "只写“会忘”不够，要说出“与保持期匹配”这个条件。",
+          "scorable": true,
+          "core": true
+        }
+      ],
+      "criteria": {
+        "pass": "要点遗漏 0–1；案例中同时指出“分散”与“把重读改成提取”；因果链不断；confidence ≥3。",
+        "partial": "要点遗漏 0–1 且案例匹配，但漏掉“按自测调节”或因果链最后一空需提示，或 confidence ≤2。",
+        "fail": "核心要点遗漏 ≥2；或认为“间隔固定越长越好”；或把三次重读当成完整间隔练习。"
+      },
+      "failBranch": "最小补丁：只补“间隔由自测结果调节，不固定天数”；对比“连练 3 小时 / 分 3 次各 1 小时 / 分 3 次提取”三种安排；平行题：换一个 3 天后小测的情境，重排三次练习并说明理由。连续两次不过 → 退回先修“提取练习”。"
+    },
+    {
+      "id": "b3-interleaving",
+      "index": "03",
+      "title": "交错练习",
+      "minutes": 22,
+      "tags": [
+        "[课件 §3]",
+        "[作业例题 3]"
+      ],
+      "verify": "multi-source",
+      "sources": [
+        "Rohrer (2012), Educational Psychology Review, 24(3), 355–367. DOI: 10.1007/s10648-012-9201-3",
+        "Brunmair & Richter (2019), Psychological Bulletin, 145(11), 1029–1052. DOI: 10.1037/bul0000209"
+      ],
+      "skeleton": [
+        "跨章混合",
+        "不提示章节",
+        "辨析相似概念",
+        "材料有边界"
+      ],
+      "anchor": "甲同学按章节刷完 A 章 10 题再刷 B 章 10 题，刷题时正确率很高；一周后混合考试，却分不清该用 A 还是 B。请判断缺了什么，并设计一个更合适的练习顺序。",
+      "soul": [
+        "为什么“分块刷完”不等于“考试时会选方法”？",
+        "交错练习在什么材料上更可能有效？",
+        "如果混合后正确率骤降，是坏事吗？"
+      ],
+      "test": [
+        {
+          "id": "b3-q1",
+          "type": "简答",
+          "prompt": "写出交错练习的 3 个核心要点。",
+          "points": [
+            "把不同章节 / 题型混合安排，而不是整块刷完再换",
+            "混合时不提前提示该用哪一章 / 哪个方法",
+            "目的是训练区分相似概念与选择策略；效果受材料类型影响"
+          ],
+          "answer": "① 不同章节 / 题型混合；② 不提示章节或方法；③ 训练辨别与选择策略，但效果受材料类型影响。",
+          "analysis": "把交错说成“随机出题”或“多刷综合卷”都不准确。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b3-q2",
+          "type": "案例判断",
+          "prompt": "用锚定案例判断：甲的问题是什么？怎么改？",
+          "points": [
+            "判断：分块刷题只练了“当前题用什么”，缺少“先判断用哪个”",
+            "改法：把 A/B 题混排，题面不标章节",
+            "若材料是言语类，先小样本测试；不行退回同章变式"
+          ],
+          "answer": "甲的问题是分块练习时不需要自己判断用 A 还是 B；改法是把 A、B 题混排，题面不标章节。若材料属于言语类，先做小样本测试，效果不好就退回同章变式。",
+          "analysis": "只答“多做综合题”没有指出“不提示章节”和“辨析选择”。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b3-q3",
+          "type": "因果链填空",
+          "prompt": "补全：因为分块练习时 ______ → 所以考试混合时 ______ → 因此交错练习要 ______。",
+          "points": [
+            "不需要先判断该用哪种方法",
+            "需要自己选择方法，容易错配",
+            "在混合题中训练辨别线索"
+          ],
+          "answer": "因为分块练习时不需要先判断该用哪种方法 → 所以考试混合时需要自己选择，容易错配 → 因此交错练习要在混合题中训练辨别线索。",
+          "analysis": "断点常在第二步：没有说明“选择 / 辨别”才是被训练的能力。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b3-q4",
+          "type": "为什么变体",
+          "prompt": "为什么交错练习对某些言语材料可能失效？请给出一个条件。",
+          "points": [
+            "材料本身需要大量阅读 / 背景，切换增加理解负担",
+            "效果取决于材料相似性与任务类型",
+            "错误若主要来自题干歧义而非概念混淆，应退回同章变式"
+          ],
+          "answer": "交错效果取决于材料：如果言语材料本身阅读负担重、题干容易歧义，切换章节增加的是理解成本而不是概念辨析，收益就可能消失。这时先退回同章变式。",
+          "analysis": "只说“文科不适合”是标签化；要给出条件（阅读负担 / 歧义 / 相似性）。",
+          "scorable": true,
+          "core": true
+        }
+      ],
+      "criteria": {
+        "pass": "要点遗漏 0–1；案例指出“不提示章节 + 训练选择”；因果链不断；confidence ≥3。",
+        "partial": "要点遗漏 0–1 且案例匹配，但漏掉材料边界或因果链需提示，或 confidence ≤2。",
+        "fail": "核心要点遗漏 ≥2；或认为“交错 = 随机出题 / 刷综合卷”；或认为对所有材料都稳定有效。"
+      },
+      "failBranch": "最小补丁：只补“交错训练的是先辨别、再选方法；且效果受材料影响”；用 A/B 两类题的混排小样本做 3 题；平行题：换“按题型刷完再换”的情境，判断并重排。连续两次不过 → 降级为同章内“题型交错”，暂不做跨章。"
+    },
+    {
+      "id": "b4-self-explanation",
+      "index": "04",
+      "title": "自我解释",
+      "minutes": 20,
+      "tags": [
+        "[课件 §4]",
+        "[划重点]"
+      ],
+      "verify": "single-source",
+      "sources": [
+        "Bisra, Liu, Nesbit, Salimi & Winne (2018), Educational Psychology Review, 30(3), 703–725. DOI: 10.1007/s10648-018-9434-x（元分析，单源）"
+      ],
+      "skeleton": [
+        "用自己的话",
+        "补因果链",
+        "找断点",
+        "不先看范文"
+      ],
+      "anchor": "一位同学看完例题解析后点头说“懂了”，合上资料却写不出第二步为什么成立。请判断：他缺的是哪类生成？给一个 5 分钟的补救动作。",
+      "soul": [
+        "为什么“能复述步骤”不等于“能解释为什么”？",
+        "自我解释应该发生在前，还是看完范文后？",
+        "一个 5 分钟的自我解释动作长什么样？"
+      ],
+      "test": [
+        {
+          "id": "b4-q1",
+          "type": "简答",
+          "prompt": "写出自我解释的 3 个核心要点。",
+          "points": [
+            "学习者在看答案 / 例子时，自己生成解释而不是只阅读",
+            "解释重点是“为什么”与因果机制，不是复述步骤",
+            "对自己的解释找断点，再用反馈修正"
+          ],
+          "answer": "① 自己生成解释，不只阅读；② 解释“为什么”和因果机制；③ 找断点并用反馈修正。",
+          "analysis": "只写“多想为什么”不够，要说出“生成 + 找断点”。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b4-q2",
+          "type": "案例判断",
+          "prompt": "用锚定案例判断：缺了什么？给一个 5 分钟动作。",
+          "points": [
+            "判断：缺的是生成性解释 / 自我解释，不是“没背熟”",
+            "动作：合上解析，用自己的话补“为什么这一步成立”",
+            "对照原文只找第一个断点并修正"
+          ],
+          "answer": "缺的是自我解释：他只是在读现成解析。动作：合上解析，用 5 分钟写下“为什么第二步成立”，再对照原文找第一个断点并修正。",
+          "analysis": "若把“点头懂了”当作已经掌握，判未抓住“生成”的缺口。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b4-q3",
+          "type": "因果链填空",
+          "prompt": "补全：因为只看解析时 ______ → 所以学习者 ______ → 因此更稳妥的做法是 ______。",
+          "points": [
+            "信息是现成的，不需要生成",
+            "容易产生“已经理解”的错觉",
+            "先自己解释，再对照找断点"
+          ],
+          "answer": "因为只看解析时信息是现成的、不需要生成 → 所以容易产生“已经理解”的错觉 → 因此更稳妥的做法是先自己解释，再对照原文找断点。",
+          "analysis": "断点常在第二步：漏掉“理解错觉”这个机制。",
+          "scorable": true,
+          "core": true
+        },
+        {
+          "id": "b4-q4",
+          "type": "为什么变体",
+          "prompt": "为什么“能复述步骤”不等于“能解释为什么”？",
+          "points": [
+            "复述是提取步骤，不一定连接因果",
+            "解释需要说明每一步成立的条件 / 机制",
+            "新情境迁移依赖因果结构而不是步骤顺序"
+          ],
+          "answer": "复述只说明记住了顺序；解释要说明每一步为什么成立、在什么条件下成立。换新情境时，靠的是因果结构，而不是步骤顺序。",
+          "analysis": "只写“因为没理解”是循环解释；要说出复述与解释的差别。",
+          "scorable": true,
+          "core": true
+        }
+      ],
+      "criteria": {
+        "pass": "要点遗漏 0–1；案例指出“缺生成、不是缺背诵”；因果链不断；confidence ≥3。",
+        "partial": "要点遗漏 0–1 且案例匹配，但因果链第 2 步需提示，或漏掉“找断点”，或 confidence ≤2。",
+        "fail": "核心要点遗漏 ≥2；或认为“看懂解析 = 已经掌握”；或把复述步骤当成解释因果。"
+      },
+      "failBranch": "最小补丁：只补“生成 vs 阅读”的差别；用锚定案例当场做一次 5 分钟因果补全；平行题：换一个“看老师演示就以为会了”的情境，写 2 步因果链。连续两次不过 → 只保留“先自己解释一句，再对照”。"
+    }
+  ],
+  "unscored": [
+    {
+      "id": "u1",
+      "title": "原文存疑：某培训课件称“交错练习对所有言语材料都稳定有效”",
+      "source": "示例课件第 12 页（原文如此；未外部核实）",
+      "verify": "unverified",
+      "note": "以该绝对表述检索，未找到一致的一手来源；Brunmair & Richter (2019) 提示交错效果受材料相似性等调节。保留原文，不计分。"
+    }
+  ],
+  "initialState": {
+    "round": 1,
+    "blocks": [
+      {
+        "id": "b1-retrieval",
+        "self_test": "pass",
+        "confidence": 4,
+        "verify": "multi-source",
+        "note": "能说出定义与例子，但漏了“提取需要付出努力”这一条件"
+      },
+      {
+        "id": "b2-spacing",
+        "self_test": "partial",
+        "confidence": 2,
+        "verify": "multi-source",
+        "note": "把间隔说成固定天数，漏掉自测结果对间隔的调节"
+      },
+      {
+        "id": "b3-interleaving",
+        "self_test": "fail",
+        "confidence": 2,
+        "verify": "multi-source",
+        "note": "把混合练习与随机出题混为一谈，案例错配"
+      },
+      {
+        "id": "b4-self-explanation",
+        "self_test": "pass",
+        "confidence": 3,
+        "verify": "single-source",
+        "note": "因果链第二步需要提示，单源结论"
+      }
+    ]
+  }
+}</script>
+<script>
+(function () {
+  "use strict";
+
+  const course = JSON.parse(document.getElementById("course-data").textContent);
+  const meta = course.meta;
+  const blocks = Array.isArray(course.blocks) ? course.blocks : [];
+  const blockById = Object.fromEntries(blocks.map(function (b) { return [b.id, b]; }));
+  const STORAGE_KEY = "exam-review-coach:" + meta.courseId + ":round-" + meta.round;
+  const SCOREABLE = { "multi-source": true, "single-source": true };
+  const VERIFY_LABEL = {
+    "multi-source": "多源已核实",
+    "single-source": "单源已核实",
+    "disputed": "有争议 · 不计分",
+    "unverified": "未核实 · 不计分"
+  };
+  const STATUS_LABEL = { pass: "通过", partial: "卡但能过", fail: "未通过", none: "未自评" };
+  const STATUS_SHORT = { pass: "过", partial: "卡", fail: "不过" };
+
+  let evaluations = Object.create(null);
+  let storageOK = true;
+  let toastTimer = null;
+  let noteTimers = Object.create(null);
+
+  function $(id) { return document.getElementById(id); }
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function isScorable(block) { return !!(block && SCOREABLE[block.verify]); }
+
+  function toast(message, isError) {
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.toggle("error", !!isError);
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
+  }
+
+  /* ---------- 渲染：头部 / 诊断 / 动作指南 ---------- */
+  function renderHero() {
+    document.title = meta.title + " · " + meta.subtitle + " · Round " + meta.round + " | exam-review-coach";
+    $("hero-kicker").textContent = meta.kicker || ("EXAM REVIEW COACH · ROUND " + meta.round);
+    $("page-title").textContent = meta.title;
+    $("hero-subtitle").textContent = meta.subtitle;
+    $("hero-lead").textContent = meta.lead;
+    $("hero-chips").innerHTML = (meta.chips || []).map(function (text, i) {
+      const cls = i === (meta.chips.length - 1) ? "chip verify" : "chip";
+      return '<span class="' + cls + '">' + esc(text) + "</span>";
+    }).join("");
+    $("footer-note").textContent = meta.footer || "";
+  }
+
+  function renderDiagnosis() {
+    const d = course.diagnosis || {};
+    const items = [
+      { k: "资料丰度（四档）", v: d.abundance, cls: "accent" },
+      { k: "轮次 → 材料形态", v: d.roundPlan, cls: "" },
+      { k: "天数约束（只作预算）", v: d.budget, cls: "gold" },
+      { k: "核实与计分闸门", v: d.verification, cls: "green" }
+    ];
+    $("diagnosis-grid").innerHTML = items.map(function (it) {
+      return '<div class="diag-item ' + it.cls + '"><h3>' + esc(it.k) + "</h3><p>" + esc(it.v) + "</p></div>";
+    }).join("");
+    const chain = d.prereq || [];
+    $("prereq").innerHTML = '<span class="prereq-label">先修链</span>' + chain.map(function (step, i) {
+      return '<span class="prereq-step">' + esc(step) + "</span>" + (i < chain.length - 1 ? '<span class="prereq-arrow" aria-hidden="true">→</span>' : "");
+    }).join("");
+    $("not-this-round").innerHTML = (d.notThisRound || []).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("");
+  }
+
+  function renderGuide() {
+    $("guide-body").innerHTML = (course.guide || []).map(function (row) {
+      return "<tr>" +
+        '<td class="slot">' + esc(row.slot) + "</td>" +
+        "<td>" + esc(row.action) + "</td>" +
+        '<td class="pass-cell">' + esc(row.pass) + "</td>" +
+        '<td class="fail-cell">' + esc(row.fail) + "</td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  /* ---------- 渲染：分块 ---------- */
+  function blockShell(block) {
+    const qHtml = (block.test || []).map(function (q, qi) {
+      const scorable = q.scorable !== false && isScorable(block);
+      const nPoints = (q.points || []).length;
+      const pointsHtml = scorable && nPoints
+        ? '<h5>核心采分点（' + nPoints + " 条）</h5><ol class=\"points\">" + q.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ol>"
+        : '<p class="analysis"><strong>不计分：</strong>该题未进入已核实得分点。</p>';
+      return '<div class="question" data-qid="' + esc(q.id) + '">' +
+        '<div class="q-head"><span class="q-no">Q' + (qi + 1) + '</span><div class="q-main">' +
+        '<span class="q-type' + (q.core ? " core" : "") + '">' + esc(q.type || "自测") + "</span>" +
+        (q.core && scorable ? '<span class="q-type">核心</span>' : "") +
+        '<p class="q-prompt">' + esc(q.prompt) + "</p></div></div>" +
+        '<div class="q-foot">' +
+        '<span class="q-points-count">' + (scorable ? "核心采分点 " + nPoints + " 条 · 答案在后" : "不计分原文") + "</span>" +
+        '<button class="answer-toggle" type="button" data-toggle-answer aria-expanded="false" aria-controls="ans-' + esc(q.id) + '">展开答案与采分点</button>' +
+        "</div>" +
+        '<div class="answer" data-answer="' + esc(q.id) + '">' +
+        '<div class="answer-body" id="ans-' + esc(q.id) + '">' +
+        (scorable
+          ? "<h5>参考答案</h5><p class=\"answer-text\">" + esc(q.answer) + "</p>" + pointsHtml
+          : '<p class="answer-text">' + esc(q.answer || "不计分原文，仅作阅读。") + "</p>" + pointsHtml) +
+        (q.analysis ? '<p class="analysis"><strong>批改提示：</strong>' + esc(q.analysis) + "</p>" : "") +
+        "</div></div></div>";
+    }).join("");
+
+    const sourceHtml = (block.sources || []).length
+      ? '<div class="sources"><strong>核实依据（pin）：</strong><ul>' + block.sources.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div>"
+      : "";
+    const verifyLabel = VERIFY_LABEL[block.verify] || block.verify;
+    const tags = (block.tags || []).map(function (t) { return '<span class="badge tag">' + esc(t) + "</span>"; }).join("");
+    const scorable = isScorable(block);
+    const evalHtml = scorable
+      ? '<div class="eval-box" data-eval="' + esc(block.id) + '">' +
+        '<div class="eval-title"><h4>闭卷自测记录</h4><span>改完自动保存到本机；不计算分数</span></div>' +
+        '<div class="eval-row"><span class="eval-label">自评</span><div class="seg" role="group" aria-label="' + esc(block.title) + ' 自评">' +
+        '<button class="seg-btn" type="button" data-field="self_test" data-value="pass" aria-pressed="false">pass · 过</button>' +
+        '<button class="seg-btn" type="button" data-field="self_test" data-value="partial" aria-pressed="false">partial · 卡但能过</button>' +
+        '<button class="seg-btn" type="button" data-field="self_test" data-value="fail" aria-pressed="false">fail · 不过</button>' +
+        "</div></div>" +
+        '<div class="eval-row"><span class="eval-label">信心</span><div class="conf" role="group" aria-label="信心 1 到 5">' +
+        [1,2,3,4,5].map(function (n) { return '<button class="conf-btn" type="button" data-field="confidence" data-value="' + n + '" aria-pressed="false" aria-label="信心 ' + n + '">' + n + "</button>"; }).join("") +
+        '</div><span class="conf-hint">1 = 完全没底 · 5 = 很有把握</span></div>' +
+        '<label class="note-label">一句话错因 / 风险提示' +
+        '<textarea data-field="note" rows="2" maxlength="160" placeholder="例：把“间隔”说成固定天数，漏掉自测调节。fail / partial 必填，pass 可留空。"></textarea></label>' +
+        '<div class="eval-foot"><span class="eval-state">尚未自评</span><span>fail / partial 必须写一句具体错因</span></div>' +
+        "</div>"
+      : '<div class="eval-box"><div class="eval-title"><h4>核实闸门</h4></div><p style="font-size:13px;color:var(--muted)">该块核实状态为 ' + esc(verifyLabel) + "，不进入自测得分与调度；请先核实或移出得分点。</p></div>";
+
+    const criteria = block.criteria || {};
+    return '<article class="block-card" id="block-' + esc(block.id) + '" data-block-id="' + esc(block.id) + '" data-status="none">' +
+      '<div class="block-head"><div class="block-index" aria-hidden="true">' + esc(block.index || "00") + '</div><div class="block-title-wrap">' +
+      '<div class="block-id">' + esc(block.id) + " · 资料依据 " + esc((block.tags || []).join(" ")) + "</div>" +
+      "<h3>" + esc(block.title) + "</h3>" +
+      '<div class="block-meta"><span class="badge time">建议 ' + esc(block.minutes) + ' 分钟</span>' + tags +
+      '<span class="badge verify ' + esc(block.verify) + '">' + esc(verifyLabel) + "</span>" +
+      '<span class="badge status" data-status="none">未自评</span></div></div></div>' +
+      '<div class="block-body">' +
+      '<p class="print-note">' + esc(meta.printNote || "打印版：答案已展开；请沿答案区上缘折叠或遮盖后再自测。") + "</p>" +
+      '<div class="block-grid">' +
+      '<div class="info-box skeleton"><h4>骨架（不展开）</h4><div class="kw-list">' +
+      (block.skeleton || []).map(function (k, i) { return (i ? '<span class="kw-sep" aria-hidden="true">·</span>' : "") + '<span class="kw">' + esc(k) + "</span>"; }).join("") +
+      "</div></div>" +
+      '<div class="info-box anchor"><h4>锚定案例（只给情境）</h4><p>' + esc(block.anchor) + "</p></div>" +
+      "</div>" +
+      '<div class="info-box soul" style="margin-top:14px"><h4>灵魂三问</h4><ol>' +
+      (block.soul || []).map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></div>" +
+      sourceHtml +
+      '<div class="test-head"><h4>闭卷自测</h4><span class="test-hint">先合上资料，在纸上或心里作答；再展开答案与采分点。</span></div>' +
+      qHtml +
+      '<div class="criteria-grid">' +
+      '<div class="criterion pass"><h5>PASS · 通过</h5><p>' + esc(criteria.pass || "") + "</p></div>" +
+      '<div class="criterion partial"><h5>PARTIAL · 卡但能过</h5><p>' + esc(criteria.partial || "") + "</p></div>" +
+      '<div class="criterion fail"><h5>FAIL · 不过</h5><p>' + esc(criteria.fail || "") + "</p></div>" +
+      "</div>" +
+      '<div class="fail-branch"><strong>不过分支：</strong>' + esc(block.failBranch || "") + "</div>" +
+      evalHtml +
+      "</div></article>";
+  }
+
+  function renderBlocks() {
+    $("block-list").innerHTML = blocks.map(blockShell).join("");
+    $("block-nav").innerHTML = blocks.map(function (b) {
+      return '<a href="#block-' + esc(b.id) + '" data-nav="' + esc(b.id) + '" data-status="none"><span class="nav-dot" aria-hidden="true"></span>' + esc(b.title) + "</a>";
+    }).join("");
+  }
+
+  function renderUnscored() {
+    const list = course.unscored || [];
+    $("unscored-list").innerHTML = list.length ? list.map(function (item) {
+      return '<div class="unscored-item"><span class="badge verify ' + esc(item.verify || "unverified") + '">' + esc(VERIFY_LABEL[item.verify] || "不计分") + "</span>" +
+        "<h4>" + esc(item.title) + '</h4><p class="source">' + esc(item.source) + "</p><p>" + esc(item.note) + "</p></div>";
+    }).join("") : '<p style="font-size:13px;color:var(--muted)">本轮没有未核实或有争议的原文。</p>';
+  }
+
+  function renderPaperRows() {
+    $("paper-rows").innerHTML = blocks.map(function (b) {
+      return '<div class="paper-row"><span class="box" aria-hidden="true"></span><span>' + esc(b.title) + ' <span style="color:var(--muted);font-family:var(--mono);font-size:11px">' + esc(b.id) + "</span></span>" +
+        '<span><span class="box green" title="绿"></span> <span class="box amber" title="黄"></span> <span class="box red" title="红"></span></span></div>';
+    }).join("");
+  }
+
+  /* ---------- 状态 ---------- */
+  function normalizeState(state) {
+    if (!state || typeof state !== "object" || Array.isArray(state)) throw new Error("不是 JSON 对象");
+    if (!Number.isInteger(state.round) || state.round < 1) throw new Error("round 必须是 ≥1 的整数");
+    if (!Array.isArray(state.blocks)) throw new Error("blocks 必须是数组");
+    return state;
+  }
+
+  function validateEntry(raw) {
+    if (!raw || typeof raw !== "object") return "记录不是对象";
+    if (typeof raw.id !== "string" || !raw.id) return "缺少 id";
+    if (!["pass", "partial", "fail"].includes(raw.self_test)) return raw.id + " 的 self_test 非法";
+    if (!Number.isInteger(raw.confidence) || raw.confidence < 1 || raw.confidence > 5) return raw.id + " 的 confidence 必须是 1–5 整数";
+    if (!["multi-source", "single-source", "disputed", "unverified"].includes(raw.verify)) return raw.id + " 的 verify 非法";
+    if (typeof raw.note !== "string" || raw.note.length > 160) return raw.id + " 的 note 非法";
+    if (["partial", "fail"].includes(raw.self_test) && !raw.note.trim()) return raw.id + " 为 " + raw.self_test + "，note 必须写一句错因";
+    return null;
+  }
+
+  function applyState(state, options) {
+    const opts = options || {};
+    const normalized = normalizeState(state);
+    const notes = [];
+    let applied = 0;
+    normalizingLoop:
+    for (const raw of normalized.blocks) {
+      const err = validateEntry(raw);
+      if (err) {
+        if (opts.strict) throw new Error(err);
+        notes.push(err);
+        continue;
+      }
+      const block = blockById[raw.id];
+      if (!block) { notes.push("忽略未知块 " + raw.id); continue; }
+      if (!SCOREABLE[raw.verify]) { notes.push("核实闸门跳过 " + raw.id + "（" + raw.verify + "）"); continue; }
+      if (!isScorable(block)) { notes.push("本页块 " + raw.id + " 不计分，跳过"); continue; }
+      evaluations[raw.id] = {
+        self_test: raw.self_test,
+        confidence: raw.confidence,
+        note: raw.note
+      };
+      applied += 1;
+    }
+    if (opts.strict && normalized.round !== meta.round) {
+      throw new Error("导入文件是 Round " + normalized.round + "，与本页 Round " + meta.round + " 不一致");
+    }
+    if (opts.strict) {
+      evaluations = Object.create(null);
+      for (const raw of normalized.blocks) {
+        if (blockById[raw.id] && isScorable(blockById[raw.id])) {
+          evaluations[raw.id] = { self_test: raw.self_test, confidence: raw.confidence, note: raw.note };
+        }
+      }
+      applied = Object.keys(evaluations).length;
+    }
+    return { applied: applied, notes: notes };
+  }
+
+  function completeEntries() {
+    const entries = [];
+    for (const b of blocks) {
+      if (!isScorable(b)) continue;
+      const e = evaluations[b.id];
+      if (e && e.self_test && e.confidence) {
+        entries.push({
+          id: b.id,
+          self_test: e.self_test,
+          confidence: e.confidence,
+          verify: b.verify,
+          note: (e.note || "").trim()
+        });
+      }
+    }
+    return entries;
+  }
+
+  function exportState(showToast) {
+    const entries = completeEntries();
+    let missingNotes = 0;
+    const blocksOut = entries.map(function (e) {
+      let note = e.note;
+      if (!note && (e.self_test === "fail" || e.self_test === "partial")) {
+        missingNotes += 1;
+        note = "未填写错因（导入后请补充）";
+      }
+      return { id: e.id, self_test: e.self_test, confidence: e.confidence, verify: e.verify, note: note };
+    });
+    const state = { round: meta.round, blocks: blocksOut };
+    if (showToast && missingNotes) toast("有 " + missingNotes + " 个 fail/partial 块未写错因，已用占位文本；建议先补一句具体错因。", true);
+    return state;
+  }
+
+  function persist() {
+    const state = exportState(false);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      storageOK = true;
+      $("storage-warning").hidden = true;
+    } catch (err) {
+      storageOK = false;
+      $("storage-warning").hidden = false;
+    }
+    return state;
+  }
+
+  function readStored() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { state: null, error: null };
+      const state = JSON.parse(raw);
+      normalizeState(state);
+      return { state: state, error: null };
+    } catch (err) {
+      return { state: null, error: err };
+    }
+  }
+
+  /* ---------- 控件同步 ---------- */
+  function syncBlock(id) {
+    const card = document.getElementById("block-" + id);
+    if (!card) return;
+    const e = evaluations[id] || null;
+    card.querySelectorAll('.seg-btn').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(!!e && e.self_test === btn.dataset.value));
+    });
+    card.querySelectorAll('.conf-btn').forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(!!e && e.confidence === Number(btn.dataset.value)));
+    });
+    const ta = card.querySelector('textarea[data-field="note"]');
+    if (ta && ta.value !== ((e && e.note) || "")) ta.value = (e && e.note) || "";
+    const status = e && e.self_test && e.confidence ? e.self_test : "none";
+    card.dataset.status = status;
+    const badge = card.querySelector(".badge.status");
+    if (badge) {
+      badge.dataset.status = status;
+      badge.textContent = status === "none" ? "未自评" : (STATUS_LABEL[status] + " · 置信 " + e.confidence);
+    }
+    const stateEl = card.querySelector(".eval-state");
+    if (stateEl) {
+      if (status === "none") {
+        const partial = e && (e.self_test || e.confidence) ? "待补全：还需选全自评与信心" : "尚未自评";
+        stateEl.textContent = partial;
+        stateEl.className = "eval-state" + (e && (e.self_test || e.confidence) ? " pending" : "");
+      } else {
+        stateEl.textContent = "已自动保存 · " + STATUS_LABEL[status] + " · 置信 " + e.confidence;
+        stateEl.className = "eval-state saved";
+      }
+    }
+    const nav = document.querySelector('[data-nav="' + id + '"]');
+    if (nav) nav.dataset.status = status;
+  }
+
+  function updateSummary() {
+    const counts = { pass: 0, partial: 0, fail: 0, none: 0 };
+    for (const b of blocks) {
+      if (!isScorable(b)) continue;
+      const e = evaluations[b.id];
+      const status = e && e.self_test && e.confidence ? e.self_test : "none";
+      counts[status] += 1;
+    }
+    const total = blocks.filter(isScorable).length;
+    const done = counts.pass + counts.partial + counts.fail;
+    $("top-summary").textContent = "已自评 " + done + " / " + total + (storageOK ? "" : " · 请导出备份");
+    $("summary-counts").innerHTML =
+      '<span class="count-pill"><b>' + done + '</b> 已自评 / ' + total + "</span>" +
+      '<span class="count-pill pass"><b>' + counts.pass + "</b> 通过</span>" +
+      '<span class="count-pill partial"><b>' + counts.partial + "</b> 卡但能过</span>" +
+      '<span class="count-pill fail"><b>' + counts.fail + "</b> 未通过</span>";
+    const pending = total - done;
+    $("summary-note").textContent = pending
+      ? "还有 " + pending + " 块未完成自评；全部完成后导出，下一轮先回补 partial/fail 与低信心块。"
+      : "本轮已全部自评。点“导出进度 JSON”生成文件，交给 agent 合并进 state.json 并运行 schedule.py。";
+  }
+
+  function syncAll() {
+    blocks.forEach(function (b) { syncBlock(b.id); });
+    updateSummary();
+  }
+
+  /* ---------- 事件 ---------- */
+  function ensureEval(id) {
+    if (!evaluations[id]) evaluations[id] = { self_test: null, confidence: null, note: "" };
+    return evaluations[id];
+  }
+
+  function onBlockClick(ev) {
+    const card = ev.target.closest(".block-card");
+    if (!card) return;
+    const id = card.dataset.blockId;
+    const toggle = ev.target.closest("[data-toggle-answer]");
+    if (toggle) {
+      const answer = toggle.closest(".question").querySelector(".answer");
+      const open = !answer.classList.contains("open");
+      answer.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "收起答案" : "展开答案与采分点";
+      return;
+    }
+    const fieldBtn = ev.target.closest("[data-field]");
+    if (!fieldBtn) return;
+    const field = fieldBtn.dataset.field;
+    if (field !== "self_test" && field !== "confidence") return;
+    const e = ensureEval(id);
+    if (field === "confidence") e[field] = Number(fieldBtn.dataset.value);
+    else e[field] = fieldBtn.dataset.value;
+    persist();
+    syncBlock(id);
+    updateSummary();
+  }
+
+  function onBlockInput(ev) {
+    const ta = ev.target.closest('textarea[data-field="note"]');
+    if (!ta) return;
+    const card = ta.closest(".block-card");
+    const id = card.dataset.blockId;
+    const e = ensureEval(id);
+    e.note = ta.value;
+    if (ta.value.length > 160) ta.value = ta.value.slice(0, 160);
+    clearTimeout(noteTimers[id]);
+    noteTimers[id] = setTimeout(function () {
+      persist();
+      syncBlock(id);
+      updateSummary();
+    }, 260);
+  }
+
+  function downloadJSON(state) {
+    const blob = new Blob([JSON.stringify(state, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "exam-review-state-" + meta.courseId + "-round-" + meta.round + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+  }
+
+  function handleExport() {
+    const state = exportState(false);
+    persist();
+    downloadJSON(state);
+    const done = state.blocks.length;
+    toast("已导出 " + done + " 条记录；导入后由 agent 合并进 state.json。");
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        let applied;
+        let notes;
+        if (Array.isArray(parsed)) {
+          // 兼容“只导出 blocks 数组”的旧文件
+          const result = applyState({ round: meta.round, blocks: parsed }, { strict: true });
+          applied = result.applied; notes = result.notes;
+        } else {
+          const normalized = normalizeState(parsed);
+          if (normalized.round !== meta.round) {
+            throw new Error("导入文件是 Round " + normalized.round + "，与本页 Round " + meta.round + " 不一致");
+          }
+          // 校验错误必须让整个导入失败并给出可读原因；未知块或不计分块才跳过。
+          for (const raw of normalized.blocks) {
+            const err = validateEntry(raw);
+            if (err) throw new Error(err);
+          }
+          const result = applyState(normalized, { strict: false });
+          applied = result.applied; notes = result.notes;
+        }
+        persist();
+        syncAll();
+        const extra = notes.length ? "（跳过 " + notes.length + " 条不适用记录）" : "";
+        toast("已导入并合并 " + applied + " 条记录" + extra + "。");
+      } catch (err) {
+        toast("导入失败：" + (err && err.message ? err.message : "JSON 无法解析"), true);
+      }
+    };
+    reader.onerror = function () { toast("读取文件失败，请重试。", true); };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function handleReset() {
+    if (!window.confirm("清空本页的自评与错因？此操作只清当前浏览器的本页进度，不影响已下载的 JSON 文件。")) return;
+    evaluations = Object.create(null);
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
+    blocks.forEach(function (b) {
+      const card = document.getElementById("block-" + b.id);
+      if (!card) return;
+      card.querySelectorAll(".answer.open").forEach(function (ans) {
+        ans.classList.remove("open");
+        const btn = ans.querySelector("[data-toggle-answer]");
+        if (btn) { btn.setAttribute("aria-expanded", "false"); btn.textContent = "展开答案与采分点"; }
+      });
+    });
+    syncAll();
+    toast("已清空本页进度。");
+  }
+
+  function bindEvents() {
+    $("block-list").addEventListener("click", onBlockClick);
+    $("block-list").addEventListener("input", onBlockInput);
+    $("btn-export").addEventListener("click", handleExport);
+    $("btn-export-2").addEventListener("click", handleExport);
+    const importBtns = [$("btn-import"), $("btn-import-2")];
+    importBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { $("import-file").value = ""; $("import-file").click(); });
+    });
+    $("import-file").addEventListener("change", function (ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (file) handleImportFile(file);
+    });
+    $("btn-print").addEventListener("click", function () { window.print(); });
+    $("btn-reset").addEventListener("click", handleReset);
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    renderHero();
+    renderDiagnosis();
+    renderGuide();
+    renderBlocks();
+    renderUnscored();
+    renderPaperRows();
+    bindEvents();
+
+    const stored = readStored();
+    if (stored.error) {
+      storageOK = false;
+      $("storage-warning").hidden = false;
+    }
+    if (stored.state) {
+      try { applyState(stored.state, { strict: false }); } catch (err) { toast("本机保存的进度无法读取，已从空进度开始。", true); }
+    } else if (course.initialState) {
+      try { applyState(course.initialState, { strict: false }); } catch (err) { /* 示例状态损坏则忽略 */ }
+    }
+    syncAll();
+    window.__ERC_READY__ = true;
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

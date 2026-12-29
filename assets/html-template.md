@@ -1,0 +1,169 @@
+# HTML 交互层 · 生成契约
+
+参考实现：`examples/demo/round-1.html`（单文件、无外部依赖、可直接双击打开）。生成新一轮 HTML 时，**复制参考实现，只替换 `course-data` JSON 与 `<title>`，保留引擎 CSS/JS**；不要从零改一套交互逻辑。
+
+## 1. 什么时候生成 HTML
+
+- 两轮以上：第一轮用 HTML 交互 + `state.json`；后续轮若仍需做题/自评/回传，继续 HTML。
+- 只有一轮但没有回传时间：可生成**自包含静态 HTML**（答案仍默认收起，但不依赖回传；页面里的自评仅作个人记录）。
+- 这一轮结果不再作为下一轮输入：不要再用 HTML 做主载体，转 Typst 只读打印。
+- Typst 不承担交互；HTML 不承担最终打印排版（打印只是兜底，正式纸质交付用 Typst）。
+
+## 2. 必须实现的功能（验收清单）
+
+- [ ] 单文件 HTML，内联 CSS/JS；无外部字体、CDN、接口请求、追踪。
+- [ ] `course-data` 是 `<script type="application/json">` 区块，可整体替换；不把数据拼进 JS 字符串。
+- [ ] 答案**默认收起**；点击“展开答案与采分点”后显示；打印媒体下**强制全部展开**。
+- [ ] 自评三档 `pass / partial / fail`、信心 1–5、`note` 一句话错因；改完自动保存。
+- [ ] `localStorage` 自动保存；`file://` / 无痕模式不可用时显示可见警告，并提示用导出备份。
+- [ ] “导出进度 / 导入进度”按钮下载/读取 JSON 文件；**不要求用户复制粘贴 JSON**。
+- [ ] 导出结构严格匹配 `assets/state.schema.json`；只含 `round` 与 `blocks` 字段，块字段为 `id/self_test/confidence/verify/note`；不含 `score/percentage/duration`。
+- [ ] `unverified/disputed` 内容独立成“原文与存疑（不计分）”区，不出现在题目采分点，不提供自评按钮。
+- [ ] 概览只显示“已自评 x / y、pass/partial/fail 计数”，不显示总分、百分比、排名。
+- [ ] 桌面与手机均无横向溢出；键盘可操作；答案按钮有 `aria-expanded`。
+- [ ] 打印版每块附“折叠/遮盖答案区”的提示，以及纸质红黄绿回补行。
+
+## 3. 数据模型（`course-data`）
+
+```json
+{
+  "meta": {
+    "courseId": "demo-learning-science",
+    "title": "课程名",
+    "subtitle": "示例复习 · 动作指南",
+    "kicker": "EXAM REVIEW COACH · ROUND 1",
+    "lead": "一句话动作说明，不是资料简介。",
+    "round": 1,
+    "chips": ["资料档位：…", "轮次：…", "天数约束：…", "核实：…"],
+    "printNote": "打印版：答案已强制展开；请折叠或遮盖答案区。",
+    "footer": "由 exam-review-coach 生成 · …"
+  },
+  "diagnosis": {
+    "abundance": "四档之一 + 证据",
+    "roundPlan": "轮次 → 形态",
+    "budget": "天数约束只决定块数/间隔",
+    "verification": "得分点只来自 multi-source / single-source",
+    "prereq": ["先修 1", "先修 2", "…"],
+    "notThisRound": ["明确不做的事"]
+  },
+  "guide": [
+    {"slot": "0–5 分钟", "action": "…", "pass": "做到什么算过", "fail": "不过怎么办"}
+  ],
+  "blocks": [
+    {
+      "id": "b1-xxx",
+      "index": "01",
+      "title": "块标题",
+      "minutes": 20,
+      "tags": ["[课件 §1]", "[作业/例题]"],
+      "verify": "multi-source",
+      "sources": ["作者 (年份), 期刊, 卷(期), 页. DOI: …"],
+      "skeleton": ["关键词 1", "关键词 2", "关键词 3"],
+      "anchor": "只给情境和任务，不给解析。",
+      "soul": ["机制问", "条件问", "迁移问"],
+      "test": [
+        {
+          "id": "b1-q1",
+          "type": "简答",
+          "prompt": "题干；不附答案；不泄露核心要点。",
+          "points": ["采分点 1", "采分点 2", "采分点 3"],
+          "answer": "参考答案。",
+          "analysis": "批改提示：怎么判断点/错配。",
+          "scorable": true,
+          "core": true
+        }
+      ],
+      "criteria": {
+        "pass": "核心要点遗漏 0–1；案例匹配；因果链完整；confidence ≥3。",
+        "partial": "要点遗漏 0–1 且案例匹配，但因果链 1 个断点 / 需提示 / confidence ≤2。",
+        "fail": "核心要点遗漏 ≥2；或案例与理论错配。"
+      },
+      "failBranch": "最小补丁 → 平行题 → 连续两次不过的降级。"
+    }
+  ],
+  "unscored": [
+    {
+      "id": "u1",
+      "title": "原文存疑：…",
+      "source": "资料名 + 页码（原文如此）",
+      "verify": "unverified",
+      "note": "检索未果说明；保留原文，不计分。"
+    }
+  ],
+  "initialState": {
+    "round": 1,
+    "blocks": []
+  }
+}
+```
+
+### 字段规则
+
+- `meta.round` 必须是整数，且与导入/导出的 `round` 一致；新轮次复制 HTML 后同时改 `meta.round`、标题和 `kicker`。
+- `initialState`：**仅示例/演示用**。真实生成时设为 `null` 或删除，让页面从空进度开始；示例里保留它是为了展示已填写状态。
+- `blocks[].verify` 只能是 `multi-source/single-source` 才渲染自评控件；`disputed/unverified` 放到 `unscored`。
+- 每道 `test[].scorable` 为 `true` 时，必须满足：块可计分；`points` 非空；每个采分点都能在工作层台账里找到 `multi-source/single-source` 的 `claim_id`；`scorable:false` 的题不得出现“核心采分点”。
+- `test` 中至少 1 道因果链填空、1 道“为什么/条件边界”变体；题干不出现答案。
+- `note` 最长 160 字；`partial/fail` 必填；`pass` 可空。导出时若 `partial/fail` 未写错因，参考实现会用“未填写错因（导入后请补充）”兜底并提示，但生成时不应依赖这个兜底。
+- 不设置 `score/percentage/duration`；`minutes` 只是块头的“建议时长”展示，不进状态。
+
+## 4. 状态：保存、导出、导入、合并
+
+### 4.1 localStorage
+
+- 键：`exam-review-coach:<courseId>:round-<round>`（参考实现同，例如 `exam-review-coach:demo-learning-science:round-1`）。
+- 只保存完整记录（`self_test` 与 `confidence` 都已选）的 `state`；`partial/fail` 的 `note` 为空时仍可暂存，但导出时会提示并兜底。
+- 读不到/解析失败/被浏览器禁用时：显示顶部警告条，不静默失败；用户仍可用导出文件。
+- 页面初始加载顺序：`localStorage` 已有合法状态 → 用它；否则若有 `initialState` → 用示例状态；否则空。
+- 不要把状态写到 URL、cookie、IndexedDB 或外部接口。
+
+### 4.2 导出
+
+- 点击“导出进度 / 导出进度 JSON”下载 `exam-review-state-<courseId>-round-<round>.json`。
+- 内容为 `{ "round": <n>, "blocks": [...] }`，按页面块顺序输出；只包含**当前页面有完整自评**的块。
+- 不导出答案草稿、用时、分数、百分比。
+
+### 4.3 导入
+
+- 点击“导入进度”打开文件选择器（`<input type="file" accept="application/json,.json">`）；读取文件，不要求用户粘贴。
+- 文件必须是合法 JSON：
+  - 必填 `round`（整数 ≥1）与 `blocks`（数组）；`round` 必须等于当前页面轮次，不一致时明确报错，不默默合并。
+  - 每条记录必须通过 `state.schema.json` 对应的校验（id、self_test、confidence、verify、note 等）。**任何一条校验失败 → 整个导入失败且不改动现有状态**，toast 给出可读原因（例如“导入失败：b3 的 confidence 必须是 1–5 整数”）。
+  - 校验通过但属于未知块 id、`unverified/disputed` 记录：跳过并在 toast/日志里给出“跳过 N 条”的提示，不写入可计分状态。
+  - 合法记录按 `id` **合并**（导入覆盖同 id，保留本页其他已有块），随后立即保存到 `localStorage`。
+- 错误提示要可读：例如“导入失败：导入文件是 Round 2，与本页 Round 1 不一致”。
+
+### 4.4 跨会话合并（agent 侧）
+
+1. 用户把导出的 JSON 文件交给 agent（上传/放进项目目录）。
+2. agent 读取 `state.json`（若不存在则新建 `{"round": 1, "blocks": []}`）。
+3. 按 `id` 合并：同 id 以新导入为准；新 id 追加；旧 id 保留；`round = max(old.round, imported.round)`。
+4. 合并后跑 `python scripts/schedule.py state.json`；下一轮先按输出“优先回补”出题，再开新块。
+5. 不要把旧块丢掉，也不要要求用户回传完整历史 JSON 字符串。
+
+## 5. 打印（兜底）与纸电同源
+
+- `@media print` 必须：
+  - 隐藏顶栏、块导航、按钮、自评控件、toast、导入 file input；
+  - `.answer-body` 强制 `display: block !important`；
+  - 保留每题的答案与采分点，位置在题干下方（“答案印题下”）；
+  - 保留打印提示：“答案已展开；请折叠或遮盖答案区”；
+  - 使用 `break-inside: avoid` 保护题目、答案、评分卡，避免跨页截断；表头允许跨页重复。
+- 参考实现的打印页约 12 页（4 块 × 4 题），PDF 生成后要实际渲染检查，不只看 HTML。
+- 纸质自测：答案印在题下，用纸折页/卡纸遮盖；红黄绿勾选在文末。不要假装纸质可点击。
+
+## 6. 参考实现的改法（给 agent 的步骤）
+
+1. 复制 `examples/demo/round-1.html` 到项目目录 `round-<N>.html`。
+2. 改 `<title>`；把 `<script type="application/json" id="course-data">` 内的 JSON 整体替换为工作层派生的数据。
+3. 把 `meta.round` 改成 N，`initialState` 设为 `null`（或删除）；`meta.courseId` 用稳定的课程短 id。
+4. 确保 JSON 中不含 `</script>`（参考实现把 `<` 转成 `\u003c`；替换数据时同样处理）。
+5. 用浏览器打开测试：
+   - 控制台零错误；初始答案全部不可见；
+   - 点开一题答案可见、再点收起；
+   - 改自评/信心后刷新，进度仍在；
+   - 导出 JSON 可被 `scripts/schedule.py` 读取；
+   - 清空后导入刚才导出的 JSON 可恢复；
+   - `@media print` 下答案全部可见、控件隐藏；
+   - 375px 宽度无横向滚动。
+6. 把生成物路径写回工作层第 8 节；若本轮结果不再进入下一轮，改用 Typst 固化。

@@ -1,0 +1,34 @@
+NOTICE
+exam-review-coach
+
+本仓库的示例数据（课程名“学习科学导论（示例）”、课件节选、作业题、原文存疑条目）
+均为虚构，仅用于演示工作流；不代表任何真实课程、学校、地区或个人。
+
+一、公开学术文献（演示中的核实依据；DOI 已通过 Crossref 元数据核对）
+
+- Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255. https://doi.org/10.1111/j.1467-9280.2006.01693.x
+- Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. Review of Educational Research, 87(3), 659–701. https://doi.org/10.3102/0034654316689306
+- Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380. https://doi.org/10.1037/0033-2909.132.3.354
+- Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. Psychological Science in the Public Interest, 14(1), 4–58. https://doi.org/10.1177/1529100612453266
+- Rohrer, D. (2012). Interleaving helps students distinguish among similar concepts. Educational Psychology Review, 24(3), 355–367. https://doi.org/10.1007/s10648-012-9201-3
+- Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029–1052. https://doi.org/10.1037/bul0000209
+- Bisra, K., Liu, Q., Nesbit, J. C., Salimi, F., & Winne, P. H. (2018). Inducing self-explanation: A meta-analysis. Educational Psychology Review, 30(3), 703–725. https://doi.org/10.1007/s10648-018-9434-x
+
+二、方法与版式参考
+
+本 skill 在方法流程、交互与版式上参考了以下公开项目/模板的思路，未复制其受限代码或素材：
+
+- exam-review-pack、coursebook、examkit：来源标签、自测折叠/打印展开、localStorage + JSON 备份与核实分层；
+- exam-revision-guide-kit、NovaForge、concept-arbor：易错陷阱框、30 秒速查单页、概念树与静态材料结构；
+- 本机 Typst 写作技能中的 zh-exam-handbook.typ：只读打印层版式骨架（速记卡、陷阱框、答案印题下、主观题采分点 + 三段式、速查页）与“编译后逐页页检”流程；
+- study-assistant-skills：跨会话进度文件与 teach-back 追问思路。
+
+三、字体与工具
+
+- 模板默认调用本机可用的 Source Han Serif SC / Source Han Sans / Georgia / Consolas；未随仓库分发字体文件。缺少字体时按系统字体回退，并需重新页检。
+- 调度脚本仅使用 Python 标准库；测试仅使用 Python 标准库（浏览器端行为在开发时另行实测）。
+
+四、许可
+
+除非另有说明，本仓库内容采用 MIT License（见 LICENSE）。
+学术文献的著作权归原作者与出版方所有；本仓库仅引用其书目信息与公开结论，不复制原文内容。

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "state.schema.json",
+  "title": "exam-review-coach state",
+  "description": "跨会话权威状态。只保存轮次与每块自评；不保存 score、percentage、duration。得分点只来自 multi-source / single-source。",
+  "type": "object",
+  "required": ["round", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "round": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "当前轮次，从 1 开始。"
+    },
+    "blocks": {
+      "type": "array",
+      "description": "每个块一条记录；未自评的块不写入。",
+      "items": { "$ref": "#/$defs/block" }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": ["id", "self_test", "confidence", "verify", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "块 ID，同文件内唯一。"
+        },
+        "self_test": {
+          "type": "string",
+          "enum": ["pass", "partial", "fail"]
+        },
+        "confidence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1=完全没底，5=很有把握。"
+        },
+        "verify": {
+          "type": "string",
+          "enum": ["multi-source", "single-source", "disputed", "unverified"],
+          "description": "该块得分点的核实等级；只有前两项可进入得分与调度。"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "一句话错因/风险提示；partial/fail 必填。"
+        },
+        "item_type": {
+          "type": "string",
+          "enum": ["block", "word"],
+          "description": "可选。单词模块为 word；缺省按 block 处理。"
+        },
+        "box": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "可选。单词模块的 Leitner 盒号。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "self_test": { "enum": ["partial", "fail"] } },
+            "required": ["self_test"]
+          },
+          "then": {
+            "properties": { "note": { "minLength": 1 } }
+          }
+        },
+        {
+          "if": {
+            "properties": { "item_type": { "const": "word" } },
+            "required": ["item_type"]
+          },
+          "then": {
+            "properties": { "box": { "type": "integer", "minimum": 1, "maximum": 5 } }
+          }
+        }
+      ]
+    }
+  }
+}

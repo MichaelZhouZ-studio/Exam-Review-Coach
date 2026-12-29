@@ -1,0 +1,33 @@
+{
+  "round": 1,
+  "blocks": [
+    {
+      "id": "b1-retrieval",
+      "self_test": "pass",
+      "confidence": 4,
+      "verify": "multi-source",
+      "note": "能说出定义与例子，但漏了“提取需要付出努力”这一条件"
+    },
+    {
+      "id": "b2-spacing",
+      "self_test": "partial",
+      "confidence": 2,
+      "verify": "multi-source",
+      "note": "把间隔说成固定天数，漏掉自测结果对间隔的调节"
+    },
+    {
+      "id": "b3-interleaving",
+      "self_test": "fail",
+      "confidence": 2,
+      "verify": "multi-source",
+      "note": "把混合练习与随机出题混为一谈，案例错配"
+    },
+    {
+      "id": "b4-self-explanation",
+      "self_test": "pass",
+      "confidence": 3,
+      "verify": "single-source",
+      "note": "因果链第二步需要提示，单源结论"
+    }
+  ]
+}
