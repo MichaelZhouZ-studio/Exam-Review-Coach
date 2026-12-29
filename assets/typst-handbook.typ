@@ -114,7 +114,7 @@
 // ============================================================
 #set page(
   paper: "a4",
-  margin: (top: 9mm, bottom: 9mm, left: 15mm, right: 15mm),
+  margin: (top: 14mm, bottom: 16mm, left: 16mm, right: 16mm),
   footer: context {
     set text(font: F-LT-R, size: 7pt, fill: T.muted-2, cjk-latin-spacing: none)
     line(length: 100%, stroke: 0.45pt + T.line)
@@ -173,27 +173,27 @@
   [#text(font: F-LT-KAN, size: 7pt, fill: T.gold, tracking: 0.16em)[#en]],
 )
 
-#let opener(tag, en, title, sub: none, chips: ()) = block(width: 100%, above: 0pt, below: 0.55em)[
+#let opener(tag, en, title, sub: none, chips: ()) = block(width: 100%, above: 0pt, below: 1.1em)[
   #kicker-bar(tag, en)
-  #v(0.3em)
+  #v(0.6em)
   #text(font: F-DBS, weight: W-STRONG, size: 21pt, fill: T.ink-strong, tracking: 0.01em)[#title]
   #if sub != none [
-    #v(0.3em)
+    #v(0.55em)
     #block(width: 100%)[
       #set par(leading: 0.9em, spacing: 0.85em, justify: true)
       #text(font: F-KAI, size: 9.6pt, fill: T.ink-soft)[#sub]
     ]
   ]
   #if chips.len() > 0 [
-    #v(0.35em)
+    #v(0.6em)
     #chips-row(chips)
   ]
-  #v(0.45em)
+  #v(0.8em)
   #line(length: 100%, stroke: 1.5pt + T.ink-strong)
 ]
 
 #let subhead(title, note: none) = block(
-  width: 100%, sticky: true, above: 1.1em, below: 0.6em,
+  width: 100%, sticky: true, above: 1.7em, below: 0.95em,
   stroke: (left: 1.3mm + T.accent, rest: none),
   inset: (left: 2.4mm, top: 0pt, bottom: 0pt),
 )[
@@ -203,7 +203,7 @@
 ]
 
 // 封面印章
-#let seal(body) = rotate(-4deg, block(width: 22mm, height: 22mm, fill: T.accent, inset: 1.3mm)[
+#let seal(body) = rotate(-4deg, block(width: 22mm, height: 22mm, fill: T.accent, inset: 2mm)[
   #block(width: 100%, height: 100%, stroke: 0.7pt + T.stamp-text, inset: 0pt)[
     #align(center + horizon)[
       #set par(leading: 0.28em, justify: false)
@@ -268,13 +268,13 @@
 // ============================================================
 // 七、卡片 / 表格 / 题目组件
 // ============================================================
-#let card(title, body, tag: none, above: 0.55em, below: 0.55em, breakable: true) = block(
+#let card(title, body, tag: none, above: 1em, below: 1em, breakable: true) = block(
   width: 100%, breakable: breakable,
   fill: T.card, stroke: 0.5pt + T.line,
-  inset: (left: 3.2mm, right: 3.2mm, top: 2mm, bottom: 2mm),
+  inset: (left: 3.6mm, right: 3.6mm, top: 3mm, bottom: 3mm),
   above: above, below: below,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.8em)[
     #set par(leading: 0.9em, justify: false)
     #if tag != none [#badge(tag)#h(0.5em)]
     #text(font: F-YAS, weight: W-STRONG, size: 11pt, fill: T.ink-strong)[#title]
@@ -286,10 +286,10 @@
   width: 100%, breakable: true,
   fill: T.mnemonic-bg,
   stroke: (left: 1.5mm + T.mnemonic-bar, rest: 0.5pt + T.mnemonic-border),
-  inset: (left: 3.2mm, right: 3.2mm, top: 2mm, bottom: 2.1mm),
-  above: 0.55em, below: 0.55em,
+  inset: (left: 3.6mm, right: 3.6mm, top: 3mm, bottom: 3mm),
+  above: 0.95em, below: 0.95em,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.8em)[
     #set par(leading: 0.9em, justify: false)
     #badge(title, kind: "under")#h(0.5em)
     #text(font: F-KAI, size: 9.6pt, fill: T.gold-dark)[#note]
@@ -302,10 +302,10 @@
   width: 100%, breakable: true,
   fill: T.trap-bg,
   stroke: (left: 1.5mm + T.accent, rest: 0.5pt + T.trap-border),
-  inset: (left: 3.2mm, right: 3.2mm, top: 2mm, bottom: 2.1mm),
-  above: 0.55em, below: 0.55em,
+  inset: (left: 3.6mm, right: 3.6mm, top: 3mm, bottom: 3mm),
+  above: 0.95em, below: 0.95em,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.8em)[
     #set par(leading: 0.9em, justify: false)
     #badge(title, kind: "must")#h(0.5em)
     #text(font: F-HEI, size: 9.8pt, fill: T.accent-deep)[#note]
@@ -318,10 +318,10 @@
 #let patch-box(title, body) = block(
   width: 100%, breakable: true,
   fill: T.trap-bg, stroke: (left: 1.5mm + T.accent, rest: 0.5pt + T.trap-border),
-  inset: (left: 3.2mm, right: 3.2mm, top: 1.7mm, bottom: 1.7mm),
-  above: 0.45em, below: 0.45em,
+  inset: (left: 3.6mm, right: 3.6mm, top: 2.6mm, bottom: 2.6mm),
+  above: 0.95em, below: 0.95em,
 )[
-  #block(width: 100%, above: 0pt, below: 0.3em)[
+  #block(width: 100%, above: 0pt, below: 0.6em)[
     #set par(leading: 0.9em, justify: false)
     #badge(title, kind: "must")
   ]
@@ -334,23 +334,23 @@
   let colspec = if type(columns) == array { columns } else { (1fr,) * ncols }
   let cells = ()
   for h in header {
-    cells.push(table.cell(fill: T.table-head, inset: (x: 1.4mm, y: 1.35mm))[
+    cells.push(table.cell(fill: T.table-head, inset: (x: 1.6mm, y: 1.9mm))[
       #text(font: F-LT-DB, size: 7.8pt, fill: T.table-head-text, tracking: 0.03em)[#h]
     ])
   }
   for (r, row) in rows.enumerate() {
     let bg = if calc.odd(r) { T.panel } else { white }
     for c in row {
-      cells.push(table.cell(fill: bg, inset: (x: 1.4mm, y: 1.25mm))[#c])
+      cells.push(table.cell(fill: bg, inset: (x: 1.6mm, y: 1.8mm))[#c])
     }
   }
-  block(width: 100%, above: 0.5em, below: 0.3em)[
+  block(width: 100%, above: 0.9em, below: 0.8em)[
     #set text(size: size)
     #set par(leading: 0.9em, spacing: 0.85em, justify: false)
     #table(
       columns: colspec,
       stroke: (x, y) => (bottom: 0.5pt + T.table-line, rest: none),
-      inset: (x: 1.4mm, y: 1.25mm), align: left + top,
+      inset: (x: 1.6mm, y: 1.8mm), align: left + top,
       table.header(..cells.slice(0, ncols)),
       ..cells.slice(ncols),
     )
@@ -376,21 +376,21 @@
 }
 
 // 自测题：题干 → 虚线折叠线 → 答案与采分点（印题下）
-#let q-item(no, q) = block(width: 100%, breakable: false, above: 0.25em, below: 0.2em)[
+#let q-item(no, q) = block(width: 100%, breakable: false, above: 0.9em, below: 0.6em)[
   #set par(leading: 0.9em, spacing: 0.85em, justify: true)
   #grid(columns: (1.65em, 1fr), column-gutter: 0.2em, align: (left + top, left + top))[
     #text(font: F-NUM, weight: "bold", size: 9.6pt, fill: T.accent)[#no.]
   ][
     #_q-badge(q.type)#h(0.35em)#q.stem
-    #v(0.2em)
+    #v(0.35em)
     #line(length: 100%, stroke: (paint: T.border, thickness: 0.5pt, dash: "dashed"))
     #text(font: F-LT-DB, size: 6.8pt, fill: T.gold-deep, tracking: 0.06em)[答案 · 先遮住上方作答] #h(0.45em)#text(size: 8.8pt, fill: T.ink)[#q.answer]
     #if q.points.len() > 0 [
-      #v(0.15em)
+      #v(0.25em)
       #text(font: F-LT-R, size: 6.8pt, fill: T.muted)[采分点] #h(0.3em)#text(size: 8.3pt, fill: T.ink-soft)[#q.points.enumerate().map(((i, p)) => [#(i + 1). #p]).join([　])]
     ]
     #if q.analysis != none [
-      #v(0.12em)
+      #v(0.2em)
       #text(font: F-KAI, size: 8.1pt, fill: T.muted)[批改提示：#q.analysis]
     ]
   ]
@@ -399,31 +399,31 @@
 #let quiz-section(title: "闭卷自测", note: "答案印题下；纸质用折页或卡纸遮盖答案区", questions: ()) = block(
   width: 100%, breakable: true, fill: T.card,
   stroke: (paint: T.border, thickness: 0.6pt, dash: "dashed"),
-  inset: (left: 3.2mm, right: 3.2mm, top: 2.2mm, bottom: 2.2mm),
-  above: 0.65em, below: 0.45em,
+  inset: (left: 3.6mm, right: 3.6mm, top: 3mm, bottom: 3mm),
+  above: 1.15em, below: 0.95em,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.8em)[
     #grid(columns: (1fr, auto), column-gutter: 2mm, align: (left + bottom, right + bottom))[
       #text(font: F-YAS, weight: W-STRONG, size: 11.5pt, fill: T.ink-strong)[#title]
       #h(0.35em)#text(font: F-LT-KAN, size: 7.2pt, fill: T.muted-2)[#questions.len() 题]
     ][
       #text(font: F-LT-R, size: 7.1pt, fill: T.muted)[#note]
     ]
-    #v(0.18em)
+    #v(0.35em)
     #line(length: 100%, stroke: 0.9pt + T.ink-soft)
   ]
   #for (i, q) in questions.enumerate() { q-item(i + 1, q) }
 ]
 
 #let criteria-row(pass-text, partial-text, fail-text) = grid(
-  columns: (1fr, 1fr, 1fr), column-gutter: 2mm, align: top,
-  block(width: 100%, fill: T.green-bg, stroke: 0.5pt + T.green-border, inset: 1.3mm)[
+  columns: (1fr, 1fr, 1fr), column-gutter: 2.5mm, align: top,
+  block(width: 100%, fill: T.green-bg, stroke: 0.5pt + T.green-border, inset: 2mm)[
     #text(font: F-LT-B, size: 7pt, fill: T.green)[PASS · 通过] #text(size: 8.2pt)[#pass-text]
   ],
-  block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 1.3mm)[
+  block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2mm)[
     #text(font: F-LT-B, size: 7pt, fill: T.gold-dark)[PARTIAL · 卡但能过] #text(size: 8.2pt)[#partial-text]
   ],
-  block(width: 100%, fill: T.trap-bg, stroke: 0.5pt + T.trap-border, inset: 1.3mm)[
+  block(width: 100%, fill: T.trap-bg, stroke: 0.5pt + T.trap-border, inset: 2mm)[
     #text(font: F-LT-B, size: 7pt, fill: T.accent-deep)[FAIL · 不过] #text(size: 8.2pt)[#fail-text]
   ],
 )
@@ -449,7 +449,6 @@
   ("100–120′", [对照答案自评；写“最终回补清单”，只列仍不稳的块。], [优先回补只含 fail / partial / 低信心块；高信心块进入可拉长间隔。], [先核实存疑条目；不把未核实原文计入得分，也不手抄 JSON。]),
 ))
 
-#v(0.2em)
 #mnemonic-box([
   *一条主线：* 先修链 → 4 个核心块 → 自测判定 → 跨章小样本 → 回补清单。
   本册只做“动作指南”，不是把课件重排成资料书；每块只保留能触发回忆的最小骨架。
@@ -511,7 +510,7 @@
   ],
 )
 
-#v(0.5em)
+#v(0.8em)
 #text(size: 8.3pt, fill: T.muted)[先修关系：不会“先提取、再核对”，就不先攻交错；不先通过核心块，就不把混合卷当主线。]
 
 #subhead("概念树：长期保持靠什么", note: "双重编码 · 先把关系画出来，再背细节")
@@ -520,9 +519,9 @@
   #align(center)[
     #box(fill: T.ink-strong, inset: (x: 4mm, y: 1.2mm))[#text(font: F-LT-B, size: 9pt, fill: white)[长期保持 ≠ 读过]]
   ]
-  #v(0.35em)
+  #v(0.5em)
   #align(center)[#text(font: F-LT-B, fill: T.accent)[↓]]
-  #v(0.2em)
+  #v(0.35em)
   #grid(
     columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 2.2mm,
     block(width: 100%, fill: white, stroke: 0.5pt + T.line, inset: 2mm)[
@@ -561,22 +560,27 @@
   #grid(columns: (19mm, 1fr), column-gutter: 2mm, row-gutter: 0.4em)[
     #badge("Survey", kind: "under")
   ][
+    #v(0.3em)
     #text(font: F-NEW-SONG, size: 8.6pt)[扫标题层级、图表、小结：2–5 分钟]
   ][
     #badge("Question", kind: "under")
   ][
+    #v(0.3em)
     #text(font: F-NEW-SONG, size: 8.6pt)[把标题改写成 3–5 个“可能设问方式”，只作为基于资料结构的推断]
   ][
     #badge("Read", kind: "under")
   ][
+    #v(0.3em)
     #text(font: F-NEW-SONG, size: 8.6pt)[只读能回答设问的段落，不逐字通读]
   ][
     #badge("Recite", kind: "under")
   ][
+    #v(0.3em)
     #text(font: F-NEW-SONG, size: 8.6pt)[合上资料，闭卷写/说要点 → 进入自测]
   ][
     #badge("Review", kind: "under")
   ][
+    #v(0.3em)
     #text(font: F-NEW-SONG, size: 8.6pt)[把结果交给调度：回补或拉长间隔；不靠重读]
   ]
 ], tag: "新资料入口")
@@ -598,16 +602,16 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-LT-R, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.12em)
+      #v(0.28em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 1.5mm, row-gutter: 0.8mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[先提取，后核对]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[努力提取]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[反馈纠正]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[长期保持]]
       ]
-      #v(0.3em)
+      #v(0.55em)
       #text(font: F-LT-M, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.05em)
+      #v(0.22em)
       #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么“读过”不等于“记得”？
       + 提取在什么条件下才有效？
@@ -615,7 +619,7 @@
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-LT-DB, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.15em)
+      #v(0.32em)
       #set par(justify: true, leading: 0.9em)
       #text(font: F-YIKAI, size: 8.9pt)[一位同学把同一章连续重读三遍，合上书却只能说出零散词句。请判断：他缺的是哪个环节？给出一个不超过 10 分钟的替代动作。]
     ]
@@ -628,6 +632,8 @@
   把案例归因为“间隔不够/态度问题”：案例问的是“重读三遍仍说不出”，错配到间隔或态度就不算过。
 ], title: "易错陷阱", note: "三个对调，先看清")
 
+// 每块分两页：骨架 + 易错陷阱 / 闭卷自测 + 判定与不过分支，换页不截断题目
+#pagebreak()
 #quiz-section(questions: (
   (
     type: "简答",
@@ -659,6 +665,8 @@
   ),
 ))
 
+// 判定与不过分支绑定为同页整体，避免只剩“不过分支”的孤页
+#block(breakable: false)[
 #criteria-row(
   [核心要点遗漏 0–1；案例与改法指向提取练习；因果链完整；confidence ≥3。],
   [要点遗漏 0–1 且案例匹配，但因果链第 2 步需提示，或 confidence ≤2。],
@@ -669,6 +677,7 @@
   *平行题：* 换“只看例题不动笔”的情境，重新判断并给改法。
   *连续两次不过：* 拆成“只回忆 1 个要点”的更小块，不加题量。
 ])
+]
 
 // ---------- 分块 02 ----------
 #pagebreak()
@@ -682,16 +691,16 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-LT-R, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.12em)
+      #v(0.28em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 1.5mm, row-gutter: 0.8mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[分散 > 集中]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[匹配保持期]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[提取失败也有价值]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[按自测调节]]
       ]
-      #v(0.3em)
+      #v(0.55em)
       #text(font: F-LT-M, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.05em)
+      #v(0.22em)
       #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么分散通常优于集中？
       + 间隔是越长越好吗？
@@ -699,7 +708,7 @@
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-LT-DB, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.15em)
+      #v(0.32em)
       #set par(justify: true, leading: 0.9em)
       #text(font: F-YIKAI, size: 8.9pt)[两位同学都要在 7 天后考试：A 一次连练 3 小时；B 分 3 次、每次 1 小时，中间隔开。只能再改一个变量，你改什么？为什么？]
     ]
@@ -712,6 +721,8 @@
   把间隔拉得越长越好：间隔必须与保持期/考试时间匹配；过长会大量遗忘。
 ], title: "易错陷阱", note: "固定天数、只分散不提取、越长越好")
 
+// 每块分两页：骨架 + 易错陷阱 / 闭卷自测 + 判定与不过分支，换页不截断题目
+#pagebreak()
 #quiz-section(questions: (
   (
     type: "简答",
@@ -743,6 +754,7 @@
   ),
 ))
 
+#block(breakable: false)[
 #criteria-row(
   [要点遗漏 0–1；案例同时指出“分散”与“把重读改成提取”；因果链完整；confidence ≥3。],
   [要点遗漏 0–1 且案例匹配，但漏“按自测调节”或最后一空需提示，或 confidence ≤2。],
@@ -753,6 +765,7 @@
   *平行题：* 换“3 天后小测”的情境，重排三次练习并说明理由。
   *连续两次不过：* 退回先修“提取练习”，不继续攻间隔。
 ])
+]
 
 // ---------- 分块 03 ----------
 #pagebreak()
@@ -766,16 +779,16 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-LT-R, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.12em)
+      #v(0.28em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 1.5mm, row-gutter: 0.8mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[跨章混合]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[不提示章节]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[辨析相似概念]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[材料有边界]]
       ]
-      #v(0.3em)
+      #v(0.55em)
       #text(font: F-LT-M, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.05em)
+      #v(0.22em)
       #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么“分块刷完”不等于“考试时会选方法”？
       + 交错练习在什么材料上更可能有效？
@@ -783,7 +796,7 @@
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-LT-DB, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.15em)
+      #v(0.32em)
       #set par(justify: true, leading: 0.9em)
       #text(font: F-YIKAI, size: 8.9pt)[甲同学按章节刷完 A 章 10 题再刷 B 章 10 题，刷题时正确率很高；一周后混合考试，却分不清该用 A 还是 B。请判断缺了什么，并设计一个更合适的练习顺序。]
     ]
@@ -796,6 +809,8 @@
   把“混合后正确率下降”当失败：短期更吃力但可能促进辨析；要看错误是否来自概念区分，而不是题干歧义。
 ], title: "易错陷阱", note: "随机出题、对所有材料都有效、怕短期下降")
 
+// 每块分两页：骨架 + 易错陷阱 / 闭卷自测 + 判定与不过分支，换页不截断题目
+#pagebreak()
 #quiz-section(questions: (
   (
     type: "简答",
@@ -827,6 +842,7 @@
   ),
 ))
 
+#block(breakable: false)[
 #criteria-row(
   [要点遗漏 0–1；案例指出“不提示章节 + 训练选择”；因果链完整；confidence ≥3。],
   [要点遗漏 0–1 且案例匹配，但漏材料边界或因果链需提示，或 confidence ≤2。],
@@ -837,6 +853,7 @@
   *平行题：* 换“按题型刷完再换”的情境，判断并重排。
   *连续两次不过：* 降级为同章内“题型交错”，暂不做跨章。
 ])
+]
 
 // ---------- 分块 04 ----------
 #pagebreak()
@@ -850,16 +867,16 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-LT-R, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.12em)
+      #v(0.28em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 1.5mm, row-gutter: 0.8mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[用自己的话]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[补因果链]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[找断点]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(font: F-LT-DB, size: 8.8pt)[不先看范文]]
       ]
-      #v(0.3em)
+      #v(0.55em)
       #text(font: F-LT-M, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.05em)
+      #v(0.22em)
       #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么“能复述步骤”不等于“能解释为什么”？
       + 自我解释在前，还是看完范文后？
@@ -867,7 +884,7 @@
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-LT-DB, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.15em)
+      #v(0.32em)
       #set par(justify: true, leading: 0.9em)
       #text(font: F-YIKAI, size: 8.9pt)[一位同学看完例题解析后点头说“懂了”，合上资料却写不出第二步为什么成立。请判断：他缺的是哪类生成？给一个 5 分钟的补救动作。]
     ]
@@ -880,6 +897,8 @@
   把自我解释放到最后：先自己生成，再对照范文找第一个断点；反过来效果大打折扣。
 ], title: "易错陷阱", note: "看懂=掌握、复述=解释、先看范文")
 
+// 每块分两页：骨架 + 易错陷阱 / 闭卷自测 + 判定与不过分支，换页不截断题目
+#pagebreak()
 #quiz-section(questions: (
   (
     type: "简答",
@@ -911,6 +930,7 @@
   ),
 ))
 
+#block(breakable: false)[
 #criteria-row(
   [要点遗漏 0–1；案例指出“缺生成、不是缺背诵”；因果链完整；confidence ≥3。],
   [要点遗漏 0–1 且案例匹配，但因果链第 2 步需提示，或漏“找断点”，或 confidence ≤2。],
@@ -921,6 +941,7 @@
   *平行题：* 换“看老师演示就以为会了”的情境，写 2 步因果链。
   *连续两次不过：* 只保留“先自己解释一句，再对照”的极小动作。
 ])
+]
 
 // ---------- 主观题 ----------
 #pagebreak()
@@ -1047,42 +1068,42 @@
 )
 
 #grid(
-  columns: (1fr, 1fr), column-gutter: 3mm, row-gutter: 3mm,
+  columns: (1fr, 1fr), column-gutter: 3.5mm, row-gutter: 4.5mm,
   block(width: 100%, fill: T.card, stroke: 0.6pt + T.line, inset: 2.6mm)[
     #badge("01 提取", kind: "must")#h(0.4em)#text(font: F-LT-KAN, size: 7pt, fill: T.muted)[RETRIEVAL]
-    #v(0.35em)
+    #v(0.5em)
     #text(font: F-BOYA, size: 13pt)[先回忆，再核对]
-    #v(0.25em)
+    #v(0.4em)
     #text(font: F-BODY, size: 8.6pt)[*一句：* 合上资料主动提取，错了用反馈纠正，再提取。]#linebreak()
     #text(font: F-KAI, size: 8.6pt)[*别混：* 重读 ≠ 提取；熟悉感 ≠ 可提取。]
   ],
   block(width: 100%, fill: T.card, stroke: 0.6pt + T.line, inset: 2.6mm)[
     #badge("02 间隔", kind: "blue")#h(0.4em)#text(font: F-LT-KAN, size: 7pt, fill: T.muted)[SPACING]
-    #v(0.35em)
+    #v(0.5em)
     #text(font: F-BOYA, size: 13pt)[分散 × 匹配保持期]
-    #v(0.25em)
+    #v(0.4em)
     #text(font: F-BODY, size: 8.6pt)[*一句：* 分多次练，间隔与考试时间匹配，由自测与信心调节。]#linebreak()
     #text(font: F-KAI, size: 8.6pt)[*别混：* 不是固定天数；只分散不提取仍不够。]
   ],
   block(width: 100%, fill: T.card, stroke: 0.6pt + T.line, inset: 2.6mm)[
     #badge("03 交错", kind: "must")#h(0.4em)#text(font: F-LT-KAN, size: 7pt, fill: T.muted)[INTERLEAVING]
-    #v(0.35em)
+    #v(0.5em)
     #text(font: F-BOYA, size: 13pt)[跨章混，不提示]
-    #v(0.25em)
+    #v(0.4em)
     #text(font: F-BODY, size: 8.6pt)[*一句：* 混合不同章节、题面不标章节，训练先辨别再选方法。]#linebreak()
     #text(font: F-KAI, size: 8.6pt)[*别混：* 随机出题 ≠ 交错；言语材料先小样本。]
   ],
   block(width: 100%, fill: T.card, stroke: 0.6pt + T.line, inset: 2.6mm)[
     #badge("04 自释", kind: "green")#h(0.4em)#text(font: F-LT-KAN, size: 7pt, fill: T.muted)[SELF-EXPLANATION]
-    #v(0.35em)
+    #v(0.5em)
     #text(font: F-BOYA, size: 13pt)[补因果，找断点]
-    #v(0.25em)
+    #v(0.4em)
     #text(font: F-BODY, size: 8.6pt)[*一句：* 看例子时自己补“为什么”，再对照找第一个断点。]#linebreak()
     #text(font: F-KAI, size: 8.6pt)[*别混：* 看懂解析 ≠ 掌握；复述步骤 ≠ 解释因果。]
   ],
 )
 
-#v(0.55em)
+#v(1em)
 #subhead("最后 30 分钟：只回补仍不稳的块", note: "红 → 黄 → 绿；绿色只在交错里抽测")
 #data-table(
   columns: (8mm, 1fr, 44mm, 35mm),
@@ -1096,12 +1117,12 @@
   size: 8.6pt,
 )
 
-#v(0.3em)
+#v(0.8em)
 #trap-box([
   *红（漏 ≥2 点 / 案例错配）：* 先做最小补丁 + 平行题；连续两次不过就降级（拆小块 / 换具体案例 / 退先修）。
   *黄（卡但能过）：* 先做 1 道平行题；过了升级为绿，不过按红处理。
   *绿（不提示仍能全对）：* 换题型抽 1 题；通过则拉长间隔，不再加量刷同类题。
 ], title: "回补规则", note: "只回补不稳的块，不从头再读")
 
-#v(0.2em)
+#v(0.6em)
 #text(size: 7.8pt, fill: T.muted)[说明：本页为只读速查页，不承担交互。答案与采分点只来自 multi-source / single-source；原文存疑（unverified / disputed）不计分、不进正确率分母。示例数据均为虚构；文献书目已用 Crossref 核对 DOI，效应量口径见 SKILL.md。]
