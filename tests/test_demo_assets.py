@@ -2,6 +2,7 @@
 """示例资产与文档契约的静态测试（不依赖浏览器与第三方包）。"""
 from __future__ import annotations
 
+import base64
 import json
 import re
 import subprocess
@@ -30,6 +31,7 @@ REQUIRED_FILES = [
     ROOT / "assets" / "typst-handbook.md",
     ROOT / "scripts" / "schedule.py",
     ROOT / "scripts" / "build_pdf.py",
+    ROOT / "scripts" / "embed_print.py",
     ROOT / "tests" / "test_schedule.py",
     DEMO / "source-pack.md",
     DEMO / "working-layer.md",
@@ -164,11 +166,14 @@ class DemoAssetsTest(unittest.TestCase):
         self.assertEqual(course_round, 1)
 
     def test_print_uses_typst_toolchain(self) -> None:
-        """正式打印走配套 .typ + scripts/build_pdf.py，浏览器直打仅兜底。"""
+        """正式打印由 HTML 内嵌的 Typst 定版 PDF 承担，浏览器直打仅兜底。"""
         builder = ROOT / "scripts" / "build_pdf.py"
+        embedder = ROOT / "scripts" / "embed_print.py"
         companion = DEMO / "handbook.typ"
+        pdf = DEMO / "handbook.pdf"
         template = ROOT / "assets" / "typst-handbook.typ"
         self.assertTrue(builder.is_file(), "缺少 scripts/build_pdf.py")
+        self.assertTrue(embedder.is_file(), "缺少 scripts/embed_print.py")
         self.assertTrue(companion.is_file(), "缺少 HTML 配套 handbook.typ")
         self.assertEqual(
             companion.read_text(encoding="utf-8"),
@@ -176,8 +181,11 @@ class DemoAssetsTest(unittest.TestCase):
             "配套 handbook.typ 应与模板同源",
         )
         builder_src = builder.read_text(encoding="utf-8")
-        for needle in ["typst", "compile", "TYPST_BIN", "--json", "--png", "footer_stable"]:
+        for needle in ["typst", "compile", "TYPST_BIN", "--json", "--png", "footer_stable", '"metadata"']:
             self.assertIn(needle, builder_src)
+        embedder_src = embedder.read_text(encoding="utf-8")
+        for needle in ["base64", "handbook-typ", "handbook-pdf-base64", "幂等"]:
+            self.assertIn(needle, embedder_src)
         self.assertIn("counter(page).final()", template.read_text(encoding="utf-8"))
 
         html = (DEMO / "round-1.html").read_text(encoding="utf-8")
@@ -186,20 +194,27 @@ class DemoAssetsTest(unittest.TestCase):
         )
         self.assertIsNotNone(embedded, "HTML 缺少内嵌的配套 Typst 源")
         self.assertEqual(embedded.group(1), companion.read_text(encoding="utf-8"))
+        embedded_pdf = re.search(
+            r'<script type="text/plain" id="handbook-pdf-base64">\n(.*?)</script>', html, re.S
+        )
+        self.assertIsNotNone(embedded_pdf, "HTML 缺少内嵌的定版 PDF")
+        self.assertEqual(base64.b64decode(embedded_pdf.group(1)), pdf.read_bytes())
+        self.assertIn('id="btn-print">打印 / 存 PDF</button>', html)
+        self.assertNotIn("打印版源 (.typ)", html)
         self.assertIn('id="btn-browser-print"', html)
-        self.assertIn("$(\"btn-print\").addEventListener(\"click\", handleDownloadTyp)", html)
+        self.assertIn("$(\"btn-print\").addEventListener(\"click\", handleDownloadPdf)", html)
         self.assertIn("$(\"btn-browser-print\").addEventListener(\"click\", function () { window.print(); })", html)
-        self.assertIn("scripts/build_pdf.py handbook.typ handbook.pdf", html)
         self.assertIn("#btn-browser-print", html.split("@media print")[1])
 
-        proc = subprocess.run(
-            [sys.executable, str(builder), "--help"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
+        for script in (builder, embedder):
+            proc = subprocess.run(
+                [sys.executable, str(script), "--help"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
 
     def test_typst_document_metadata(self) -> None:
         """交付的 .typ 必须带文档信息部件，导出 PDF 属性不得空白。"""
