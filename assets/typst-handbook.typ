@@ -81,7 +81,7 @@
 // ============================================================
 #set page(
   paper: "a4",
-  margin: (top: 14mm, bottom: 18mm, left: 15mm, right: 15mm),
+  margin: (top: 12mm, bottom: 13mm, left: 15mm, right: 15mm),
   footer: context {
     set text(font: F-HEI, size: 7pt, fill: T.muted-2, cjk-latin-spacing: none)
     line(length: 100%, stroke: 0.45pt + T.line)
@@ -94,9 +94,9 @@
   },
 )
 #set text(lang: "zh", region: "CN", font: F-BODY, size: 9.4pt, fill: T.ink, weight: W-NORMAL)
-#set par(justify: true, leading: 0.72em, spacing: 0.62em, first-line-indent: 0em)
-#set list(marker: text(fill: T.accent)[•], indent: 0em, body-indent: 0.8em, spacing: 0.34em, tight: true)
-#set enum(numbering: n => text(fill: T.accent)[#n.], indent: 0em, body-indent: 1.15em, spacing: 0.3em, tight: true)
+#set par(justify: true, leading: 0.9em, spacing: 0.78em, first-line-indent: 0em)
+#set list(marker: text(fill: T.accent)[•], indent: 0em, body-indent: 0.8em, spacing: 0.5em, tight: true)
+#set enum(numbering: n => text(fill: T.accent)[#n.], indent: 0em, body-indent: 1.15em, spacing: 0.48em, tight: true)
 #show strong: it => text(font: F-HEI, weight: W-STRONG, fill: T.accent-strong, it.body)
 #show link: set text(fill: T.accent)
 
@@ -124,7 +124,7 @@
   #body
 ]
 #let chips-row(items) = block(width: 100%, above: 0pt, below: 0pt)[
-  #set par(leading: 0.55em, spacing: 0.35em, justify: false)
+  #set par(leading: 0.85em, spacing: 0.5em, justify: false)
   #for it in items [#chip(it)#h(0.45em)]
 ]
 
@@ -138,31 +138,31 @@
   [#text(font: F-HEI, size: 7pt, fill: T.gold, tracking: 0.16em)[#en]],
 )
 
-#let opener(tag, en, title, sub: none, chips: ()) = block(width: 100%, above: 0pt, below: 0.95em)[
+#let opener(tag, en, title, sub: none, chips: ()) = block(width: 100%, above: 0pt, below: 0.9em)[
   #kicker-bar(tag, en)
   #v(0.4em)
   #text(font: F-BODY, weight: "bold", size: 21pt, fill: T.ink-strong, tracking: 0.01em)[#title]
   #if sub != none [
     #v(0.4em)
     #block(width: 100%)[
-      #set par(leading: 0.68em, spacing: 0.42em, justify: true)
+      #set par(leading: 0.88em, spacing: 0.52em, justify: true)
       #text(size: 9.6pt, fill: T.ink-soft)[#sub]
     ]
   ]
   #if chips.len() > 0 [
-    #v(0.5em)
+    #v(0.45em)
     #chips-row(chips)
   ]
-  #v(0.65em)
+  #v(0.55em)
   #line(length: 100%, stroke: 1.5pt + T.ink-strong)
 ]
 
 #let subhead(title, note: none) = block(
-  width: 100%, sticky: true, above: 1em, below: 0.5em,
+  width: 100%, sticky: true, above: 1.1em, below: 0.6em,
   stroke: (left: 1.3mm + T.accent, rest: none),
   inset: (left: 2.4mm, top: 0pt, bottom: 0pt),
 )[
-  #set par(leading: 0.45em, justify: false)
+  #set par(leading: 0.65em, justify: false)
   #text(font: F-BODY, weight: "bold", size: 12.5pt, fill: T.ink-strong)[#title]
   #if note != none [#h(0.6em)#text(font: F-HEI, size: 7.3pt, fill: T.muted-2)[#note]]
 ]
@@ -206,7 +206,7 @@
         ]
         #v(5mm)
         #block(width: 100%)[
-          #set par(leading: 0.72em, spacing: 0.4em, justify: false)
+          #set par(leading: 0.95em, spacing: 0.55em, justify: false)
           #text(size: 10.2pt, fill: T.ink-soft)[这不是资料书，也不是习题集。每个时段只回答三件事：做什么动作、做到什么算过、不过怎么办。]
         ]
         #v(1fr)
@@ -233,14 +233,14 @@
 // ============================================================
 // 七、卡片 / 表格 / 题目组件
 // ============================================================
-#let card(title, body, tag: none, above: 0.75em, below: 0.75em, breakable: true) = block(
+#let card(title, body, tag: none, above: 0.7em, below: 0.7em, breakable: true) = block(
   width: 100%, breakable: breakable,
   fill: T.card, stroke: 0.5pt + T.line,
-  inset: (left: 3.2mm, right: 3.2mm, top: 2.3mm, bottom: 2.5mm),
+  inset: (left: 3.2mm, right: 3.2mm, top: 2.5mm, bottom: 2.5mm),
   above: above, below: below,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.42em)[
-    #set par(leading: 0.45em, justify: false)
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.55em)[
+    #set par(leading: 0.65em, justify: false)
     #if tag != none [#badge(tag)#h(0.5em)]
     #text(font: F-BODY, weight: "bold", size: 11pt, fill: T.ink-strong)[#title]
   ]
@@ -251,11 +251,11 @@
   width: 100%, breakable: true,
   fill: T.mnemonic-bg,
   stroke: (left: 1.5mm + T.mnemonic-bar, rest: 0.5pt + T.mnemonic-border),
-  inset: (left: 3.2mm, right: 3.2mm, top: 1.9mm, bottom: 2.1mm),
-  above: 0.7em, below: 0.7em,
+  inset: (left: 3.2mm, right: 3.2mm, top: 2.3mm, bottom: 2.4mm),
+  above: 0.65em, below: 0.65em,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
-    #set par(leading: 0.45em, justify: false)
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.55em)[
+    #set par(leading: 0.65em, justify: false)
     #badge(title, kind: "under")#h(0.5em)
     #text(size: 9.6pt, fill: T.gold-dark)[#note]
   ]
@@ -267,15 +267,15 @@
   width: 100%, breakable: true,
   fill: T.trap-bg,
   stroke: (left: 1.5mm + T.accent, rest: 0.5pt + T.trap-border),
-  inset: (left: 3.2mm, right: 3.2mm, top: 1.9mm, bottom: 2.1mm),
-  above: 0.7em, below: 0.7em,
+  inset: (left: 3.2mm, right: 3.2mm, top: 2.3mm, bottom: 2.4mm),
+  above: 0.65em, below: 0.65em,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.35em)[
-    #set par(leading: 0.45em, justify: false)
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.5em)[
+    #set par(leading: 0.65em, justify: false)
     #badge(title, kind: "must")#h(0.5em)
     #text(size: 9.8pt, fill: T.accent-deep)[#note]
   ]
-  #set list(marker: text(fill: T.accent)[※], indent: 0em, body-indent: 1.15em, spacing: 0.3em, tight: true)
+  #set list(marker: text(fill: T.accent)[※], indent: 0em, body-indent: 1.15em, spacing: 0.48em, tight: true)
   #set text(size: 9.1pt)
   #body
 ]
@@ -283,11 +283,11 @@
 #let patch-box(title, body) = block(
   width: 100%, breakable: true,
   fill: T.trap-bg, stroke: (left: 1.5mm + T.accent, rest: 0.5pt + T.trap-border),
-  inset: (left: 3.2mm, right: 3.2mm, top: 1.8mm, bottom: 2mm),
-  above: 0.6em, below: 0.6em,
+  inset: (left: 3.2mm, right: 3.2mm, top: 2mm, bottom: 2mm),
+  above: 0.55em, below: 0.5em,
 )[
-  #block(width: 100%, above: 0pt, below: 0.3em)[
-    #set par(leading: 0.45em, justify: false)
+  #block(width: 100%, above: 0pt, below: 0.45em)[
+    #set par(leading: 0.65em, justify: false)
     #badge(title, kind: "must")
   ]
   #set text(size: 9.1pt)
@@ -299,23 +299,23 @@
   let colspec = if type(columns) == array { columns } else { (1fr,) * ncols }
   let cells = ()
   for h in header {
-    cells.push(table.cell(fill: T.table-head, inset: (x: 1.4mm, y: 1.0mm))[
+    cells.push(table.cell(fill: T.table-head, inset: (x: 1.4mm, y: 1.35mm))[
       #text(font: F-HEI, size: 7.8pt, fill: T.table-head-text, tracking: 0.03em)[#h]
     ])
   }
   for (r, row) in rows.enumerate() {
     let bg = if calc.odd(r) { T.panel } else { white }
     for c in row {
-      cells.push(table.cell(fill: bg, inset: (x: 1.4mm, y: 0.85mm))[#c])
+      cells.push(table.cell(fill: bg, inset: (x: 1.4mm, y: 1.25mm))[#c])
     }
   }
-  block(width: 100%, above: 0.4em, below: 0.2em)[
+  block(width: 100%, above: 0.5em, below: 0.3em)[
     #set text(size: size)
-    #set par(leading: 0.55em, spacing: 0.32em, justify: false)
+    #set par(leading: 0.8em, spacing: 0.42em, justify: false)
     #table(
       columns: colspec,
       stroke: (x, y) => (bottom: 0.5pt + T.table-line, rest: none),
-      inset: (x: 1.4mm, y: 0.85mm), align: left + top,
+      inset: (x: 1.4mm, y: 1.25mm), align: left + top,
       table.header(..cells.slice(0, ncols)),
       ..cells.slice(ncols),
     )
@@ -341,13 +341,13 @@
 }
 
 // 自测题：题干 → 虚线折叠线 → 答案与采分点（印题下）
-#let q-item(no, q) = block(width: 100%, breakable: false, above: 0.62em, below: 0.4em)[
-  #set par(leading: 0.66em, spacing: 0.28em, justify: true)
+#let q-item(no, q) = block(width: 100%, breakable: false, above: 0.5em, below: 0.35em)[
+  #set par(leading: 0.88em, spacing: 0.4em, justify: true)
   #grid(columns: (1.65em, 1fr), column-gutter: 0.2em, align: (left + top, left + top))[
     #text(font: F-NUM, weight: "bold", size: 9.6pt, fill: T.accent)[#no.]
   ][
     #_q-badge(q.type)#h(0.35em)#q.stem
-    #v(0.42em)
+    #v(0.35em)
     #line(length: 100%, stroke: (paint: T.border, thickness: 0.5pt, dash: "dashed"))
     #text(font: F-HEI, size: 6.8pt, fill: T.gold-deep, tracking: 0.06em)[答案 · 先遮住上方作答] #h(0.45em)#text(size: 8.8pt, fill: T.ink)[#q.answer]
     #if q.points.len() > 0 [
@@ -364,10 +364,10 @@
 #let quiz-section(title: "闭卷自测", note: "答案印题下；纸质用折页或卡纸遮盖答案区", questions: ()) = block(
   width: 100%, breakable: true, fill: T.card,
   stroke: (paint: T.border, thickness: 0.6pt, dash: "dashed"),
-  inset: (left: 3.2mm, right: 3.2mm, top: 2.4mm, bottom: 2.4mm),
-  above: 0.85em, below: 0.65em,
+  inset: (left: 3.2mm, right: 3.2mm, top: 2.5mm, bottom: 2.5mm),
+  above: 0.8em, below: 0.6em,
 )[
-  #block(width: 100%, sticky: true, above: 0pt, below: 0.45em)[
+  #block(width: 100%, sticky: true, above: 0pt, below: 0.55em)[
     #grid(columns: (1fr, auto), column-gutter: 2mm, align: (left + bottom, right + bottom))[
       #text(font: F-BODY, weight: "bold", size: 11.5pt, fill: T.ink-strong)[#title]
       #h(0.35em)#text(font: F-HEI, size: 7.2pt, fill: T.muted-2)[#questions.len() 题]
@@ -479,7 +479,7 @@
 
 #subhead("概念树：长期保持靠什么", note: "双重编码 · 先把关系画出来，再背细节")
 #block(width: 100%, fill: T.panel, stroke: 0.5pt + T.hairline, inset: (x: 3mm, y: 2.4mm))[
-  #set par(justify: false, leading: 0.6em, spacing: 0.35em)
+  #set par(justify: false, leading: 0.9em, spacing: 0.5em)
   #align(center)[
     #box(fill: T.ink-strong, inset: (x: 4mm, y: 1.2mm))[#text(font: F-HEI, size: 9pt, fill: white)[长期保持 ≠ 读过]]
   ]
@@ -561,25 +561,25 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-HEI, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.2em)
+      #v(0.12em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 2mm, row-gutter: 2mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[先提取，后核对]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[努力提取]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[反馈纠正]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[长期保持]]
       ]
-      #v(0.55em)
+      #v(0.4em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.15em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.25em)
+      #v(0.1em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
       + 为什么“读过”不等于“记得”？
       + 提取在什么条件下才有效？
       + 如果只是把书再读一遍，会发生什么？
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.25em)
-      #set par(justify: true, leading: 0.66em)
+      #v(0.15em)
+      #set par(justify: true, leading: 0.95em)
       #text(size: 8.9pt)[一位同学把同一章连续重读三遍，合上书却只能说出零散词句。请判断：他缺的是哪个环节？给出一个不超过 10 分钟的替代动作。]
     ]
   ]
@@ -645,25 +645,25 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-HEI, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.2em)
+      #v(0.12em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 2mm, row-gutter: 2mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[分散 > 集中]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[匹配保持期]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[提取失败也有价值]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[按自测调节]]
       ]
-      #v(0.55em)
+      #v(0.4em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.15em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.25em)
+      #v(0.1em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
       + 为什么分散通常优于集中？
       + 间隔是越长越好吗？
       + 如果 B 同学三次都只是重读，会怎样？
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.25em)
-      #set par(justify: true, leading: 0.66em)
+      #v(0.15em)
+      #set par(justify: true, leading: 0.95em)
       #text(size: 8.9pt)[两位同学都要在 7 天后考试：A 一次连练 3 小时；B 分 3 次、每次 1 小时，中间隔开。只能再改一个变量，你改什么？为什么？]
     ]
   ]
@@ -729,25 +729,25 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-HEI, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.2em)
+      #v(0.12em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 2mm, row-gutter: 2mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[跨章混合]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[不提示章节]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[辨析相似概念]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[材料有边界]]
       ]
-      #v(0.55em)
+      #v(0.4em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.15em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.25em)
+      #v(0.1em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
       + 为什么“分块刷完”不等于“考试时会选方法”？
       + 交错练习在什么材料上更可能有效？
       + 如果混合后正确率骤降，是坏事吗？
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.25em)
-      #set par(justify: true, leading: 0.66em)
+      #v(0.15em)
+      #set par(justify: true, leading: 0.95em)
       #text(size: 8.9pt)[甲同学按章节刷完 A 章 10 题再刷 B 章 10 题，刷题时正确率很高；一周后混合考试，却分不清该用 A 还是 B。请判断缺了什么，并设计一个更合适的练习顺序。]
     ]
   ]
@@ -813,25 +813,25 @@
   #grid(columns: (1fr, 1fr), column-gutter: 3mm)[
     #block(width: 100%)[
       #text(font: F-HEI, size: 7pt, fill: T.muted)[骨架 · 不展开]
-      #v(0.2em)
+      #v(0.12em)
       #grid(columns: (auto, auto, auto, auto), column-gutter: 2mm, row-gutter: 2mm)[
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[用自己的话]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[补因果链]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[找断点]]
         #box(fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: (x: 2mm, y: 0.9mm))[#text(weight: "bold", size: 8.8pt)[不先看范文]]
       ]
-      #v(0.55em)
+      #v(0.4em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
-      #v(0.15em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.25em)
+      #v(0.1em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
       + 为什么“能复述步骤”不等于“能解释为什么”？
       + 自我解释在前，还是看完范文后？
       + 一个 5 分钟的自我解释动作长什么样？
     ]
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
-      #v(0.25em)
-      #set par(justify: true, leading: 0.66em)
+      #v(0.15em)
+      #set par(justify: true, leading: 0.95em)
       #text(size: 8.9pt)[一位同学看完例题解析后点头说“懂了”，合上资料却写不出第二步为什么成立。请判断：他缺的是哪类生成？给一个 5 分钟的补救动作。]
     ]
   ]
