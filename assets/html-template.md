@@ -23,6 +23,7 @@
 - [ ] 桌面与手机均无横向溢出；键盘可操作；答案按钮有 `aria-expanded`。
 - [ ] 打印版每块附“折叠/遮盖答案区”的提示，以及纸质红黄绿回补行。
 - [ ] 同目录交付配套 `handbook.typ`；HTML 内嵌同源 Typst 源，主打印按钮下载 `.typ` 并给出工具包编译命令，浏览器直打降级为兜底按钮。
+- [ ] 配套 `handbook.typ` 保留并按本轮内容改写 `#set document(title:, author:, description:, keywords:)`，导出 PDF 属性非空。
 
 ## 3. 数据模型（`course-data`）
 
@@ -146,8 +147,8 @@
 
 **正式打印链路（必须）**：
 
-1. HTML 同目录交付配套 `handbook.typ`（由 `assets/typst-handbook.typ` 复制并按本轮内容同步）；HTML 内嵌同源副本（`<script type="text/plain" id="handbook-typ">`），主按钮「打印版源 (.typ)」离线下载该源并提示编译命令。
-2. 用户要打印/存 PDF 时，agent 调用工具包：`python scripts/build_pdf.py handbook.typ handbook.pdf`。脚本自动发现 Typst CLI、两遍编译确保页脚总页数稳定，并检查空白页/文字越界/字体嵌入（`--png` 可逐页渲染，`--json` 输出结构化结果）。
+1. HTML 同目录交付配套 `handbook.typ`（由 `assets/typst-handbook.typ` 复制并按本轮内容同步，顶部 `#set document(title:, author:, description:, keywords:)` 必须保留并改写，见 `assets/typst-handbook.md` §3.1，否则导出 PDF 属性为空白）；HTML 内嵌同源副本（`<script type="text/plain" id="handbook-typ">`），主按钮「打印版源 (.typ)」离线下载该源并提示编译命令。
+2. 用户要打印/存 PDF 时，agent 调用工具包：`python scripts/build_pdf.py handbook.typ handbook.pdf`。脚本自动发现 Typst CLI、两遍编译确保页脚总页数稳定，并检查空白页/文字越界/字体嵌入与 PDF 文档属性非空（`--png` 可逐页渲染，`--json` 输出结构化结果含 `metadata`）。
 3. 把编译出的 PDF 交付用户；浏览器沙箱无法调用本机 CLI，因此 HTML 只负责交付 `.typ` 与指引，不能代替这一步。
 
 **`@media print` 兜底（仅无工具环境）**：

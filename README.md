@@ -76,7 +76,7 @@ exam-review-coach/
    ```
 
 6. 下一轮先回补 `priority_review`，再开新块；结果不再回传时，按 `assets/typst-handbook.md` 固化 Typst 并逐页页检。
-7. 用户要打印/存 PDF 时，走配套 `.typ` + `python scripts/build_pdf.py handbook.typ handbook.pdf`；不要用浏览器 `window.print()` 当正式交付（易断页）。
+7. 用户要打印/存 PDF 时，走配套 `.typ` + `python scripts/build_pdf.py handbook.typ handbook.pdf`；不要用浏览器 `window.print()` 当正式交付（易断页）。复制 `.typ` 后保留并改写顶部 `#set document(title:, author:, description:, keywords:)`，否则导出 PDF 的属性为空白；`build_pdf.py` 会自动校验。
 
 ## 示例演示
 
@@ -159,7 +159,7 @@ python -m unittest discover -s tests -v
 ```
 
 - `tests/test_schedule.py`：空状态、分桶排序、核实闸门、单词 Leitner 盒、非法字段、CLI 退出码、示例状态。
-- `tests/test_demo_assets.py`：示例文件存在、状态与 schema 对齐、HTML 单文件/无外链/答案默认隐藏/打印强制展开/无分数与百分比展示、配套 `handbook.typ` 与 `build_pdf.py` 打印链路、Typst 模板关键结构、无学校/地区/个人可识别信息。
+- `tests/test_demo_assets.py`：示例文件存在、状态与 schema 对齐、HTML 单文件/无外链/答案默认隐藏/打印强制展开/无分数与百分比展示、配套 `handbook.typ` 与 `build_pdf.py` 打印链路、Typst 模板关键结构与 `#set document(...)` 文档信息/PDF 属性校验、无学校/地区/个人可识别信息。
 
 HTML 的浏览器端行为（点击展开、localStorage、导出/导入、打印媒体、移动端）在开发时用 Playwright + Chromium 实测，记录见 `assets/html-template.md` 与 `assets/typst-handbook.md`；仓库测试不依赖浏览器，便于在任意环境运行。
 
