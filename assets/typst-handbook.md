@@ -1,6 +1,6 @@
 # Typst 固化层 · 生成与页检契约
 
-可复制模板：`assets/typst-handbook.typ`；示例成品：`examples/demo/handbook.pdf`（14 页，A4）。
+可复制模板：`assets/typst-handbook.typ`；HTML 配套打印源：`examples/demo/handbook.typ`；示例成品：`examples/demo/handbook.pdf`（14 页，A4）。
 本层是**纯只读打印层**：不承担点击、输入、计时、状态记录；需要交互时使用 HTML 交互层。结构与本机 `zh-exam-handbook.typ` 对齐：封面 → 动作指南 → 诊断/先修链 → 概念树 + 对比表 → 分块（骨架/案例/陷阱框/自测答案印题下/判定/补丁）→ 主观题采分点 + 三段式 → 5 题交错小样本 → 30 秒速查单页 + 红黄绿回补表。
 
 ## 1. 什么时候生成 Typst
@@ -43,18 +43,25 @@
 6. 替换主观题、5 题小样本、30 秒速查卡与红黄绿回补表。
 7. 确认没有学校、地区、教师姓名、学号、邮箱、班级等可识别信息；示例数据须写明“示例/虚构”。
 
-## 5. 编译：两遍构建
+## 5. 编译：工具包两遍构建（正式打印入口）
 
-本机验证环境：Typst 0.13.1（Windows x64）。命令：
+**优先用工具包脚本**（自动发现 Typst CLI、连续两遍编译、核对页数与页脚总页数稳定，并做空白页/文字越界/字体嵌入检查）：
 
-```powershell
-# 第一遍
-typst compile assets/typst-handbook.typ examples/demo/handbook.pdf
-# 第二遍（确认页脚总页数稳定，无漂移）
-typst compile assets/typst-handbook.typ examples/demo/handbook.pdf
+```bash
+python scripts/build_pdf.py examples/demo/handbook.typ examples/demo/handbook.pdf
+# 可选：--png <目录> 逐页渲染 PNG；--json 输出机器可读结果；--typst <路径> 指定 CLI
 ```
 
-无 Typst 时，可用 Python 包（若已安装）：`python -m typst compile ...`，或安装 Typst CLI。模板只用内置函数，无第三方包。
+脚本退出码：`0` 无警告、`1` 编译失败、`2` 有页检警告（需人工查看）。本机验证环境：Typst 0.13.1（Windows x64）。
+
+手动等价命令（仅限工具脚本不可用时分步执行）：
+
+```powershell
+typst compile assets/typst-handbook.typ examples/demo/handbook.pdf
+typst compile assets/typst-handbook.typ examples/demo/handbook.pdf   # 第二遍确认页脚总页数稳定
+```
+
+模板只用 Typst 内置函数，无第三方包；安装 Typst CLI 或设置 `TYPST_BIN` 即可。
 
 字体与行距口径（方正字族自用版，对齐 typst-writing classic 规范）：
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -26,12 +28,14 @@ REQUIRED_FILES = [
     ROOT / "assets" / "typst-handbook.typ",
     ROOT / "assets" / "typst-handbook.md",
     ROOT / "scripts" / "schedule.py",
+    ROOT / "scripts" / "build_pdf.py",
     ROOT / "tests" / "test_schedule.py",
     DEMO / "source-pack.md",
     DEMO / "working-layer.md",
     DEMO / "state.json",
     DEMO / "schedule-output.txt",
     DEMO / "round-1.html",
+    DEMO / "handbook.typ",
     DEMO / "handbook.pdf",
 ]
 
@@ -147,7 +151,7 @@ class DemoAssetsTest(unittest.TestCase):
         self.assertIn('aria-expanded="false"', html)
         self.assertIn('name="viewport"', html)
         # 不展示总分、百分比或排名
-        self.assertNotIn("总分", html.replace("不写总分", "").replace("不记录总分", ""))
+        self.assertNotIn("总分", html.replace("不写总分", "").replace("不记录总分", "").replace("不回填整张卷子的总分", ""))
         self.assertNotIn("百分比", html.replace("不计算分数或百分比", "").replace("不显示总分、百分比", ""))
         # 自评控件与不计分区
         self.assertIn('data-field="self_test"', html)
@@ -157,6 +161,44 @@ class DemoAssetsTest(unittest.TestCase):
         self.assertIn("initialState", json.dumps(load_course(), ensure_ascii=False))
         self.assertEqual(course_round := load_course()["initialState"]["round"], 1)
         self.assertEqual(course_round, 1)
+
+    def test_print_uses_typst_toolchain(self) -> None:
+        """正式打印走配套 .typ + scripts/build_pdf.py，浏览器直打仅兜底。"""
+        builder = ROOT / "scripts" / "build_pdf.py"
+        companion = DEMO / "handbook.typ"
+        template = ROOT / "assets" / "typst-handbook.typ"
+        self.assertTrue(builder.is_file(), "缺少 scripts/build_pdf.py")
+        self.assertTrue(companion.is_file(), "缺少 HTML 配套 handbook.typ")
+        self.assertEqual(
+            companion.read_text(encoding="utf-8"),
+            template.read_text(encoding="utf-8"),
+            "配套 handbook.typ 应与模板同源",
+        )
+        builder_src = builder.read_text(encoding="utf-8")
+        for needle in ["typst", "compile", "TYPST_BIN", "--json", "--png", "footer_stable"]:
+            self.assertIn(needle, builder_src)
+        self.assertIn("counter(page).final()", template.read_text(encoding="utf-8"))
+
+        html = (DEMO / "round-1.html").read_text(encoding="utf-8")
+        embedded = re.search(
+            r'<script type="text/plain" id="handbook-typ">\n(.*?)</script>', html, re.S
+        )
+        self.assertIsNotNone(embedded, "HTML 缺少内嵌的配套 Typst 源")
+        self.assertEqual(embedded.group(1), companion.read_text(encoding="utf-8"))
+        self.assertIn('id="btn-browser-print"', html)
+        self.assertIn("$(\"btn-print\").addEventListener(\"click\", handleDownloadTyp)", html)
+        self.assertIn("$(\"btn-browser-print\").addEventListener(\"click\", function () { window.print(); })", html)
+        self.assertIn("scripts/build_pdf.py handbook.typ handbook.pdf", html)
+        self.assertIn("#btn-browser-print", html.split("@media print")[1])
+
+        proc = subprocess.run(
+            [sys.executable, str(builder), "--help"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
 
     def test_typst_template_structure(self) -> None:
         typ = (ROOT / "assets" / "typst-handbook.typ").read_text(encoding="utf-8")

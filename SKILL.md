@@ -286,6 +286,7 @@ python scripts/schedule.py state.json
 - **纸电同源**：同一份自测源，电子端答案收起，打印时强制展开；纸质用折页/卡纸遮盖答案区。
 - HTML 生成/替换数据规则见 `assets/html-template.md`；参考实现 `examples/demo/round-1.html`。
 - Typst 结构与构建见 `assets/typst-handbook.md`；可复制模板 `assets/typst-handbook.typ`。
+- **打印路由（硬规则）**：用户要打印/存 PDF 时，正式交付必须走**配套 `.typ` + 工具包编译**——先确保 HTML 同目录有配套 `handbook.typ`（HTML 内也内嵌同源副本供离线下载），再执行 `python scripts/build_pdf.py <handbook.typ> <handbook.pdf>`（两遍编译 + 页脚稳定与越界/空白页检查），把生成的 PDF 交付用户。HTML 的 `window.print()` 仅作无工具环境兜底，不得作为正式纸质交付。
 
 ## 10. 可选模块
 
@@ -311,6 +312,7 @@ python scripts/schedule.py state.json
 - 不得要求用户手动复制大段 JSON 回传；用导出/导入文件。
 - 不得引入 Anki 等额外软件，不增加用户必须维护的额外状态文件。
 - 不得用按天数切分替代按轮次切分；Typst 不得承担交互。
+- 不得用浏览器 `window.print()` 作为正式打印交付（易断页），正式 PDF 必须由 `scripts/build_pdf.py` 编译配套 `.typ` 产出。
 - 不得在文档、示例、提交信息中出现学校、地区或个人可识别信息。
 - 不得把 `note` 写成空泛的“粗心/不会/没背熟”。
 
@@ -326,6 +328,7 @@ python scripts/schedule.py state.json
 | 生成 Typst 只读打印层 | `assets/typst-handbook.md` + `assets/typst-handbook.typ` |
 | 建/改 Markdown 工作层 | `assets/working-layer-template.md` |
 | 校验/合并状态 | `assets/state.schema.json` + `scripts/schedule.py` |
+| 编译配套 Typst 打印源为 PDF | `scripts/build_pdf.py` + `assets/typst-handbook.md` |
 | 验证调度与样例 | `tests/test_schedule.py` + `examples/demo/` |
 
 ## 13. 交付前自检
@@ -337,5 +340,5 @@ python scripts/schedule.py state.json
 - [ ] `state.json` 无 `score/percentage/duration`，`note` 具体。
 - [ ] 多轮场景已读取旧 `state.json`，并按 `schedule.py` 优先回补 `partial/fail`。
 - [ ] HTML 答案默认收起，打印强制展开，`localStorage` + JSON 导出/导入可用。
-- [ ] Typst 为纯只读，已编译并逐页检查渲染。
+- [ ] Typst 为纯只读，配套 `.typ` 已由 `scripts/build_pdf.py` 编译并逐页检查渲染。
 - [ ] 文档、示例、提交信息无学校、地区或个人可识别信息。

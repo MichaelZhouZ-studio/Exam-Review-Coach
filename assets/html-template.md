@@ -7,7 +7,7 @@
 - 两轮以上：第一轮用 HTML 交互 + `state.json`；后续轮若仍需做题/自评/回传，继续 HTML。
 - 只有一轮但没有回传时间：可生成**自包含静态 HTML**（答案仍默认收起，但不依赖回传；页面里的自评仅作个人记录）。
 - 这一轮结果不再作为下一轮输入：不要再用 HTML 做主载体，转 Typst 只读打印。
-- Typst 不承担交互；HTML 不承担最终打印排版（打印只是兜底，正式纸质交付用 Typst）。
+- Typst 不承担交互；HTML 不承担最终打印排版（打印只是兜底）。**正式纸质交付必须走配套 `.typ` + `scripts/build_pdf.py`**：浏览器 `window.print()` 的分页由引擎决定，容易断页，不得作为正式交付。
 
 ## 2. 必须实现的功能（验收清单）
 
@@ -22,6 +22,7 @@
 - [ ] 概览只显示“已自评 x / y、pass/partial/fail 计数”，不显示总分、百分比、排名。
 - [ ] 桌面与手机均无横向溢出；键盘可操作；答案按钮有 `aria-expanded`。
 - [ ] 打印版每块附“折叠/遮盖答案区”的提示，以及纸质红黄绿回补行。
+- [ ] 同目录交付配套 `handbook.typ`；HTML 内嵌同源 Typst 源，主打印按钮下载 `.typ` 并给出工具包编译命令，浏览器直打降级为兜底按钮。
 
 ## 3. 数据模型（`course-data`）
 
@@ -141,15 +142,22 @@
 4. 合并后跑 `python scripts/schedule.py state.json`；下一轮先按输出“优先回补”出题，再开新块。
 5. 不要把旧块丢掉，也不要要求用户回传完整历史 JSON 字符串。
 
-## 5. 打印（兜底）与纸电同源
+## 5. 打印：正式走 Typst 工具链，浏览器仅兜底
 
-- `@media print` 必须：
-  - 隐藏顶栏、块导航、按钮、自评控件、toast、导入 file input；
-  - `.answer-body` 强制 `display: block !important`；
-  - 保留每题的答案与采分点，位置在题干下方（“答案印题下”）；
-  - 保留打印提示：“答案已展开；请折叠或遮盖答案区”；
-  - 使用 `break-inside: avoid` 保护题目、答案、评分卡，避免跨页截断；表头允许跨页重复。
-- 参考实现的打印页约 12 页（4 块 × 4 题），PDF 生成后要实际渲染检查，不只看 HTML。
+**正式打印链路（必须）**：
+
+1. HTML 同目录交付配套 `handbook.typ`（由 `assets/typst-handbook.typ` 复制并按本轮内容同步）；HTML 内嵌同源副本（`<script type="text/plain" id="handbook-typ">`），主按钮「打印版源 (.typ)」离线下载该源并提示编译命令。
+2. 用户要打印/存 PDF 时，agent 调用工具包：`python scripts/build_pdf.py handbook.typ handbook.pdf`。脚本自动发现 Typst CLI、两遍编译确保页脚总页数稳定，并检查空白页/文字越界/字体嵌入（`--png` 可逐页渲染，`--json` 输出结构化结果）。
+3. 把编译出的 PDF 交付用户；浏览器沙箱无法调用本机 CLI，因此 HTML 只负责交付 `.typ` 与指引，不能代替这一步。
+
+**`@media print` 兜底（仅无工具环境）**：
+
+- 必须隐藏顶栏、块导航、按钮、自评控件、toast、导入 file input、打印指引；
+- `.answer-body` 强制 `display: block !important`；
+- 保留每题的答案与采分点，位置在题干下方（“答案印题下”）；
+- 保留打印提示：“答案已展开；请折叠或遮盖答案区”；
+- 使用 `break-inside: avoid` 保护题目、答案、评分卡，避免跨页截断；表头允许跨页重复。
+- 参考实现的 Typst 定版 PDF 为 14 页（4 块各两页 + 封面/指南/诊断/主观题/交错/速查）；无论哪条路径，PDF 生成后都要实际渲染检查，不只看 HTML。
 - 纸质自测：答案印在题下，用纸折页/卡纸遮盖；红黄绿勾选在文末。不要假装纸质可点击。
 
 ## 6. 参考实现的改法（给 agent 的步骤）
@@ -166,4 +174,5 @@
    - 清空后导入刚才导出的 JSON 可恢复；
    - `@media print` 下答案全部可见、控件隐藏；
    - 375px 宽度无横向滚动。
-6. 把生成物路径写回工作层第 8 节；若本轮结果不再进入下一轮，改用 Typst 固化。
+6. 复制 `assets/typst-handbook.typ` 为同目录 `handbook.typ`，并把同源内容写进 HTML 的 `<script type="text/plain" id="handbook-typ">`（保持两者逐字一致）；用户要打印时调用 `python scripts/build_pdf.py handbook.typ handbook.pdf`。
+7. 把生成物路径写回工作层第 8 节；若本轮结果不再进入下一轮，改用 Typst 固化。
