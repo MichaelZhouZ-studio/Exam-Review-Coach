@@ -211,13 +211,13 @@ SQ3R 作为处理新资料的入口：Survey 标题层级，Question 生成可�
 | 项目                    | 取什么                                                                                | 放到哪                     |
 | ----------------------- | ------------------------------------------------------------------------------------- | -------------------------- |
 | exam-review-pack        | 来源标签体系；助教推断不得混入评分要点；扫描 PDF 看图核对；`localStorage` + JSON 备份 | 核实 + 状态管理            |
-| coursebook              | `::: quiz` 答案点击展开、打印时强制展开；盒子语法                                     | 自测语法跨格式复用         |
-| examkit                 | 来源信任层级；LLM 凭记忆写的内容显式标出；不可核实来源拒绝构建                        | 核实规则的打印包呈现       |
-| Zheye                   | 裁下题目、盖住答案、翻面核对的物理交互模式                                            | 纸质冲刺动作脚本           |
-| exam-revision-guide-kit | 易错陷阱框、30 秒速查单页、封面概念图、两遍构建校验                                   | Typst 固化层版式           |
-| NovaForge               | “考法 → 真题 → 方法 → 练习留白 → 答案末尾”                                            | 静态材料结构原则           |
-| concept-arbor           | 可折叠概念树作为知识骨架                                                              | 诊断阶段，不是最终交付主体 |
-| typst-writing-zh_CN     | `zh-exam-handbook.typ` 版式；编译验证、渲染 PNG 逐页检查                              | 固化层                     |
+| coursebook              | 答案点击展开、打印时强制展开；盒子语法                                                | `assets/html-template.md` §7 `@media print` 强制展开；`assets/typst-handbook.md` `SHOW-ANSWERS` show/hide 模式或打印变体 |
+| examkit                 | 来源信任层级；LLM 凭记忆写的内容显式标出；不可核实来源拒绝构建                        | 渲染体现 `multi-source` / `single-source` / `disputed` / `unverified` 四态与来源标签；`unverified` 标「原文如此，未外部核实」，推断依据与核实状态分开 |
+| Zheye                   | 裁下题目、盖住答案、翻面核对的物理交互模式                                            | `assets/static-knowledge-pack.md` 使用说明写明折页 / 卡纸遮盖动作，不依赖点击 |
+| exam-revision-guide-kit | 易错陷阱框、30 秒速查单页、封面概念图、两遍构建校验                                   | `assets/typst-handbook.typ` 已有 `trap-box` 与「30 秒速查单页」；静态讲义对应 PART 04 速记总表 |
+| NovaForge               | “考法 → 真题 → 方法 → 练习留白 → 答案末尾”                                            | PART 05 全真模拟卷闭卷留白 + 答案速查表与逐题解析（`assets/static-knowledge-pack.md`） |
+| concept-arbor           | 可折叠概念树作为知识骨架                                                              | 静态讲义前置「知识结构总览」（可折叠树 / 导图骨架），仅作结构视图，不替代 PART 02 知识本体 |
+| typst-writing-zh_CN     | `zh-exam-handbook.typ` 版式；编译验证、渲染 PNG 逐页检查                              | `assets/typst-handbook.md` §5–6 复用版式与行距口径，`scripts/build_pdf.py` 两遍编译 + PNG 逐页检查 |
 | study-assistant-skills  | `progress.json` 追加日志跨会话保存；费曼追问脚本                                      | 状态持久化 + teach-back    |
 
 故意不采用：
