@@ -87,6 +87,13 @@ def inspect_pdf(pdf: Path, png_dir: Path | None = None) -> dict[str, Any]:
     blank_pages: list[int] = []
     overflow_pages: list[int] = []
     footers: list[str] = []
+    metadata = {k: (doc.metadata.get(k) or "").strip() for k in ("title", "author", "subject", "keywords", "creator")}
+    missing_meta = [k for k in ("title", "author", "subject", "keywords") if not metadata[k]]
+    if missing_meta:
+        warnings.append(
+            "PDF 文档属性缺失：" + "、".join(missing_meta)
+            + "；请在 .typ 顶部保留 #set document(title:..., author:..., description:..., keywords:...)"
+        )
 
     for i, page in enumerate(doc):
         rect = page.rect
@@ -129,6 +136,7 @@ def inspect_pdf(pdf: Path, png_dir: Path | None = None) -> dict[str, Any]:
         "available": True,
         "pages": pages,
         "fonts": fonts,
+        "metadata": metadata,
         "footers": footers[:3],
         "blank_pages": blank_pages,
         "overflow_pages": sorted(set(overflow_pages)),
@@ -147,6 +155,15 @@ def build(source: Path, output: Path, typst: Path, png_dir: Path | None, do_chec
         [str(typst), "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace"
     ).stdout.strip()
 
+    source_text = source.read_text(encoding="utf-8")
+    warnings: list[str] = []
+    if "#set document(" not in source_text or any(
+        key not in source_text for key in ("title:", "author:", "description:", "keywords:")
+    ):
+        warnings.append(
+            "源文件缺少 #set document(...) 文档信息部件（title/author/description/keywords），导出 PDF 属性将为空"
+        )
+
     # 两遍编译：第二遍让 counter(page).final() 收敛，且可用于核对页数稳定
     compile_once(typst, source, output)
     first = inspect_pdf(output) if do_check else {"available": False, "warnings": []}
@@ -162,7 +179,8 @@ def build(source: Path, output: Path, typst: Path, png_dir: Path | None, do_chec
         "pages": second.get("pages"),
         "footer_stable": second.get("footer_stable"),
         "fonts": second.get("fonts", []),
-        "warnings": list(dict.fromkeys(first.get("warnings", []) + second.get("warnings", []))),
+        "metadata": second.get("metadata", {}),
+        "warnings": list(dict.fromkeys(warnings + first.get("warnings", []) + second.get("warnings", []))),
     }
     if do_check and first["available"] and second["available"]:
         if first["pages"] != second["pages"]:
@@ -203,6 +221,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"页数：{info['pages']}；页脚总页数稳定：{info.get('footer_stable')}")
         if info.get("fonts"):
             print(f"嵌入字体：{len(info['fonts'])} 款")
+        meta = info.get("metadata") or {}
+        if meta:
+            print(f"PDF 属性：标题={meta.get('title') or '（空）'}；作者={meta.get('author') or '（空）'}；关键词={meta.get('keywords') or '（空）'}")
         for w in info["warnings"]:
             print(f"页检提示：{w}")
     return 0 if not info["warnings"] else 2
