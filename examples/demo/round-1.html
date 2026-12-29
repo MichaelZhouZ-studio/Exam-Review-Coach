@@ -1549,7 +1549,9 @@
       toast("本页缺少配套 Typst 打印源，请直接使用同目录 handbook.typ。", true);
       return;
     }
-    const blob = new Blob([el.textContent], { type: "text/plain;charset=utf-8" });
+    // HTML 解析器会丢弃 <script> 起始标签后的首个换行，补回以与 handbook.typ 逐字一致
+    const source = el.textContent.replace(/^\n/, "");
+    const blob = new Blob([source], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
