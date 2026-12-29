@@ -249,6 +249,8 @@ def _immediate_answer_after_question(raw: str) -> bool:
     """检测 Typst 中是否在编号题后 3 行内紧跟参考答案（不利纸质遮挡）。"""
     lines = raw.splitlines()
     for i, line in enumerate(lines):
+        if ("参考答案" in line or "解析：" in line or "*解析*" in line):
+            continue  # 本身是集中答案区条目，不算「题下紧跟答案」
         if re.match(r"^\s*\d+[.、．]\s*(?!\d|【)\S", line):
             window = "\n".join(lines[i + 1:i + 4])
             if "参考答案" in window or "解析：" in window or "*解析*" in window:
