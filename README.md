@@ -33,7 +33,8 @@ exam-review-coach/
 │  └─ typst-handbook.md              # Typst 结构、两遍构建、页检契约
 ├─ scripts/
 │  ├─ schedule.py                    # 读 state.json → 优先回补 / 常规 / 拉长 / 核实排除
-│  └─ build_pdf.py                   # 配套 .typ → PDF 两遍编译 + 页检（正式打印入口）
+│  ├─ build_pdf.py                   # 配套 .typ → PDF 两遍编译 + 页检
+│  └─ embed_print.py                 # 把定版 PDF 与 .typ 内嵌进单文件 HTML
 ├─ tests/
 │  ├─ test_schedule.py               # 调度器单元测试（标准库 unittest）
 │  └─ test_demo_assets.py            # 示例 HTML/状态/文档静态契约测试
@@ -76,7 +77,7 @@ exam-review-coach/
    ```
 
 6. 下一轮先回补 `priority_review`，再开新块；结果不再回传时，按 `assets/typst-handbook.md` 固化 Typst 并逐页页检。
-7. 用户要打印/存 PDF 时，走配套 `.typ` + `python scripts/build_pdf.py handbook.typ handbook.pdf`；不要用浏览器 `window.print()` 当正式交付（易断页）。复制 `.typ` 后保留并改写顶部 `#set document(title:, author:, description:, keywords:)`，否则导出 PDF 的属性为空白；`build_pdf.py` 会自动校验。
+7. 生成 HTML 时一次性备好打印：复制 `.typ` 并保留/改写顶部 `#set document(title:, author:, description:, keywords:)`（否则 PDF 属性空白）→ `python scripts/build_pdf.py handbook.typ handbook.pdf` → `python scripts/embed_print.py round-1.html --typ handbook.typ --pdf handbook.pdf`。用户点「打印 / 存 PDF」直接下载内嵌定版 PDF，不用来回交 `.typ`；不要用浏览器 `window.print()` 当正式交付（易断页）。
 
 ## 示例演示
 
@@ -89,9 +90,10 @@ python scripts/schedule.py examples/demo/state.json
 # 2) 打开交互示例：答案默认收起；改自评自动存 localStorage；可导出/导入 JSON
 #    直接双击 examples/demo/round-1.html
 
-# 3) 重新生成 Typst 示例 PDF（需要 Typst 0.13+；两遍编译 + 页脚/越界/空白页检查）
+# 3) 重新生成 Typst 示例 PDF 并内嵌进 HTML（需要 Typst 0.13+；两遍编译 + 页脚/越界/空白页/属性检查）
 python scripts/build_pdf.py examples/demo/handbook.typ examples/demo/handbook.pdf
 # 可选：--png <目录> 逐页渲染检查；--json 输出机器可读结果
+python scripts/embed_print.py examples/demo/round-1.html --typ examples/demo/handbook.typ --pdf examples/demo/handbook.pdf
 ```
 
 演示状态（Round 1）：
@@ -110,7 +112,7 @@ python scripts/build_pdf.py examples/demo/handbook.typ examples/demo/handbook.pd
 - 单文件、无外部请求；初始 16 道题答案全部不可见；点击后展开、再次点击收起。
 - 自评三档、信心 1–5、`note` 自动保存；刷新后恢复。
 - 导出 JSON 含 `round` 与 `blocks[{id, self_test, confidence, verify, note}]`，无 `score/percentage/duration`。
-- 顶部「打印版源 (.typ)」可离线下载配套 `handbook.typ`（与内嵌源一致），并提示调用 `scripts/build_pdf.py` 生成定版 PDF；「浏览器直打」仅兜底。
+- 顶部「打印 / 存 PDF」直接下载内嵌的 Typst 定版 PDF（与同目录 `handbook.pdf` 逐字节一致，打开即可打印，无需再过 Agent）；「浏览器直打」仅作临时快速打印。
 - 打印媒体下答案全部可见、自测控件与顶栏隐藏；每块有“折叠/遮盖答案区”提示。
 - 375px 移动端无横向滚动。
 
@@ -159,7 +161,7 @@ python -m unittest discover -s tests -v
 ```
 
 - `tests/test_schedule.py`：空状态、分桶排序、核实闸门、单词 Leitner 盒、非法字段、CLI 退出码、示例状态。
-- `tests/test_demo_assets.py`：示例文件存在、状态与 schema 对齐、HTML 单文件/无外链/答案默认隐藏/打印强制展开/无分数与百分比展示、配套 `handbook.typ` 与 `build_pdf.py` 打印链路、Typst 模板关键结构与 `#set document(...)` 文档信息/PDF 属性校验、无学校/地区/个人可识别信息。
+- `tests/test_demo_assets.py`：示例文件存在、状态与 schema 对齐、HTML 单文件/无外链/答案默认隐藏/打印强制展开/无分数与百分比展示、配套 `handbook.typ` 与 `build_pdf.py`/`embed_print.py` 打印链路（内嵌 PDF 逐字节一致）、Typst 模板关键结构与 `#set document(...)` 文档信息/PDF 属性校验、无学校/地区/个人可识别信息。
 
 HTML 的浏览器端行为（点击展开、localStorage、导出/导入、打印媒体、移动端）在开发时用 Playwright + Chromium 实测，记录见 `assets/html-template.md` 与 `assets/typst-handbook.md`；仓库测试不依赖浏览器，便于在任意环境运行。
 

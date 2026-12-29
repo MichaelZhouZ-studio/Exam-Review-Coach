@@ -7,7 +7,7 @@
 - 两轮以上：第一轮用 HTML 交互 + `state.json`；后续轮若仍需做题/自评/回传，继续 HTML。
 - 只有一轮但没有回传时间：可生成**自包含静态 HTML**（答案仍默认收起，但不依赖回传；页面里的自评仅作个人记录）。
 - 这一轮结果不再作为下一轮输入：不要再用 HTML 做主载体，转 Typst 只读打印。
-- Typst 不承担交互；HTML 不承担最终打印排版（打印只是兜底）。**正式纸质交付必须走配套 `.typ` + `scripts/build_pdf.py`**：浏览器 `window.print()` 的分页由引擎决定，容易断页，不得作为正式交付。
+- Typst 不承担交互；HTML 不承担最终打印排版（浏览器直打只是兜底）。**正式纸质交付由 HTML 内嵌的 Typst 定版 PDF 承担**：生成 HTML 时一次性用 `scripts/build_pdf.py` 编译、用 `scripts/embed_print.py` 内嵌，用户点「打印 / 存 PDF」一步下载，不用来回交 `.typ`；浏览器 `window.print()` 的分页由引擎决定，容易断页，不得作为正式交付。
 
 ## 2. 必须实现的功能（验收清单）
 
@@ -22,8 +22,8 @@
 - [ ] 概览只显示“已自评 x / y、pass/partial/fail 计数”，不显示总分、百分比、排名。
 - [ ] 桌面与手机均无横向溢出；键盘可操作；答案按钮有 `aria-expanded`。
 - [ ] 打印版每块附“折叠/遮盖答案区”的提示，以及纸质红黄绿回补行。
-- [ ] 同目录交付配套 `handbook.typ`；HTML 内嵌同源 Typst 源，主打印按钮下载 `.typ` 并给出工具包编译命令，浏览器直打降级为兜底按钮。
-- [ ] 配套 `handbook.typ` 保留并按本轮内容改写 `#set document(title:, author:, description:, keywords:)`，导出 PDF 属性非空。
+- [ ] 同目录交付配套 `handbook.typ` 与定版 `handbook.pdf`；HTML 内嵌同源 Typst 源与定版 PDF 的 base64，主打印按钮「打印 / 存 PDF」一步下载内嵌 PDF，浏览器直打仅作临时兜底。
+- [ ] 配套 `handbook.typ` 保留并按本轮内容改写 `#set document(title:, author:, description:, keywords:)`，导出 PDF 属性非空；内嵌 PDF 与同目录 `handbook.pdf` 逐字节一致。
 
 ## 3. 数据模型（`course-data`）
 
@@ -143,15 +143,16 @@
 4. 合并后跑 `python scripts/schedule.py state.json`；下一轮先按输出“优先回补”出题，再开新块。
 5. 不要把旧块丢掉，也不要要求用户回传完整历史 JSON 字符串。
 
-## 5. 打印：正式走 Typst 工具链，浏览器仅兜底
+## 5. 打印：HTML 内嵌定版 PDF，浏览器仅兜底
 
-**正式打印链路（必须）**：
+**生成时一次性备好（必须，用户无需再过 Agent）**：
 
-1. HTML 同目录交付配套 `handbook.typ`（由 `assets/typst-handbook.typ` 复制并按本轮内容同步，顶部 `#set document(title:, author:, description:, keywords:)` 必须保留并改写，见 `assets/typst-handbook.md` §3.1，否则导出 PDF 属性为空白）；HTML 内嵌同源副本（`<script type="text/plain" id="handbook-typ">`），主按钮「打印版源 (.typ)」离线下载该源并提示编译命令。
-2. 用户要打印/存 PDF 时，agent 调用工具包：`python scripts/build_pdf.py handbook.typ handbook.pdf`。脚本自动发现 Typst CLI、两遍编译确保页脚总页数稳定，并检查空白页/文字越界/字体嵌入与 PDF 文档属性非空（`--png` 可逐页渲染，`--json` 输出结构化结果含 `metadata`）。
-3. 把编译出的 PDF 交付用户；浏览器沙箱无法调用本机 CLI，因此 HTML 只负责交付 `.typ` 与指引，不能代替这一步。
+1. HTML 同目录准备配套 `handbook.typ`（由 `assets/typst-handbook.typ` 复制并按本轮内容同步，顶部 `#set document(title:, author:, description:, keywords:)` 必须保留并改写，见 `assets/typst-handbook.md` §3.1，否则导出 PDF 属性为空白）。
+2. agent 调用工具包编译定版 PDF：`python scripts/build_pdf.py handbook.typ handbook.pdf`。脚本自动发现 Typst CLI、两遍编译确保页脚总页数稳定，并检查空白页/文字越界/字体嵌入与 PDF 文档属性非空（`--png` 可逐页渲染，`--json` 输出结构化结果含 `metadata`）。
+3. agent 调用 `python scripts/embed_print.py round-1.html --typ handbook.typ --pdf handbook.pdf`，把 PDF 的 base64 与同源 `.typ` 内嵌进单文件 HTML（`<script type="text/plain" id="handbook-pdf-base64">` / `id="handbook-typ"`）。HTML 保持单文件离线自包含；主按钮「打印 / 存 PDF」直接下载这份定版 PDF，打开后即可打印，不需要再把 `.typ` 交回 agent 转换。
+4. 浏览器沙箱无法调用本机 CLI，因此「由 HTML 现场编译 Typst」不可行；改为生成时预编译内嵌，是兼顾「一次点击」与「按页排版不断页」的做法。
 
-**`@media print` 兜底（仅无工具环境）**：
+**`@media print` 兜底（仅临时快速打印）**：
 
 - 必须隐藏顶栏、块导航、按钮、自评控件、toast、导入 file input、打印指引；
 - `.answer-body` 强制 `display: block !important`；
@@ -174,6 +175,7 @@
    - 导出 JSON 可被 `scripts/schedule.py` 读取；
    - 清空后导入刚才导出的 JSON 可恢复；
    - `@media print` 下答案全部可见、控件隐藏；
-   - 375px 宽度无横向滚动。
-6. 复制 `assets/typst-handbook.typ` 为同目录 `handbook.typ`，并把同源内容写进 HTML 的 `<script type="text/plain" id="handbook-typ">`（保持两者逐字一致）；用户要打印时调用 `python scripts/build_pdf.py handbook.typ handbook.pdf`。
+   - 375px 宽度无横向滚动；
+   - 点「打印 / 存 PDF」下载的内嵌 PDF 与同目录 `handbook.pdf` 逐字节一致。
+6. 复制 `assets/typst-handbook.typ` 为同目录 `handbook.typ` 并按本轮内容改写；依次执行 `python scripts/build_pdf.py handbook.typ handbook.pdf` 与 `python scripts/embed_print.py round-<N>.html --typ handbook.typ --pdf handbook.pdf`，把定版 PDF 与同源 `.typ` 内嵌进 HTML。
 7. 把生成物路径写回工作层第 8 节；若本轮结果不再进入下一轮，改用 Typst 固化。

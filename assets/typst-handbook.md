@@ -82,6 +82,8 @@ typst compile assets/typst-handbook.typ examples/demo/handbook.pdf   # 第二遍
 
 模板只用 Typst 内置函数，无第三方包；安装 Typst CLI 或设置 `TYPST_BIN` 即可。
 
+编译出的定版 PDF 不再要求用户拿 `.typ` 回 agent 再转一次：用 `python scripts/embed_print.py round-1.html --typ examples/demo/handbook.typ --pdf examples/demo/handbook.pdf` 把 PDF 与同源 `.typ` 一并内嵌进单文件 HTML，用户点「打印 / 存 PDF」即可直接下载定版 PDF。
+
 字体与行距口径（方正字族自用版，对齐 typst-writing classic 规范）：
 
 - `FONTSET = "founder"`：按**语义角色**分工使用 17 款已安装方正字体，同一角色全篇一致：

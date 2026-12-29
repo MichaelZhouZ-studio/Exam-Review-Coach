@@ -286,7 +286,7 @@ python scripts/schedule.py state.json
 - **纸电同源**：同一份自测源，电子端答案收起，打印时强制展开；纸质用折页/卡纸遮盖答案区。
 - HTML 生成/替换数据规则见 `assets/html-template.md`；参考实现 `examples/demo/round-1.html`。
 - Typst 结构与构建见 `assets/typst-handbook.md`；可复制模板 `assets/typst-handbook.typ`。
-- **打印路由（硬规则）**：用户要打印/存 PDF 时，正式交付必须走**配套 `.typ` + 工具包编译**——先确保 HTML 同目录有配套 `handbook.typ`（HTML 内也内嵌同源副本供离线下载），再执行 `python scripts/build_pdf.py <handbook.typ> <handbook.pdf>`（两遍编译 + 页脚稳定、越界/空白页与 PDF 文档属性检查），把生成的 PDF 交付用户。HTML 的 `window.print()` 仅作无工具环境兜底，不得作为正式纸质交付。
+- **打印路由（硬规则）**：正式打印在**生成 HTML 时一次性备好**，不让用户再来一轮 Agent。顺序：配套 `handbook.typ`（顶部 `#set document(...)` 齐全）→ `python scripts/build_pdf.py handbook.typ handbook.pdf`（两遍编译 + 页脚稳定、越界/空白页与 PDF 文档属性检查）→ `python scripts/embed_print.py round-1.html --typ handbook.typ --pdf handbook.pdf`（把定版 PDF 与同源 `.typ` 内嵌进单文件 HTML）。用户点「打印 / 存 PDF」即直接下载这份 Typst 定版 PDF，打开就能打印，无断页、无额外转换；「浏览器直打」仅作临时快速打印。
 - **文档信息部件（硬规则）**：交付的 `.typ` 必须保留顶部 `#set document(title: ..., author: ..., description: ..., keywords: ...)`，按本轮真实内容改写 `DOC-TITLE` / `DOC-AUTHOR` / `DOC-DESC` / `DOC-KEYWORDS` 等常量，不得留空或保留“Untitled / 未命名 / 待填写”等占位符。Typst 没有该语句时导出的 PDF 属性（标题、作者、主题、关键词）会是空白，文件管理器与检索工具都无法识别；`scripts/build_pdf.py` 会同时校验源文件与 PDF 属性，缺失即报警告。
 
 ## 10. 可选模块
@@ -313,7 +313,8 @@ python scripts/schedule.py state.json
 - 不得要求用户手动复制大段 JSON 回传；用导出/导入文件。
 - 不得引入 Anki 等额外软件，不增加用户必须维护的额外状态文件。
 - 不得用按天数切分替代按轮次切分；Typst 不得承担交互。
-- 不得用浏览器 `window.print()` 作为正式打印交付（易断页），正式 PDF 必须由 `scripts/build_pdf.py` 编译配套 `.typ` 产出。
+- 不得用浏览器 `window.print()` 作为正式打印交付（易断页），正式 PDF 必须由 `scripts/build_pdf.py` 编译配套 `.typ` 产出，并交付前用 `scripts/embed_print.py` 内嵌进 HTML。
+- 不得把「下载 `.typ` 再交给 agent 编译」作为用户打印入口（多一轮往返）。
 - 不得交付缺少 `#set document(...)` 或 PDF 属性为空的 Typst/PDF（标题、作者、主题/描述、关键词必须有实际内容）。
 - 不得在文档、示例、提交信息中出现学校、地区或个人可识别信息。
 - 不得把 `note` 写成空泛的“粗心/不会/没背熟”。
@@ -331,6 +332,7 @@ python scripts/schedule.py state.json
 | 建/改 Markdown 工作层 | `assets/working-layer-template.md` |
 | 校验/合并状态 | `assets/state.schema.json` + `scripts/schedule.py` |
 | 编译配套 Typst 打印源为 PDF | `scripts/build_pdf.py` + `assets/typst-handbook.md` |
+| 把定版 PDF 与 .typ 内嵌进单文件 HTML | `scripts/embed_print.py` + `assets/html-template.md` |
 | 验证调度与样例 | `tests/test_schedule.py` + `examples/demo/` |
 
 ## 13. 交付前自检
@@ -344,4 +346,5 @@ python scripts/schedule.py state.json
 - [ ] HTML 答案默认收起，打印强制展开，`localStorage` + JSON 导出/导入可用。
 - [ ] Typst 为纯只读，配套 `.typ` 已由 `scripts/build_pdf.py` 编译并逐页检查渲染。
 - [ ] `.typ` 含 `#set document(title:, author:, description:, keywords:)` 且已按本轮内容改写；导出 PDF 的标题/作者/主题/关键词属性非空（`build_pdf.py` 0 警告）。
+- [ ] 定版 PDF 已由 `scripts/embed_print.py` 内嵌进 HTML，点「打印 / 存 PDF」一步下载；内嵌 PDF 与同目录 `handbook.pdf` 逐字节一致。
 - [ ] 文档、示例、提交信息无学校、地区或个人可识别信息。
