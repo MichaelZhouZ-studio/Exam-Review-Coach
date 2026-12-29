@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -199,6 +200,49 @@ class DemoAssetsTest(unittest.TestCase):
             errors="replace",
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_typst_document_metadata(self) -> None:
+        """交付的 .typ 必须带文档信息部件，导出 PDF 属性不得空白。"""
+        for path in (ROOT / "assets" / "typst-handbook.typ", DEMO / "handbook.typ"):
+            typ = path.read_text(encoding="utf-8")
+            self.assertIn("#set document(", typ, f"{path.name} 缺少 #set document(...)")
+            for field in ("title:", "author:", "description:", "keywords:"):
+                self.assertIn(field, typ, f"{path.name} 缺少文档信息字段 {field}")
+        builder_src = (ROOT / "scripts" / "build_pdf.py").read_text(encoding="utf-8")
+        self.assertIn('"metadata"', builder_src)
+        self.assertIn("#set document(", builder_src)
+
+        try:
+            import pymupdf  # type: ignore
+        except ImportError:
+            pass
+        else:
+            doc = pymupdf.open(DEMO / "handbook.pdf")
+            for field in ("title", "author", "subject", "keywords"):
+                self.assertTrue((doc.metadata.get(field) or "").strip(), f"示例 PDF 属性 {field} 为空")
+            doc.close()
+
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            import build_pdf
+        finally:
+            sys.path.pop(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            typst = build_pdf.find_typst()
+            good = tmp_dir / "good.typ"
+            good.write_text((ROOT / "assets" / "typst-handbook.typ").read_text(encoding="utf-8"), encoding="utf-8")
+            info = build_pdf.build(good, tmp_dir / "good.pdf", typst, None, True)
+            self.assertEqual(info["warnings"], [], f"合源构建不应有警告：{info['warnings']}")
+            self.assertTrue(info["metadata"]["title"])
+            self.assertTrue(info["metadata"]["author"])
+            self.assertTrue(info["metadata"]["keywords"])
+
+            bad = tmp_dir / "bad.typ"
+            bad.write_text('#set page(paper: "a4")\n无文档信息。\n', encoding="utf-8")
+            bad_info = build_pdf.build(bad, tmp_dir / "bad.pdf", typst, None, True)
+            self.assertTrue(any("#set document(" in w for w in bad_info["warnings"]))
+            self.assertTrue(any("PDF 文档属性缺失" in w for w in bad_info["warnings"]))
 
     def test_typst_template_structure(self) -> None:
         typ = (ROOT / "assets" / "typst-handbook.typ").read_text(encoding="utf-8")
