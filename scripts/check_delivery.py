@@ -169,11 +169,14 @@ def _check(target: Path) -> dict:
     toc_cols = ("速记卡数", "自测题数", "页码")
     miss_cols = [c for c in toc_cols if c not in prefix]
     has_toc = "目录" in prefix and "图例与体例说明" in prefix
+    toc_missing = [f"PART {p}" for p in miss_parts] + miss_cols
+    if not has_toc:
+        toc_missing.append("目录或图例与体例说明")
     add(
         "table_of_contents",
-        not miss_parts and not miss_cols and has_toc,
-        "目录含 PART 01–05、章节速记卡/自测题/页码表与体例说明" if (not miss_parts and not miss_cols and has_toc)
-        else f"目录缺：{', '.join(miss_parts + miss_cols) + ('；缺目录或体例说明' if not has_toc else '')}",
+        not toc_missing,
+        "目录含 PART 01–05、章节速记卡/自测题/页码表与体例说明" if not toc_missing
+        else f"目录缺：{', '.join(toc_missing)}",
     )
 
     # 5. 知识本体 + 章末自查清单
@@ -209,11 +212,12 @@ def _check(target: Path) -> dict:
     miss_summary = [t for t in SUMMARY_TOKENS if t not in text]
     miss_mock = [t for t in MOCK_TOKENS if t not in text]
     has_summary_title = "速记总表" in text
+    summary_missing = list(miss_summary) + (["速记总表标题"] if not has_summary_title else [])
     add(
         "summary_and_mock_exam",
-        has_summary_title and not miss_summary and not miss_mock,
-        "速记总表四类与模拟卷答案解析齐备" if (has_summary_title and not miss_summary and not miss_mock)
-        else f"速记总表缺：{'、'.join(miss_summary) + ('；缺速记总表标题' if not has_summary_title else '')}；模拟卷缺：{'、'.join(miss_mock)}",
+        not summary_missing and not miss_mock,
+        "速记总表四类与模拟卷答案解析齐备" if (not summary_missing and not miss_mock)
+        else f"速记总表缺：{'、'.join(summary_missing) or '无'}；模拟卷缺：{'、'.join(miss_mock) or '无'}",
     )
 
     # 9. 使用说明仅前置 1–2 页柔性路线，无卡死分钟/动作三栏表
