@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""单轮静态知识库包 · 静态交付自检（不生成讲义，不联网）。
+"""单轮静态冲刺讲义 · 静态交付自检（不生成讲义，不联网）。
 
 用法：
     python scripts/check_delivery.py <交付文件或目录> --mode static [--json]
@@ -8,11 +8,15 @@
 检查项（任一项不通过即退出码 1）：
     1. clean_start            输出目录无旧版 state.json / working-layer.md / 旧 HTML/Typst/PDF
     2. single_main_format     仅一份主交付，无 HTML + Typst + PDF 冗余三件套
-    3. knowledge_body         每个模块有完整知识本体（定义/结论/因果链/对比/案例解析/采分点）
-    4. coach_annotations      教练批注齐备（高频考点/易错陷阱/口诀/知识关联/优先级）
-    5. answers_with_tests     自测题紧跟参考答案与解析，无有题无答案
-    6. action_guide_appendix  动作指南/时间表/不过分支未挤占知识正文
-    7. no_stale_references    未引用旧坏产物作为内容来源
+    3. cover_and_legend       封面（科目/用途/总页数或模块数）与图例五项齐备
+    4. table_of_contents      目录含 PART 01–05、章节速记卡/自测题/页码表、目录后体例说明
+    5. knowledge_body         每模块有完整知识本体（定义/结论/因果链/对比/案例解析/采分点）+ 章末自查清单
+    6. coach_annotations      教练批注齐备（高频考点/易错陷阱/口诀/知识关联/优先级）
+    7. answers_with_tests     自测题紧跟参考答案与解析，无有题无答案
+    8. summary_and_mock_exam  速记总表四类 + 全真模拟卷 + 答案速查 + 逐题解析
+    9. guide_not_schedule     使用说明仅前置 1–2 页柔性路线，无卡死分钟排程/动作三栏表
+   10. not_pure_timetable     不是纯时间表排程，PART 02–05 以知识本体与总表为主体
+   11. no_stale_references    未引用旧坏产物作为内容来源
 """
 from __future__ import annotations
 
@@ -50,7 +54,31 @@ COACH_FIELDS = (
     "知识关联",
     "优先级",
 )
-MAX_LEADING_CHARS = 2500
+LEGEND_TOKENS = (
+    "加粗关键词",
+    "口诀速记",
+    "易错陷阱",
+    "答案 / 解析位置",
+    "来源 / 补充标记",
+)
+PART_TOKENS = ("PART 01", "PART 02", "PART 03", "PART 04", "PART 05")
+SUMMARY_TOKENS = ("时间线", "人物", "数字", "易混对比")
+MOCK_TOKENS = ("全真模拟卷", "答案速查", "逐题解析")
+BODY_MARKER = "【知识本体 · 必背】"
+MAX_LEADING_CHARS = 9000      # 封面 + 图例 + 目录 + 1–2 页使用说明的上限
+MAX_GUIDE_CHARS = 3000        # 使用说明 / 动作导引自身不得超过约 2 页
+MAX_FLOW_ROWS = 2             # 「做到什么算过 / 不过怎么办」三栏动作排程最多作为提示出现次数
+CONTENT_CHECKS = (
+    "cover_and_legend",
+    "table_of_contents",
+    "knowledge_body",
+    "coach_annotations",
+    "answers_with_tests",
+    "summary_and_mock_exam",
+    "guide_not_schedule",
+    "not_pure_timetable",
+    "no_stale_references",
+)
 
 
 def _read_text(path: Path) -> str:
@@ -84,9 +112,7 @@ def _main_candidates(target: Path) -> tuple[list[Path], list[str], Path]:
         if entry.name in STALE_NAMES:
             stale.append(rel.as_posix())
             continue
-        if entry.suffix.lower() in MAIN_SUFFIXES and entry.suffix.lower() != ".pdf":
-            candidates.append(entry)
-        elif entry.suffix.lower() == ".pdf":
+        if entry.suffix.lower() in MAIN_SUFFIXES:
             candidates.append(entry)
     return candidates, stale, root
 
@@ -112,39 +138,56 @@ def _check(target: Path) -> dict:
     )
 
     if len(main_files) != 1:
-        for name in (
-            "knowledge_body",
-            "coach_annotations",
-            "answers_with_tests",
-            "action_guide_appendix",
-            "no_stale_references",
-        ):
+        for name in CONTENT_CHECKS:
             add(name, False, "单一主交付未确定，无法校验正文")
         return {"ok": False, "target": str(target), "main_file": None, "checks": checks}
 
     main = main_files[0]
     if main.suffix.lower() == ".pdf":
-        add("knowledge_body", False, "PDF 二进制无法做静态文本结构校验，请改用单文件 HTML 或 Typst 源核验")
-        for name in (
-            "coach_annotations",
-            "answers_with_tests",
-            "action_guide_appendix",
-            "no_stale_references",
-        ):
+        add("cover_and_legend", False, "PDF 二进制无法做静态文本结构校验，请改用单文件 HTML 或 Typst 源核验")
+        for name in CONTENT_CHECKS[1:]:
             add(name, False, "PDF 无法静态校验正文结构")
         return {"ok": False, "target": str(target), "main_file": str(main), "checks": checks}
 
     text = _visible_text(main)
-    body_marker = "【知识本体 · 必背】"
-    modules = text.count(body_marker)
-    missing_fields = [f for f in KNOWLEDGE_FIELDS if f not in text]
+    idx = text.find(BODY_MARKER)
+    prefix = text[:idx] if idx >= 0 else text
+
+    # 3. 封面与图例
+    cover_need = ("用途", "总页数", "模块数", "图例")
+    miss_cover = [t for t in cover_need if t not in prefix]
+    miss_legend = [t for t in LEGEND_TOKENS if t not in text]
     add(
-        "knowledge_body",
-        modules >= 1 and not missing_fields,
-        f"发现 {modules} 个知识本体模块" if not missing_fields
-        else f"知识本体缺字段：{', '.join(missing_fields)}；模块数={modules}",
+        "cover_and_legend",
+        not miss_cover and not miss_legend,
+        "封面信息与图例五项齐备" if not miss_cover and not miss_legend
+        else f"封面缺：{', '.join(miss_cover)}；图例缺：{', '.join(miss_legend)}",
     )
 
+    # 4. 目录（PART 01–05 + 章节表列 + 目录后体例说明）
+    miss_parts = [p for p in PART_TOKENS if p not in prefix]
+    toc_cols = ("速记卡数", "自测题数", "页码")
+    miss_cols = [c for c in toc_cols if c not in prefix]
+    has_toc = "目录" in prefix and "图例与体例说明" in prefix
+    add(
+        "table_of_contents",
+        not miss_parts and not miss_cols and has_toc,
+        "目录含 PART 01–05、章节速记卡/自测题/页码表与体例说明" if (not miss_parts and not miss_cols and has_toc)
+        else f"目录缺：{', '.join(miss_parts + miss_cols) + ('；缺目录或体例说明' if not has_toc else '')}",
+    )
+
+    # 5. 知识本体 + 章末自查清单
+    modules = text.count(BODY_MARKER)
+    missing_fields = [f for f in KNOWLEDGE_FIELDS if f not in text]
+    has_checklist = ("自查清单" in text) and ("过关标准" in text)
+    add(
+        "knowledge_body",
+        modules >= 1 and not missing_fields and has_checklist,
+        f"发现 {modules} 个知识本体模块，含章末自查清单/过关标准" if (not missing_fields and has_checklist)
+        else f"知识本体缺字段：{', '.join(missing_fields)}；缺自查清单/过关标准：{not has_checklist}；模块数={modules}",
+    )
+
+    # 6. 教练批注
     missing_coach = [f for f in COACH_FIELDS if f not in text]
     add(
         "coach_annotations",
@@ -152,6 +195,7 @@ def _check(target: Path) -> dict:
         "教练批注五项齐备" if not missing_coach else f"教练批注缺项：{', '.join(missing_coach)}",
     )
 
+    # 7. 自测答案与解析
     has_test = any(tok in text for tok in ("【自测 · 可选】", "自测题", "闭卷自测"))
     has_answer = "参考答案" in text and "解析" in text
     add(
@@ -161,16 +205,51 @@ def _check(target: Path) -> dict:
         ("自测题紧跟参考答案与解析" if has_answer else "存在自测题但缺少参考答案或解析"),
     )
 
-    idx = text.find(body_marker)
-    prefix = text[:idx] if idx >= 0 else text
-    flow_in_prefix = "做到什么算过" in prefix and "不过怎么办" in prefix
+    # 8. 速记总表 + 模拟卷 + 答案速查 + 逐题解析
+    miss_summary = [t for t in SUMMARY_TOKENS if t not in text]
+    miss_mock = [t for t in MOCK_TOKENS if t not in text]
+    has_summary_title = "速记总表" in text
     add(
-        "action_guide_appendix",
-        idx >= 0 and len(prefix) <= MAX_LEADING_CHARS and not flow_in_prefix,
-        "动作导览未挤占知识正文" if (idx >= 0 and len(prefix) <= MAX_LEADING_CHARS and not flow_in_prefix)
-        else f"正文前导览过长（{len(prefix)} 字）或含完整流程表；动作指南须退为简短导览/附录",
+        "summary_and_mock_exam",
+        has_summary_title and not miss_summary and not miss_mock,
+        "速记总表四类与模拟卷答案解析齐备" if (has_summary_title and not miss_summary and not miss_mock)
+        else f"速记总表缺：{'、'.join(miss_summary) + ('；缺速记总表标题' if not has_summary_title else '')}；模拟卷缺：{'、'.join(miss_mock)}",
     )
 
+    # 9. 使用说明仅前置 1–2 页柔性路线，无卡死分钟/动作三栏表
+    guide_match = re.search(r"(使用说明|动作导引|动作指南)", prefix)
+    guide_start = guide_match.start() if guide_match else 0
+    guide = prefix[guide_start:]
+    rigid_minutes = re.search(r"(超时\s*\d+\s*分钟|立即进下一块|第\s*\d+\s*分钟)", prefix)
+    flow_in_prefix = "做到什么算过" in prefix and "不过怎么办" in prefix
+    guide_ok = (
+        idx >= 0
+        and len(prefix) <= MAX_LEADING_CHARS
+        and len(guide) <= MAX_GUIDE_CHARS
+        and not rigid_minutes
+        and not flow_in_prefix
+    )
+    add(
+        "guide_not_schedule",
+        guide_ok,
+        "使用说明为前置 1–2 页柔性导引" if guide_ok
+        else f"导览 {len(prefix)} 字 / 使用说明 {len(guide)} 字，含卡死分钟排程={bool(rigid_minutes)}、动作三栏表={flow_in_prefix}",
+    )
+
+    # 10. 不是纯时间表排程
+    flow_pass = text.count("做到什么算过")
+    flow_fail = text.count("不过怎么办")
+    rigid_any = re.findall(r"超时\s*\d+\s*分钟|立即进下一块", text)
+    part_body = all(p in text for p in PART_TOKENS[1:])
+    timetable_ok = part_body and flow_pass <= MAX_FLOW_ROWS and flow_fail <= MAX_FLOW_ROWS and not rigid_any
+    add(
+        "not_pure_timetable",
+        timetable_ok,
+        "PART 02–05 为知识主体，非纯时间表排程" if timetable_ok
+        else f"疑似纯排程：动作三栏出现 {flow_pass}/{flow_fail} 次，硬卡点 {len(rigid_any)} 处，五 PART 齐备={part_body}",
+    )
+
+    # 11. 无旧产物引用
     hit = [tok for tok in STALE_TOKENS if tok in text]
     add(
         "no_stale_references",
@@ -187,7 +266,7 @@ def _check(target: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="单轮静态知识库包静态自检")
+    parser = argparse.ArgumentParser(description="单轮静态冲刺讲义静态自检")
     parser.add_argument("path", help="交付文件或目录")
     parser.add_argument("--mode", choices=["static"], default="static", help="固定为 static")
     parser.add_argument("--json", action="store_true", help="输出机器可读 JSON")
