@@ -21,8 +21,9 @@
    13. knowledge_structure_overview 前置「知识结构总览」（可折叠树 / 导图骨架）
    14. inference_basis_tags        PART 03 / PART 05 推断题带「推断依据」，禁「预测题/必考题」
    15. print_answers_expanded      纸电同源：打印强制展开答案落到题下 + 纸质折页/卡纸遮盖
-   16. verification_four_states    四级核实状态与「原文如此，未外部核实」，推断依据不混用
-   17. no_stale_references         未引用旧坏产物作为内容来源
+    16. verification_four_states    四级核实状态与「原文如此，未外部核实」，推断依据不混用
+    17. no_stale_references         未引用旧坏产物作为内容来源
+    18. typst_visual_grammar        Typst 方正字族、1.5–2 倍行距、前置 ≤2 页、禁假粗与 pt 行距
 """
 from __future__ import annotations
 
@@ -95,6 +96,11 @@ CONTENT_CHECKS = (
     "print_answers_expanded",
     "verification_four_states",
     "no_stale_references",
+    "typst_visual_grammar",
+)
+NON_FOUNDER_FONTS = re.compile(
+    r"\b(?:SimSun|Microsoft YaHei|KaiTi|SimHei|STSong|STKaiti|宋体|黑体|楷体|微软雅黑)\b",
+    re.I,
 )
 
 
@@ -197,6 +203,57 @@ def _chapter_numbered_items(text: str) -> list[str]:
         chunks = re.split(r"(?m)(?=^\s*\d+[.、．]\s*(?!\d|【)\S)", sec)
         sections.extend(chunks)
     return sections
+
+
+def _typst_visual_grammar(raw: str) -> tuple[bool, str]:
+    """Typst 视觉硬约束：方正字族、1.5–2 倍行距、前置 ≤2 页、禁假粗与 pt 行距。"""
+    errs: list[str] = []
+    if 'FONTSET = "founder"' not in raw:
+        errs.append('缺方正字族标记 FONTSET = "founder"')
+    fz = set(re.findall(r"\bFZ[A-Za-z0-9\-_]+", raw))
+    if len(fz) < 3:
+        errs.append(f"方正字位不足（仅 {len(fz)} 款 FZ 字体）")
+    bad_fonts = sorted(set(NON_FOUNDER_FONTS.findall(raw)))
+    if bad_fonts:
+        errs.append("出现系统默认字体：" + ",".join(bad_fonts))
+
+    pars = re.findall(r"#set\s+par\(([^)]*)\)", raw)
+    leadings = [float(m.group(1)) for p in pars
+                for m in [re.search(r"leading:\s*(\d+(?:\.\d+)?)em", p)] if m]
+    spacings = [float(m.group(1)) for p in pars
+                for m in [re.search(r"spacing:\s*(\d+(?:\.\d+)?)em", p)] if m]
+    if re.search(r"(?:leading|spacing):\s*\d+(?:\.\d+)?pt", raw):
+        errs.append("行距/段距禁止使用绝对 pt")
+    if not leadings or min(leadings) < 0.75 or max(leadings) < 0.85:
+        errs.append(f"行距未达 1.5–2 倍（leading em={leadings}）")
+    if not spacings or min(spacings) < 0.75:
+        errs.append(f"段间距不足（spacing em={spacings}）")
+    for tok in ("list", "enum"):
+        m = re.search(r"#set\s+" + tok + r"\(([^)]*)\)", raw)
+        if m:
+            sp = re.search(r"spacing:\s*(\d+(?:\.\d+)?)em", m.group(1))
+            if sp and float(sp.group(1)) < 0.75:
+                errs.append(f"{tok} spacing 不足：{sp.group(1)}em")
+
+    body_pos = raw.find(BODY_MARKER)
+    prefix_raw = raw[:body_pos] if body_pos >= 0 else raw
+    pagebreaks = len(re.findall(r"#pagebreak\(\)", prefix_raw))
+    if pagebreaks > 2:
+        errs.append(f"前置硬分页 {pagebreaks} 处（封面后目录/图例/导引/总览合计应 ≤2 页）")
+    if re.search(r'weight:\s*"bold"', raw):
+        errs.append('方正字族不使用 weight: "bold" 假粗，改用字族切换')
+    return (not errs), ("方正字族＋1.5–2 倍行距＋前置 ≤2 页" if not errs else "；".join(errs))
+
+
+def _immediate_answer_after_question(raw: str) -> bool:
+    """检测 Typst 中是否在编号题后 3 行内紧跟参考答案（不利纸质遮挡）。"""
+    lines = raw.splitlines()
+    for i, line in enumerate(lines):
+        if re.match(r"^\s*\d+[.、．]\s*(?!\d|【)\S", line):
+            window = "\n".join(lines[i + 1:i + 4])
+            if "参考答案" in window or "解析：" in window or "*解析*" in window:
+                return True
+    return False
 
 
 def _check(target: Path) -> dict:
@@ -423,15 +480,20 @@ def _check(target: Path) -> dict:
              f"推断依据字段={has_basis}；需「基于资料结构的推断」表述={std_phrase}",
     )
 
-    # 15. 纸电同源：打印强制展开 + 纸质折页/卡纸遮盖
+    # 15. 纸电同源：打印强制展开 + 集中答案区（题面与答案分区、中间隔提示/遮挡线）+ 纸质遮盖
     print_impl = any(t in raw for t in ("@media print", "SHOW-ANSWERS", "show/hide", "打印变体"))
     expand_ok = "强制展开" in text
     paper_ok = ("折页" in text) or ("卡纸" in text)
+    separated = ("集中答案区" in text or "参考答案与解析" in text) and ("注意点提示" in text or "遮挡线" in text)
+    immediate = main.suffix.lower() == ".typ" and _immediate_answer_after_question(raw)
+    print_ok = print_impl and expand_ok and paper_ok and separated and not immediate
     add(
         "print_answers_expanded",
-        print_impl and expand_ok and paper_ok,
-        "纸电同源：打印强制展开 + 折页/卡纸遮盖" if (print_impl and expand_ok and paper_ok)
-        else f"打印展开实现={print_impl}；强制展开={expand_ok}；折页/卡纸遮盖={paper_ok}",
+        print_ok,
+        "纸电同源：打印强制展开 + 集中答案区/注意点遮挡 + 折页/卡纸遮盖"
+        if print_ok
+        else f"打印展开实现={print_impl}；强制展开={expand_ok}；集中答案区与遮挡提示={separated}；"
+             f"题下紧跟答案={immediate}；折页/卡纸遮盖={paper_ok}",
     )
 
     # 16. 四级核实状态 + 推断依据与核实状态分开
@@ -453,6 +515,13 @@ def _check(target: Path) -> dict:
         not hit,
         "未引用旧坏产物" if not hit else f"正文出现旧产物引用：{', '.join(hit)}",
     )
+
+    # 18. Typst 视觉与纸质排版硬约束（方正字族 / 1.5–2 倍行距 / 前置 ≤2 页）
+    if main.suffix.lower() == ".typ":
+        visual_ok, visual_detail = _typst_visual_grammar(raw)
+    else:
+        visual_ok, visual_detail = True, "非 Typst 主交付，不适用"
+    add("typst_visual_grammar", visual_ok, visual_detail)
 
     return {
         "ok": all(c["ok"] for c in checks),

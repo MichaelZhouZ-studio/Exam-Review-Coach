@@ -26,7 +26,7 @@ def compliant_html() -> str:
 <h1>结构夹具 · 单轮静态冲刺讲义</h1>
 <p>用途：考前 2 小时冲刺｜总页数：12 页｜模块数：1 章</p>
 <h2>图例与体例速查</h2>
-<p>图例：<strong>加粗关键词</strong>：必背术语｜口诀速记：绑定关键词｜易错陷阱：错在哪 → 正确口径｜答案 / 解析位置：自测题下与 PART 05｜来源 / 补充标记：multi-source / single-source 计分，disputed / unverified 不计分；unverified 保留原文并标「原文如此，未外部核实」。推断依据：基于资料结构的推断，与核实状态分开。</p>
+<p>图例：<strong>加粗关键词</strong>：必背术语｜口诀速记：绑定关键词｜易错陷阱：错在哪 → 正确口径｜答案 / 解析位置：集中答案区与 PART 05；中间隔注意点提示 / 遮挡线｜来源 / 补充标记：multi-source / single-source 计分，disputed / unverified 不计分；unverified 保留原文并标「原文如此，未外部核实」。推断依据：基于资料结构的推断，与核实状态分开。</p>
 <h2>目录</h2>
 <p>PART 01 总览与计划；PART 02 章节速记与自测；PART 03 主观题冲刺；PART 04 速记总表；PART 05 全真模拟卷与答案解析。</p>
 <p>章 | 标题 | 速记卡数 | 自测题数 | 页码</p>
@@ -34,7 +34,7 @@ def compliant_html() -> str:
 <p>PART 03 主观题冲刺 P9；PART 04 速记总表 P10；PART 05 全真模拟卷与答案解析 P11。</p>
 <h2>图例与体例说明</h2><p>完整图例、答案核对方式与不计分标记口径。</p>
 <h2>使用说明（柔性路线）</h2>
-<p>先修链 → 核心块 → 交错对比 → 模拟 → 速查；按掌握程度停留，不设硬卡点。电子端答案默认收起，打印时强制展开落到题下；打印后折页或用卡纸盖住答案区，翻面核对。</p>
+<p>先修链 → 核心块 → 交错对比 → 模拟 → 速查；按掌握程度停留，不设硬卡点。电子端答案默认收起，打印时强制展开到集中答案区；折页或用卡纸盖住答案区，翻面核对。</p>
 <h2>知识结构总览（概念树 / 导图骨架）</h2>
 <p>先修链：概念 A → 概念 B → 概念 C。可折叠树：<br>
 - 核心主题<br>
@@ -56,11 +56,11 @@ def compliant_html() -> str:
 <p>示范题附完整答案与采分点；来源信任层级见核实标记。</p>
 <h2>PART 04 速记总表</h2>
 <p>时间线 / 会议 / 文献 / 著作、人物、数字、易混对比四类速查表，覆盖全部章节的关键事实与易错口径。</p>
-<p>速记总表行结构：类别｜条目｜一句话核心｜关键词｜易错口径｜优先级。时间线按年份顺序排列，会议与文献列出名称、年份与核心结论，人物列出所属流派与代表作，数字列出年份与统计口径，易混对比列出概念 A 与概念 B 的定义差异、关键词与口诀；考前最后一遍只读本表与各章加粗关键词即可完成速扫复核。</p>
+<p>速记总表行结构：类别｜条目｜一句话核心｜关键词｜易错口径｜优先级。时间线按年份顺序排列，会议与文献列出名称、年份与核心结论，人物列出所属流派与代表作，数字列出年份与统计口径，易混对比列出概念 A 与概念 B 的定义差异、关键词与口诀；考前最后一遍只读本表与各章加粗关键词即可完成速扫复核；表格内每条同时给出可默写关键词、易错口径与优先级，便于与正文逐章交叉核对，防止只记结论不记条件或把存疑条目混进得分点。</p>
 <h2>PART 05 全真模拟卷与答案解析</h2>
 <p>5.1 全真模拟卷（闭卷留白）</p>
 <p>1. 模拟推断题：比较两种口径并说明条件。<strong>推断依据</strong>：基于资料结构的推断（课件 §2）。</p>
-<p>5.2 答案速查；5.3 逐题解析：<strong>参考答案</strong>与<strong>解析</strong>（采分依据 + 常见错因），打印强制展开落到题下。</p>
+<p>5.2 答案速查；5.3 逐题解析：<strong>参考答案</strong>与<strong>解析</strong>（采分依据 + 常见错因），打印强制展开到集中答案区。</p>
 </body></html>"""
 
 
@@ -156,7 +156,7 @@ class StaticRulesTest(unittest.TestCase):
             "任一项不通过必须修正后再交付",
             "有没有封面与图例体例页、目录页和图例说明？",
             "每个 PART / 章节是否有完整可背知识本体？",
-            "自测是否附答案与解析？",
+            "自测是否附答案与解析，且答案与题目分区？",
             "使用说明是否喧宾夺主、把正文挤没？",
             "是否仍是纯时间表排程？",
             "是否确认未引用旧产物",
@@ -239,7 +239,7 @@ class StaticRulesTest(unittest.TestCase):
             root = Path(tmp)
             (root / "static-pack.html").write_text(compliant_html(), encoding="utf-8")
             result = check_delivery._check(root)
-            self.assertEqual(len(result["checks"]), 17)
+            self.assertEqual(len(result["checks"]), 18)
             self.assertTrue(result["ok"], result["checks"])
             self.assertEqual([c["name"] for c in result["checks"] if not c["ok"]], [])
             proc = subprocess.run(
@@ -283,6 +283,8 @@ class StaticRulesTest(unittest.TestCase):
             (root / "action-only.html").write_text(bad, encoding="utf-8")
             checks = {c["name"]: c for c in check_delivery._check(root)["checks"]}
             for name in check_delivery.CONTENT_CHECKS:
+                if name == "typst_visual_grammar":
+                    continue  # 仅适用于 Typst 主交付
                 self.assertFalse(checks[name]["ok"], f"{name} 应判定不合格")
 
     def test_checker_toc_counts_sync_positive_and_9_vs_6(self) -> None:
@@ -356,6 +358,41 @@ class StaticRulesTest(unittest.TestCase):
             self.assertFalse(checks["knowledge_structure_overview"]["ok"])
             self.assertFalse(checks["print_answers_expanded"]["ok"])
             self.assertFalse(checks["verification_four_states"]["ok"])
+
+
+    def test_checker_enforces_typst_visual_and_answers_separation(self) -> None:
+        """反面案例（2026-12-29 新闻摄影）：默认字体 + 0.65em 行距 + 三页前置 + 题下紧跟答案。"""
+        bad_typ = """#let FONTSET = "founder"
+#let F-BODY = "SimSun"
+#let F-HEAD = "Microsoft YaHei"
+#set text(font: F-BODY, size: 9.4pt)
+#set par(leading: 0.65em, spacing: 0.55em)
+#show strong: set text(font: F-HEAD, weight: "bold")
+#pagebreak()#pagebreak()#pagebreak()
+目录与图例与体例说明与使用说明与知识结构总览；强制展开；折页或卡纸；
+集中答案区；注意点提示 / 遮挡线；multi-source / single-source / disputed / unverified；
+原文如此，未外部核实；推断依据：基于资料结构的推断；
+PART 01 总览；PART 02 章节；PART 03 主观题；PART 04 速记总表；PART 05 全真模拟卷；
+速记总表：时间线 / 会议 / 人物 / 数字 / 易混对比；全真模拟卷 / 答案速查 / 逐题解析；
+核心定义 / 关键结论 / 因果链 / 分类 / 对比 / 典型案例 / 解析 / 答题采分点；
+高频考点 / 易错陷阱 / 记忆口诀 / 知识关联 / 优先级；加粗关键词 / 口诀速记 / 答案 / 解析位置 / 来源 / 补充标记；
+本章速记卡：1 张 ｜ 本章自测：1 题
+| 章 | 标题 | 速记卡数 | 自测题数 | 页码 |
+| 01 | 示例章 | 1 | 1 | P5 |
+1.【知识本体 · 必背】
+1. 简答示例题？
+   参考答案：紧跟题下的答案。解析：采分依据。
+自查清单 / 过关标准：能复述。
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "bad.typ").write_text(bad_typ, encoding="utf-8")
+            checks = {c["name"]: c for c in check_delivery._check(root)["checks"]}
+            self.assertFalse(checks["typst_visual_grammar"]["ok"])
+            for token in ("SimSun", "0.65", "前置硬分页", "weight"):
+                self.assertIn(token, checks["typst_visual_grammar"]["detail"])
+            self.assertFalse(checks["print_answers_expanded"]["ok"])
+            self.assertIn("题下紧跟答案=True", checks["print_answers_expanded"]["detail"])
 
 
 if __name__ == "__main__":
