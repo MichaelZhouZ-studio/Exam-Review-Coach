@@ -355,6 +355,6 @@ output: "both"
 
 - `state.json`：round=1；blocks 为 b1 pass/4、b2 partial/2、b3 fail/2、b4 pass/3；调度命令：`python scripts/schedule.py examples/demo/state.json`；输出见 `examples/demo/schedule-output.txt`。
 - `round-1.html`：单文件交互层；数据来自本文件第 3–4 节；答案默认收起、打印强制展开；`localStorage` 键 `exam-review-coach:demo-learning-science:round-1`；支持导出/导入进度 JSON。为了打开即见效果，示例内嵌 `initialState`（真实项目应设为 `null`）。
-- `handbook.pdf`：由 `assets/typst-handbook.typ` 编译（Typst 0.13.1）；页检记录：10 页，逐页检查通过（封面、动作指南、诊断、4 个分块、主观题、5 题小样本、30 秒速查单页）；无文字溢出或遮挡。构建命令：
+- `handbook.pdf`：由 `assets/typst-handbook.typ` 编译（Typst 0.13.1，方正字族自用版）；页检记录：10 页，两遍编译页脚稳定，正文行高约 1.74 倍，逐页检查通过（封面、动作指南、诊断、4 个分块、主观题、5 题小样本、30 秒速查单页）；无文字溢出、遮挡或假粗。构建命令：
   `typst compile assets/typst-handbook.typ examples/demo/handbook.pdf`
 - 下一轮入口：先读 `state.json` → 跑 `schedule.py` → 先回补 `b3-interleaving` 与 `b2-spacing`，再开新块；`b1` 可拉长间隔，`b4` 常规保持。
