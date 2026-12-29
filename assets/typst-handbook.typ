@@ -105,9 +105,10 @@
   },
 )
 #set text(lang: "zh", region: "CN", font: F-BODY, size: 9.4pt, fill: T.ink, weight: W-NORMAL)
-#set par(justify: true, leading: 0.9em, spacing: 0.78em, first-line-indent: 0em)
-#set list(marker: text(fill: T.accent)[•], indent: 0em, body-indent: 0.8em, spacing: 0.5em, tight: true)
-#set enum(numbering: n => text(fill: T.accent)[#n.], indent: 0em, body-indent: 1.15em, spacing: 0.48em, tight: true)
+#set par(justify: true, leading: 0.9em, spacing: 0.85em, first-line-indent: 0em)
+// 列表/编号条的 spacing 决定条目间行距：0.9em + 字身 ≈ 1.75 倍，与正文 leading 0.9em 同口径
+#set list(marker: text(fill: T.accent)[•], indent: 0em, body-indent: 0.8em, spacing: 0.9em, tight: true)
+#set enum(numbering: n => text(fill: T.accent)[#n.], indent: 0em, body-indent: 1.15em, spacing: 0.9em, tight: true)
 #show strong: it => text(font: F-HEI, weight: W-STRONG, fill: T.accent-strong, it.body)
 #show emph: it => text(font: F-KAI, weight: W-NORMAL, it.body)
 #show link: set text(fill: T.accent)
@@ -136,7 +137,7 @@
   #body
 ]
 #let chips-row(items) = block(width: 100%, above: 0pt, below: 0pt)[
-  #set par(leading: 0.85em, spacing: 0.5em, justify: false)
+  #set par(leading: 0.9em, spacing: 0.85em, justify: false)
   #for it in items [#chip(it)#h(0.45em)]
 ]
 
@@ -157,7 +158,7 @@
   #if sub != none [
     #v(0.3em)
     #block(width: 100%)[
-      #set par(leading: 0.88em, spacing: 0.52em, justify: true)
+      #set par(leading: 0.9em, spacing: 0.85em, justify: true)
       #text(size: 9.6pt, fill: T.ink-soft)[#sub]
     ]
   ]
@@ -174,7 +175,7 @@
   stroke: (left: 1.3mm + T.accent, rest: none),
   inset: (left: 2.4mm, top: 0pt, bottom: 0pt),
 )[
-  #set par(leading: 0.65em, justify: false)
+  #set par(leading: 0.9em, justify: false)
   #text(font: F-XBS, weight: W-STRONG, size: 12.5pt, fill: T.ink-strong)[#title]
   #if note != none [#h(0.6em)#text(font: F-HEI, size: 7.3pt, fill: T.muted-2)[#note]]
 ]
@@ -218,7 +219,7 @@
         ]
         #v(5mm)
         #block(width: 100%)[
-          #set par(leading: 0.95em, spacing: 0.55em, justify: false)
+          #set par(leading: 0.9em, spacing: 0.85em, justify: false)
           #text(size: 10.2pt, fill: T.ink-soft)[这不是资料书，也不是习题集。每个时段只回答三件事：做什么动作、做到什么算过、不过怎么办。]
         ]
         #v(1fr)
@@ -252,7 +253,7 @@
   above: above, below: below,
 )[
   #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
-    #set par(leading: 0.65em, justify: false)
+    #set par(leading: 0.9em, justify: false)
     #if tag != none [#badge(tag)#h(0.5em)]
     #text(font: F-XBS, weight: W-STRONG, size: 11pt, fill: T.ink-strong)[#title]
   ]
@@ -267,7 +268,7 @@
   above: 0.55em, below: 0.55em,
 )[
   #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
-    #set par(leading: 0.65em, justify: false)
+    #set par(leading: 0.9em, justify: false)
     #badge(title, kind: "under")#h(0.5em)
     #text(size: 9.6pt, fill: T.gold-dark)[#note]
   ]
@@ -283,11 +284,11 @@
   above: 0.55em, below: 0.55em,
 )[
   #block(width: 100%, sticky: true, above: 0pt, below: 0.4em)[
-    #set par(leading: 0.65em, justify: false)
+    #set par(leading: 0.9em, justify: false)
     #badge(title, kind: "must")#h(0.5em)
     #text(size: 9.8pt, fill: T.accent-deep)[#note]
   ]
-  #set list(marker: text(fill: T.accent)[※], indent: 0em, body-indent: 1.15em, spacing: 0.48em, tight: true)
+  #set list(marker: text(fill: T.accent)[※], indent: 0em, body-indent: 1.15em, spacing: 0.9em, tight: true)
   #set text(size: 9.1pt)
   #body
 ]
@@ -299,7 +300,7 @@
   above: 0.45em, below: 0.45em,
 )[
   #block(width: 100%, above: 0pt, below: 0.3em)[
-    #set par(leading: 0.65em, justify: false)
+    #set par(leading: 0.9em, justify: false)
     #badge(title, kind: "must")
   ]
   #set text(size: 9.1pt)
@@ -323,7 +324,7 @@
   }
   block(width: 100%, above: 0.5em, below: 0.3em)[
     #set text(size: size)
-    #set par(leading: 0.8em, spacing: 0.42em, justify: false)
+    #set par(leading: 0.9em, spacing: 0.85em, justify: false)
     #table(
       columns: colspec,
       stroke: (x, y) => (bottom: 0.5pt + T.table-line, rest: none),
@@ -354,7 +355,7 @@
 
 // 自测题：题干 → 虚线折叠线 → 答案与采分点（印题下）
 #let q-item(no, q) = block(width: 100%, breakable: false, above: 0.25em, below: 0.2em)[
-  #set par(leading: 0.88em, spacing: 0.4em, justify: true)
+  #set par(leading: 0.9em, spacing: 0.85em, justify: true)
   #grid(columns: (1.65em, 1fr), column-gutter: 0.2em, align: (left + top, left + top))[
     #text(font: F-NUM, weight: "bold", size: 9.6pt, fill: T.accent)[#no.]
   ][
@@ -491,7 +492,7 @@
 
 #subhead("概念树：长期保持靠什么", note: "双重编码 · 先把关系画出来，再背细节")
 #block(width: 100%, fill: T.panel, stroke: 0.5pt + T.hairline, inset: (x: 3mm, y: 2.4mm))[
-  #set par(justify: false, leading: 0.9em, spacing: 0.5em)
+  #set par(justify: false, leading: 0.9em, spacing: 0.85em)
   #align(center)[
     #box(fill: T.ink-strong, inset: (x: 4mm, y: 1.2mm))[#text(font: F-HEI, size: 9pt, fill: white)[长期保持 ≠ 读过]]
   ]
@@ -583,7 +584,7 @@
       #v(0.3em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
       #v(0.05em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么“读过”不等于“记得”？
       + 提取在什么条件下才有效？
       + 如果只是把书再读一遍，会发生什么？
@@ -591,7 +592,7 @@
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
       #v(0.15em)
-      #set par(justify: true, leading: 0.95em)
+      #set par(justify: true, leading: 0.9em)
       #text(size: 8.9pt)[一位同学把同一章连续重读三遍，合上书却只能说出零散词句。请判断：他缺的是哪个环节？给出一个不超过 10 分钟的替代动作。]
     ]
   ]
@@ -667,7 +668,7 @@
       #v(0.3em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
       #v(0.05em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么分散通常优于集中？
       + 间隔是越长越好吗？
       + 如果 B 同学三次都只是重读，会怎样？
@@ -675,7 +676,7 @@
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
       #v(0.15em)
-      #set par(justify: true, leading: 0.95em)
+      #set par(justify: true, leading: 0.9em)
       #text(size: 8.9pt)[两位同学都要在 7 天后考试：A 一次连练 3 小时；B 分 3 次、每次 1 小时，中间隔开。只能再改一个变量，你改什么？为什么？]
     ]
   ]
@@ -751,7 +752,7 @@
       #v(0.3em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
       #v(0.05em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么“分块刷完”不等于“考试时会选方法”？
       + 交错练习在什么材料上更可能有效？
       + 如果混合后正确率骤降，是坏事吗？
@@ -759,7 +760,7 @@
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
       #v(0.15em)
-      #set par(justify: true, leading: 0.95em)
+      #set par(justify: true, leading: 0.9em)
       #text(size: 8.9pt)[甲同学按章节刷完 A 章 10 题再刷 B 章 10 题，刷题时正确率很高；一周后混合考试，却分不清该用 A 还是 B。请判断缺了什么，并设计一个更合适的练习顺序。]
     ]
   ]
@@ -835,7 +836,7 @@
       #v(0.3em)
       #text(font: F-HEI, size: 7pt, fill: T.muted)[灵魂三问]
       #v(0.05em)
-      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.48em)
+      #set enum(numbering: n => [#text(fill: T.accent)[#n.]], indent: 0em, body-indent: 1.1em, spacing: 0.9em)
       + 为什么“能复述步骤”不等于“能解释为什么”？
       + 自我解释在前，还是看完范文后？
       + 一个 5 分钟的自我解释动作长什么样？
@@ -843,7 +844,7 @@
     #block(width: 100%, fill: T.mnemonic-bg, stroke: 0.5pt + T.mnemonic-border, inset: 2.3mm)[
       #text(font: F-HEI, size: 7pt, fill: T.gold-dark)[锚定案例 · 只给情境]
       #v(0.15em)
-      #set par(justify: true, leading: 0.95em)
+      #set par(justify: true, leading: 0.9em)
       #text(size: 8.9pt)[一位同学看完例题解析后点头说“懂了”，合上资料却写不出第二步为什么成立。请判断：他缺的是哪类生成？给一个 5 分钟的补救动作。]
     ]
   ]
