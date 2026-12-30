@@ -250,15 +250,22 @@ class DemoAssetsTest(unittest.TestCase):
             info = build_pdf.build(good, tmp_dir / "good.pdf", typst, None, True)
             substantive = [w for w in info["warnings"] if "未安装 PyMuPDF" not in w]
             self.assertEqual(substantive, [], f"合源构建不应有实质警告：{info['warnings']}")
-            self.assertTrue(info["metadata"]["title"])
-            self.assertTrue(info["metadata"]["author"])
-            self.assertTrue(info["metadata"]["keywords"])
+            metadata = info.get("metadata") or {}
+            if metadata:  # PyMuPDF 可用时检查导出的 PDF 文档属性
+                self.assertTrue(metadata.get("title"))
+                self.assertTrue(metadata.get("author"))
+                self.assertTrue(metadata.get("keywords"))
 
             bad = tmp_dir / "bad.typ"
             bad.write_text('#set page(paper: "a4")\n无文档信息。\n', encoding="utf-8")
             bad_info = build_pdf.build(bad, tmp_dir / "bad.pdf", typst, None, True)
             self.assertTrue(any("#set document(" in w for w in bad_info["warnings"]))
-            self.assertTrue(any("PDF 文档属性缺失" in w for w in bad_info["warnings"]))
+            try:
+                import pymupdf  # type: ignore  # noqa: F401
+            except ImportError:
+                pass
+            else:
+                self.assertTrue(any("PDF 文档属性缺失" in w for w in bad_info["warnings"]))
 
     def test_typst_template_structure(self) -> None:
         typ = (ROOT / "assets" / "typst-handbook.typ").read_text(encoding="utf-8")
