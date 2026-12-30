@@ -89,7 +89,7 @@ class StaticRulesTest(unittest.TestCase):
 
     def test_skill_version_and_five_part_skeleton(self) -> None:
         for needle in (
-            "version: 1.2.0",
+            "version: 1.3.0",
             "封面与图例体例页",
             "目录页（必须有）",
             "PART 01 总览与计划",
@@ -439,7 +439,7 @@ class StaticRulesTest(unittest.TestCase):
             self.assertFalse(checks["answer_format_grammar"]["ok"])
 
     def test_checker_enforces_typst_visual_and_answers_separation(self) -> None:
-        """反面案例（2026-12-29 新闻摄影）：默认字体 + 0.65em 行距 + 三页前置 + 题下紧跟答案。"""
+        """反面案例：默认字体 + 0.65em 行距 + 三页前置 + 题下紧跟答案的视觉退化排法。"""
         bad_typ = """#let FONTSET = "founder"
 #let F-BODY = "SimSun"
 #let F-HEAD = "Microsoft YaHei"

@@ -20,7 +20,7 @@ exam-review-coach
 
 - exam-review-pack、coursebook、examkit：来源标签、自测折叠/打印展开、localStorage + JSON 备份与核实分层；
 - exam-revision-guide-kit、NovaForge、concept-arbor：易错陷阱框、30 秒速查单页、概念树与静态材料结构；
-- 本机 Typst 写作技能中的 zh-exam-handbook.typ：只读打印层版式骨架（速记卡、陷阱框、答案印题下、主观题采分点 + 三段式、速查页）与“编译后逐页页检”流程；
+- Typst 写作技能中的 zh-exam-handbook.typ：只读打印层版式骨架（速记卡、陷阱框、答案印题下、主观题采分点 + 三段式、速查页）与“编译后逐页页检”流程；
 - study-assistant-skills：跨会话进度文件与 teach-back 追问思路。
 
 三、字体与工具
@@ -30,5 +30,5 @@ exam-review-coach
 
 四、许可
 
-除非另有说明，本仓库内容采用 MIT License（见 LICENSE）。
+除非另有说明，本仓库内容采用 MIT License (Non-Commercial) / MIT-NC License（见 LICENSE）；非商业条款优先，详见 LICENSE 正文。
 学术文献的著作权归原作者与出版方所有；本仓库仅引用其书目信息与公开结论，不复制原文内容。

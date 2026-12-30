@@ -1,6 +1,16 @@
-MIT License
+MIT License (Non-Commercial) / MIT-NC License
 
 Copyright (c) 2026 exam-review-coach contributors
+
+This license is the standard MIT License with an added Non-Commercial
+Restriction. It is a custom license combining MIT terms with a
+non-commercial clause; it is NOT an OSI-approved license and has NO
+official SPDX identifier. GitHub may display this repository as "Other"
+or "Custom license"; the authoritative terms are this LICENSE file.
+
+------------------------------------------------------------------------
+MIT GRANT (subject to the Non-Commercial Restriction below)
+------------------------------------------------------------------------
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +29,48 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+------------------------------------------------------------------------
+NON-COMMERCIAL RESTRICTION (prevailing clause)
+------------------------------------------------------------------------
+
+Notwithstanding any broader permission in the MIT grant above, the Software
+and any derivative works may be used, copied, modified, merged, published,
+distributed, or sublicensed ONLY for personal, academic, and non-commercial
+research or study purposes.
+
+Commercial use is prohibited without prior written permission from the
+copyright holders. "Commercial use" includes, but is not limited to:
+
+- using the Software or derivative works for commercial purposes or for
+  monetary gain;
+- commercial training, paid courses, tutoring services, paid study plans,
+  or exam-preparation products offered to customers;
+- integrating the Software or derivative works into a commercial product,
+  platform, service, or subscription offering;
+- selling, reselling, sublicensing for commercial advantage, or bundling
+  the Software or derivative works with commercial materials.
+
+If you need commercial permission, contact the copyright holders through the
+repository's issue tracker or owner contact channel.
+
+This Non-Commercial Restriction prevails over any conflicting wording in the
+MIT grant above. All other MIT terms, including the copyright notice
+requirement and the warranty disclaimer, remain in full force.
+
+------------------------------------------------------------------------
+中文说明（非正式译文，以英文条款为准）
+------------------------------------------------------------------------
+
+本许可证 = 标准 MIT 许可 + 非商业限制，为自定义许可，不是 OSI 批准的
+标准许可证，也不对应官方 SPDX 标识；GitHub 可能将其识别为 Other /
+自定义许可证，一切以本文件正文为准。
+
+允许：个人、学术、非商业研究与学习场景下的使用、修改、分发（须保留版权
+与许可声明，并遵守相同非商业限制）。
+
+禁止：将本软件或其衍生作品用于商业目的、商业培训、付费课程、商业产品
+集成或商业转售；如需商业授权，请事先取得版权持有人书面许可。
+
+免责：按“原样”提供，不附带任何明示或默示担保，作者与版权持有人不对
+任何索赔、损害或其他责任负责。
