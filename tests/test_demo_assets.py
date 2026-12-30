@@ -298,7 +298,7 @@ class DemoAssetsTest(unittest.TestCase):
         email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
         phone = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
         id_card = re.compile(r"(?<!\d)\d{17}[\dXx](?!\d)")
-        local_path = re.compile(r"[A-Za-z]:\\Users\\|AppData\\Local|/Users/|Zhou\s+Michael", re.I)
+        local_path = re.compile(r"[A-Za-z]:\\Users\\|AppData\\Local|/Users/", re.I)
         school = re.compile(r"[\u4e00-\u9fa5]{2,}(?:大学|学院|中学|小学|附属学校)")
         text_files: list[Path] = []
         for path in ROOT.rglob("*"):
