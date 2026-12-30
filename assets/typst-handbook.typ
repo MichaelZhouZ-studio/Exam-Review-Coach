@@ -14,6 +14,7 @@
 // ============================================================
 
 #let FONTSET = "founder" // 方正字族自用版标记：供 typst_lint.py 按 founder 分支校验
+#let SHOW-ANSWERS = true // true＝打印/纸质强制展开；false＝闭卷练习变体（答案留白线）
 
 // ============================================================
 // 一、文档信息（复制后先改这里）
@@ -55,8 +56,8 @@
   trap-bg: rgb("#fbefea"),
   trap-border: rgb("#ebc5ba"),
   write-line: rgb("#c9b793"),
-  table-head: rgb("#2c261f"),
-  table-head-text: rgb("#f7f2e6"),
+  table-head: rgb("#f1e8d3"),          // 浅米表头，禁止裸黑表头
+  table-head-text: rgb("#3b342b"),     // 深色表头文字，细边框
   mini-head: rgb("#f1e8d3"),
   chip-bg: rgb("#efe6d2"),
   chip-text: rgb("#4a4135"),
@@ -115,6 +116,16 @@
 #set page(
   paper: "a4",
   margin: (top: 14mm, bottom: 16mm, left: 16mm, right: 16mm),
+  header: context {
+    set text(font: F-LT-R, size: 7pt, fill: T.muted-2, cjk-latin-spacing: none)
+    grid(columns: (auto, 1fr), column-gutter: 2mm, align: (left + bottom, right + bottom))[
+      #rect(width: 1.2mm, height: 3.2mm, fill: T.accent)
+      #h(0.4em)#text(font: F-LT-M, size: 7.2pt, fill: T.accent-deep)[#DOC-SHORT]
+    ][
+      #text(font: F-LT-KAN, size: 6.6pt, fill: T.muted-2)[STATIC / READ-ONLY]
+    ]
+    line(length: 100%, stroke: 0.45pt + T.hairline)
+  },
   footer: context {
     set text(font: F-LT-R, size: 7pt, fill: T.muted-2, cjk-latin-spacing: none)
     line(length: 100%, stroke: 0.45pt + T.line)
@@ -349,7 +360,7 @@
     #set par(leading: 0.9em, spacing: 0.85em, justify: false)
     #table(
       columns: colspec,
-      stroke: (x, y) => (bottom: 0.5pt + T.table-line, rest: none),
+      stroke: 0.5pt + T.table-line,
       inset: (x: 1.6mm, y: 1.8mm), align: left + top,
       table.header(..cells.slice(0, ncols)),
       ..cells.slice(ncols),
@@ -371,32 +382,62 @@
 }
 
 #let _q-badge(typ) = {
-  let c = if typ == "案例判断" { T.blue } else if typ == "因果链填空" { T.gold-deep } else if typ == "为什么" { T.green } else { T.accent }
-  box(stroke: 0.55pt + c, inset: (x: 0.95mm, y: 0.1mm))[#text(font: F-LT-M, size: 6.8pt, fill: c, tracking: 0.03em)[#typ]]
+  let c = if typ in ("案例判断", "判断") { T.blue }
+    else if typ in ("因果链填空", "单选") { T.gold-deep }
+    else if typ in ("为什么", "多选") { T.green }
+    else if typ in ("应用", "简答") { T.accent-deep }
+    else { T.accent }
+  box(fill: c.transparentize(90%), stroke: 0.55pt + c, inset: (x: 0.95mm, y: 0.1mm))[
+    #text(font: F-LT-DB, size: 6.8pt, fill: c, tracking: 0.03em)[#typ]
+  ]
 }
 
-// 自测题：题干 → 虚线折叠线 → 答案与采分点（印题下）
+// 判断 / 选择题：题下内联答案（深红加粗），纸质可用卡纸遮盖该行
+#let answer-inline(letter, analysis) = [#text(font: F-HEI, size: 8.9pt, fill: T.accent-strong)[答案 #letter（正解）｜]#text(font: F-BODY, size: 8.6pt, fill: T.ink-soft)[#analysis]]
+
+// 选择题 2 列选项网格
+#let choice-grid(options) = grid(
+  columns: (1fr, 1fr), column-gutter: 2.4mm, row-gutter: 0.35em, align: left + top,
+  ..options.map(o => block(width: 100%)[#o]),
+)
+
+// 自测题：方块题型标 → 题干（选项 2 列）→ 客观题内联答案 / 主观题虚线 + 采分点
 #let q-item(no, q) = block(width: 100%, breakable: false, above: 0.9em, below: 0.6em)[
   #set par(leading: 0.9em, spacing: 0.85em, justify: true)
   #grid(columns: (1.65em, 1fr), column-gutter: 0.2em, align: (left + top, left + top))[
     #text(font: F-NUM, weight: "bold", size: 9.6pt, fill: T.accent)[#no.]
   ][
     #_q-badge(q.type)#h(0.35em)#q.stem
-    #v(0.35em)
-    #line(length: 100%, stroke: (paint: T.border, thickness: 0.5pt, dash: "dashed"))
-    #text(font: F-LT-DB, size: 6.8pt, fill: T.gold-deep, tracking: 0.06em)[答案 · 先遮住上方作答] #h(0.45em)#text(size: 8.8pt, fill: T.ink)[#q.answer]
-    #if q.points.len() > 0 [
-      #v(0.25em)
-      #text(font: F-LT-R, size: 6.8pt, fill: T.muted)[采分点] #h(0.3em)#text(size: 8.3pt, fill: T.ink-soft)[#q.points.enumerate().map(((i, p)) => [#(i + 1). #p]).join([　])]
+    #let opts = q.at("options", default: ())
+    #if opts.len() > 0 [
+      #v(0.35em)
+      #choice-grid(opts)
     ]
-    #if q.analysis != none [
-      #v(0.2em)
-      #text(font: F-KAI, size: 8.1pt, fill: T.muted)[批改提示：#q.analysis]
+    #v(0.35em)
+    #let objective = q.type in ("判断", "单选", "多选")
+    #if objective and SHOW-ANSWERS [
+      #answer-inline(q.answer, q.at("analysis", default: []))
+    ]
+    #if objective and not SHOW-ANSWERS [
+      #fill-line(6em)
+    ]
+    #if not objective [
+      #line(length: 100%, stroke: (paint: T.border, thickness: 0.5pt, dash: "dashed"))
+      #text(font: F-LT-DB, size: 6.8pt, fill: T.gold-deep, tracking: 0.06em)[答案 · 先遮住上方作答] #h(0.45em)#text(size: 8.8pt, fill: T.ink)[#q.answer]
+      #let pts = q.at("points", default: ())
+      #if pts.len() > 0 [
+        #v(0.25em)
+        #text(font: F-LT-R, size: 6.8pt, fill: T.muted)[采分点] #h(0.3em)#text(size: 8.3pt, fill: T.ink-soft)[#pts.enumerate().map(((i, p)) => [#(i + 1). #p]).join([　])]
+      ]
+      #if q.at("analysis", default: none) != none [
+        #v(0.2em)
+        #text(font: F-KAI, size: 8.1pt, fill: T.muted)[批改提示：#q.analysis]
+      ]
     ]
   ]
 ]
 
-#let quiz-section(title: "闭卷自测", note: "答案印题下；纸质用折页或卡纸遮盖答案区", questions: ()) = block(
+#let quiz-section(title: "闭卷自测", note: "答案已展开；纸质用折页或卡纸遮盖答案区", questions: ()) = block(
   width: 100%, breakable: true, fill: T.card,
   stroke: (paint: T.border, thickness: 0.6pt, dash: "dashed"),
   inset: (left: 3.6mm, right: 3.6mm, top: 3mm, bottom: 3mm),
@@ -407,8 +448,10 @@
       #text(font: F-YAS, weight: W-STRONG, size: 11.5pt, fill: T.ink-strong)[#title]
       #h(0.35em)#text(font: F-LT-KAN, size: 7.2pt, fill: T.muted-2)[#questions.len() 题]
     ][
-      #text(font: F-LT-R, size: 7.1pt, fill: T.muted)[#note]
+      #text(font: F-LT-DB, size: 6.8pt, fill: T.accent-deep)[自测记录栏：□ 全对　□ 部分　□ 不过]
     ]
+    #v(0.25em)
+    #text(font: F-LT-R, size: 7.1pt, fill: T.muted)[#note]
     #v(0.35em)
     #line(length: 100%, stroke: 0.9pt + T.ink-soft)
   ]
@@ -427,6 +470,85 @@
     #text(font: F-LT-B, size: 7pt, fill: T.accent-deep)[FAIL · 不过] #text(size: 8.2pt)[#fail-text]
   ],
 )
+
+// ============================================================
+// 七之二、图 1–2 黄金视觉组件（静态知识卡片讲义强制复用）
+// ============================================================
+
+// 章节红条 + 胶囊信息（建议时间 / 原题库 / 速记卡数 / 自测数）
+#let chapter-bar(title, capsules: ()) = block(width: 100%, above: 0pt, below: 1em)[
+  #block(width: 100%, fill: T.accent, inset: (x: 2.6mm, y: 0.9mm), radius: 1mm)[
+    #text(font: F-LT-DB, size: 9.2pt, fill: white, tracking: 0.04em)[#title]
+  ]
+  #if capsules.len() > 0 [
+    #v(0.5em)
+    #chips-row(capsules)
+  ]
+]
+
+// 知识卡：圆角 + 细边框 + 左侧深红 / 金色徽章（必背 ★★★ / 理解 ★★ / 口诀 / 易错）
+#let knowledge-card(title, body, badge-label: "必背 ★★★", badge-kind: "must", source: none) = block(
+  width: 100%, breakable: true,
+  fill: T.card, stroke: 0.6pt + T.line, radius: 2mm,
+  inset: (left: 4.2mm, right: 3.6mm, top: 3mm, bottom: 3mm),
+  above: 0.9em, below: 0.9em,
+)[
+  #block(width: 100%, above: 0pt, below: 0.75em)[
+    #set par(leading: 0.9em, justify: false)
+    #box(
+      fill: if badge-kind == "gold" { T.gold-deep } else { T.accent },
+      inset: (x: 2mm, y: 0.55mm), radius: 1mm,
+    )[#text(font: F-LT-DB, size: 7.4pt, fill: white)[#badge-label]]
+    #h(0.65em)
+    #text(font: F-YAS, size: 11.2pt, fill: T.ink-strong)[#title]
+    #if source != none [#h(0.5em)#text(font: F-KAI, size: 7.2pt, fill: T.muted)[#source]]
+  ]
+  #body
+]
+
+// 速记卡区：标题 + 数量；卡内加粗关键词由 #show strong 深红高亮；仅作索引/对比
+#let summary-cards(title, count, cards) = block(
+  width: 100%, breakable: true, fill: T.panel, stroke: 0.5pt + T.hairline, radius: 2mm,
+  inset: (left: 3.6mm, right: 3.6mm, top: 3mm, bottom: 3mm),
+  above: 0.95em, below: 0.95em,
+)[
+  #block(width: 100%, above: 0pt, below: 0.7em)[
+    #set par(leading: 0.9em, justify: false)
+    #text(font: F-YAS, size: 10.8pt, fill: T.ink-strong)[#title]
+    #h(0.4em)#text(font: F-LT-KAN, size: 7.2pt, fill: T.muted-2)[#count 张 · 索引/对比]
+  ]
+  #for c in cards [
+    #block(width: 100%, fill: T.card, stroke: 0.5pt + T.line, radius: 1.5mm, inset: 2.2mm, below: 0.5em)[
+      #set par(leading: 0.9em, spacing: 0.85em, justify: false)
+      #text(font: F-LT-DB, size: 7.2pt, fill: T.accent)[#c.label] #h(0.4em)#c.index
+    ]
+  ]
+]
+
+// 概念树 / 先修链：真分支树或 styled box，禁止 |— 字符画
+#let concept-tree(root, branches) = block(
+  width: 100%, fill: T.panel, stroke: 0.5pt + T.hairline, radius: 2mm, inset: 3mm,
+  above: 0.9em, below: 0.9em,
+)[
+  #set par(justify: false, leading: 0.9em, spacing: 0.85em)
+  #align(center)[
+    #box(fill: T.accent, inset: (x: 3mm, y: 1.1mm), radius: 1mm)[
+      #text(font: F-LT-DB, size: 9pt, fill: white)[#root]
+    ]
+  ]
+  #v(0.45em)
+  #align(center)[#text(font: F-LT-B, fill: T.accent)[↓]]
+  #v(0.35em)
+  #grid(
+    columns: (1fr,) * branches.len(), column-gutter: 2.2mm,
+    ..branches.map(b => block(width: 100%, fill: T.card, stroke: 0.5pt + T.line, radius: 1.5mm, inset: 2mm)[
+      #set par(justify: false, leading: 0.9em, spacing: 0.85em)
+      #text(font: F-BOYA, size: 9.2pt, fill: T.ink-strong)[#b.title]
+      #v(0.25em)
+      #text(font: F-KAI, size: 8.1pt, fill: T.ink-soft)[#b.note]
+    ]),
+  )
+]
 
 // ============================================================
 // 八、正文

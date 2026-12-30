@@ -248,7 +248,8 @@ class DemoAssetsTest(unittest.TestCase):
             good = tmp_dir / "good.typ"
             good.write_text((ROOT / "assets" / "typst-handbook.typ").read_text(encoding="utf-8"), encoding="utf-8")
             info = build_pdf.build(good, tmp_dir / "good.pdf", typst, None, True)
-            self.assertEqual(info["warnings"], [], f"合源构建不应有警告：{info['warnings']}")
+            substantive = [w for w in info["warnings"] if "未安装 PyMuPDF" not in w]
+            self.assertEqual(substantive, [], f"合源构建不应有实质警告：{info['warnings']}")
             self.assertTrue(info["metadata"]["title"])
             self.assertTrue(info["metadata"]["author"])
             self.assertTrue(info["metadata"]["keywords"])
