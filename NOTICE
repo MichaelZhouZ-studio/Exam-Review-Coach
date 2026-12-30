@@ -30,5 +30,5 @@ exam-review-coach
 
 四、许可
 
-除非另有说明，本仓库内容采用 MIT License (Non-Commercial) / MIT-NC License（见 LICENSE）；非商业条款优先，详见 LICENSE 正文。
+除非另有说明，本仓库内容采用 MITNC-1.1（MIT + No Capture License，见 LICENSE；SPDX: LicenseRef-MITNC-1.1），正文取自 the-shop/mitnc v1.1 并仅替换版权行；排除条款与权利保留以 LICENSE 正文为准。
 学术文献的著作权归原作者与出版方所有；本仓库仅引用其书目信息与公开结论，不复制原文内容。

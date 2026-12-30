@@ -1,13 +1,21 @@
 # Changelog
 
 本文件记录 `exam-review-coach` 的版本变化。版本号同步于 `SKILL.md` 的 `metadata.version`。
-许可自 v1.3.0 起为 **MIT-NC（MIT License (Non-Commercial)）**，详见 `LICENSE`。
+许可为 **MITNC-1.1（MIT + No Capture License，[the-shop/mitnc](https://github.com/the-shop/mitnc)）**，详见 `LICENSE`。
+
+## [1.3.1] - 2026-12-30
+
+### Fixed / 修复
+
+- **更正许可误读**：v1.3.0 将 `MITNC` 误读为 Non-Commercial 并自拟非商业条款；现改为直接采用 [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) 的 **MIT + No Capture License (MITNC-1.1)** 正文（仅把版权行替换为 `Copyright (c) 2026 exam-review-coach contributors`）。`NC` 指 No Capture 而非 NonCommercial：商业使用、fork 与转售对非 Excluded Party 完全自由，§2 仅排除触发不对称研究限制 / VIP 门控行为的受控集团并保留 TDM 权利；同步修正 `README.md`、`NOTICE`、`SKILL.md` 元数据与 GitHub Description/Topics 口径。
 
 ## [1.3.0] - 2026-12-30
 
+> 注：本版本初版中的许可表述已于 1.3.1 更正，详见上节。
+
 ### Added / 新增
 
-- **公开仓库配套**：按 MIT-NC 重写 `LICENSE`（MIT 正文 + 非商业优先条款，说明非 OSI / 无官方 SPDX）、新增 `CHANGELOG.md`、补全 `.gitignore`、更新 `README.md` 与 `NOTICE` 的许可和隐私口径。
+- **公开仓库配套**：新增 `CHANGELOG.md`、补全 `.gitignore`、更新 `README.md` 与 `NOTICE` 的公开说明；许可文本见 1.3.1 更正。
 - **目录数量交叉校验 `toc_counts_sync`**：解析目录中每章「速记卡 N 张 / 自测 M 题」，与正文实际知识卡数、声明数、题数比对，不一致即 FAIL。
 - **使用说明占比断言 `guide_ratio_check`**：使用说明 / 动作导引 ≤ 2 页或 ≤ 总页数 10%，目录 + 章节正文 + 速记总表 + 模拟卷 ≥ 80%。
 - **知识结构总览**：前置概念树 / 导图骨架，可选结构填空自测；连续两次不过退回要点级自测，不加码。

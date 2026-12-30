@@ -89,7 +89,7 @@ class StaticRulesTest(unittest.TestCase):
 
     def test_skill_version_and_five_part_skeleton(self) -> None:
         for needle in (
-            "version: 1.3.0",
+            "version: 1.3.1",
             "封面与图例体例页",
             "目录页（必须有）",
             "PART 01 总览与计划",

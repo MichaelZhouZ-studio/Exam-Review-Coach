@@ -1,6 +1,6 @@
 # exam-review-coach
 
-![License: MIT-NC](https://img.shields.io/badge/License-MIT--NC-blue.svg)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 ![Python 3](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
 ![Typst 0.13+](https://img.shields.io/badge/Typst-0.13%2B-6B4FBB.svg)
 ![Agent Skill](https://img.shields.io/badge/Agent-Skill-2E8B57.svg)
@@ -9,8 +9,10 @@
 单轮静态冲刺交付**教练引导式的静态知识库**（完整可背知识本体 + 内嵌式教练引导 + 带答案解析的可选自测）；
 多轮对话式教练模式下，AI 只做出题、批改、调度、核实，不替用户解释。
 
-> **许可：MIT-NC（非商业）** · 允许个人 / 学术 / 非商业研究学习使用，禁止商业培训、付费课程与商业产品集成。
-> 本许可证为 MIT + 非商业限制的自定义条款，**不是 OSI 批准的标准 SPDX 许可证**；GitHub 可能将其识别为 `Other` / 自定义许可证，一切以仓库内 [`LICENSE`](LICENSE) 文本为准。
+> **许可：MITNC-1.1（MIT + No Capture，[the-shop/mitnc](https://github.com/the-shop/mitnc)）** ·
+> `NC` 指 **No Capture，不是 NonCommercial**：对非 Excluded Party，商业使用、fork 与转售完全自由；
+> 仅保留对触发 §2(a)「不对称研究限制 / VIP 门控」行为的 AI 实验室及其受控集团的排除，并保留文本与数据挖掘权利（TDM）。
+> SPDX 标识 `LicenseRef-MITNC-1.1`；属 Source-Available、**非 OSI 开源**，GitHub 显示为 `Other`，一切以仓库内 [`LICENSE`](LICENSE) 文本为准。
 
 ## 核心特性
 
@@ -62,7 +64,7 @@ exam-review-coach/
 ├─ SKILL.md                          # 主 skill：诊断、模式决策、方法库、核实、状态、自检
 ├─ PRD-exam-review-coach.md          # 产品需求、验收口径与参考项目落点
 ├─ README.md                         # 本文件
-├─ LICENSE                           # MIT-NC（MIT + 非商业限制）
+├─ LICENSE                           # MITNC-1.1（MIT + No Capture，LicenseRef-MITNC-1.1）
 ├─ NOTICE                            # 参考项目、学术文献与字体说明
 ├─ CHANGELOG.md                      # 版本与修复记录
 ├─ .gitignore
@@ -126,6 +128,7 @@ python scripts/embed_print.py examples/demo/round-1.html --typ examples/demo/han
 
 ## 许可证与贡献
 
-本项目采用 [MIT-NC（MIT License (Non-Commercial)）](LICENSE)：允许个人、学术、非商业研究 / 学习场景下的使用、修改与分发，须保留版权与许可声明；**禁止商业目的、商业培训、付费课程、商业产品集成或商业转售**。GitHub 可能显示为 `Other` / 自定义许可证，以仓库内 `LICENSE` 为准；商业授权需事先取得版权持有人书面许可。
+本项目采用 [MITNC-1.1（MIT + No Capture License）](LICENSE)，正文来自 [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)，仅替换版权行为 `Copyright (c) 2026 exam-review-coach contributors`：
+MIT 风格的复制、修改、合并、发布、分发、再许可与销售权利对所有**非 Excluded Party** 完全开放（含商业用途），须保留版权、SPDX 标识与许可全文；文本与数据挖掘权利依 §2 保留，排除触发「不对称研究限制 / 不对称 VIP 门控」的受控集团，并设安全港、善意与 30 天纠偏退出机制。本许可为 Source-Available、非 OSI 开源，GitHub 显示为 `Other`；以仓库内 `LICENSE` 为准。
 
 欢迎通过 issue / PR 报告问题与改进规则、模板、自检；提交前请确认不包含真实课程版权材料或可识别个人信息，且所有测试通过。

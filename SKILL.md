@@ -9,8 +9,8 @@ description: >
   触发词：期末复习、备考、考前冲刺、考前2小时、不足30分钟、复习安排、
   没有真题怎么复习、划重点怎么背、帮我自测、生成复习讲义、只要一份能直接背的讲义。
 metadata:
-  version: 1.3.0
-  license: MIT-NC
+  version: 1.3.1
+  license: MITNC-1.1
 ---
 
 # Exam-Review-Coach · 期末复习教练
