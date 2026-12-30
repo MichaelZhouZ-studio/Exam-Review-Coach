@@ -374,7 +374,7 @@
   for r in rows {
     let (tm, action, ok, fail) = r
     body.push((
-      [#text(font: "Consolas-Bold", size: 8pt, fill: T.accent-deep)[#tm]],
+      [#text(font: F-MONO, weight: "bold", size: 8pt, fill: T.accent-deep)[#tm]],
       text(font: F-FANG)[#action], text(font: F-FANG, fill: T.ink-soft)[#ok], text(font: F-FANG, fill: T.accent-deep)[#fail],
     ))
   }
@@ -405,7 +405,7 @@
 #let q-item(no, q) = block(width: 100%, breakable: false, above: 0.9em, below: 0.6em)[
   #set par(leading: 0.9em, spacing: 0.85em, justify: true)
   #grid(columns: (1.65em, 1fr), column-gutter: 0.2em, align: (left + top, left + top))[
-    #text(font: "Georgia-Bold", size: 9.6pt, fill: T.accent)[#no.]
+    #text(font: F-NUM, weight: "bold", size: 9.6pt, fill: T.accent)[#no.]
   ][
     #_q-badge(q.type)#h(0.35em)#q.stem
     #let opts = q.at("options", default: ())

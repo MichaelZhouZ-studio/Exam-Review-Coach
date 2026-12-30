@@ -311,8 +311,12 @@ def _typst_visual_grammar(raw: str) -> tuple[bool, str]:
     pagebreaks = len(re.findall(r"#pagebreak\(\)", prefix_raw))
     if pagebreaks > 2:
         errs.append(f"前置硬分页 {pagebreaks} 处（封面后目录/图例/导引/总览合计应 ≤2 页）")
-    if re.search(r'weight:\s*"bold"', code):
-        errs.append('方正字族不使用 weight: "bold" 假粗，改用字族切换')
+    fake_bold = [
+        line.strip()[:60] for line in code.splitlines()
+        if re.search(r'weight:\s*"bold"', line) and not re.search(r"\bF-(?:MONO|NUM)\b", line)
+    ]
+    if fake_bold:
+        errs.append('方正字族不使用 weight: "bold" 假粗，改用字族切换：' + "；".join(fake_bold[:2]))
     return (not errs), ("方正字族＋1.5–2 倍行距＋前置 ≤2 页＋黄金组件齐备" if not errs else "；".join(errs))
 
 
